@@ -505,10 +505,11 @@ namespace ZamertNext.Features
                 Bounds local = ZObjectShape.LocalBounds(target);
                 Vector3 scale = go.transform.lossyScale;
                 Vector3 size = new Vector3(Padded(local.size.x, scale.x), Padded(local.size.y, scale.y), Padded(local.size.z, scale.z));
-                handle.Toy = InteractableToy.Create(local.center, Quaternion.identity, size, go.transform, false);
+                handle.Toy = InteractableToy.Create(go.transform.position, go.transform.rotation, Vector3.one, null, false);
                 handle.Toy.Shape = InvisibleInteractableToy.ColliderShape.Box;
                 handle.Toy.GameObject.name = "ZamertUse";
-                handle.Toy.IsStatic = true;
+                ZAMERT.ZamertFollow.Attach(handle.Toy.GameObject, go.transform, local.center, size);
+                handle.Toy.IsStatic = false;
                 handle.Toy.Spawn();
                 handle.Made = true;
             }

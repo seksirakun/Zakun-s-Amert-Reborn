@@ -127,6 +127,13 @@ namespace ZamertNext.ServerTests
 
     public sealed class Test
     {
+        public static AdminToys.InvisibleInteractableToy[] Areas(GameObject target) =>
+            UnityEngine.Object.FindObjectsByType<AdminToys.InvisibleInteractableToy>(FindObjectsSortMode.None)
+                .Where(x => x.TryGetComponent(out ZAMERT.ZamertFollow follow)
+                    ? follow.Target != null && follow.Target.IsChildOf(target.transform)
+                    : x.transform.IsChildOf(target.transform))
+                .ToArray();
+
         private readonly List<GameObject> _objects = new List<GameObject>();
         private readonly List<ZProject> _projects = new List<ZProject>();
         private readonly HashSet<ushort> _pickups = new HashSet<ushort>(Pickup.List.Select(x => x.Serial));

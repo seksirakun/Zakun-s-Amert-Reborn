@@ -46,7 +46,8 @@ namespace ZAMERT
             if (primitiveObjectToy == null)
                 return;
 
-            InteractableToy interactableToy = InteractableToy.Create(primitiveObjectToy.transform, false);
+            Transform target = primitiveObjectToy.transform;
+            InteractableToy interactableToy = InteractableToy.Create(target.position, target.rotation, Vector3.one, null, false);
 
             switch (primitiveObjectToy.PrimitiveType)
             {
@@ -75,13 +76,15 @@ namespace ZAMERT
                     return;
             }
 
-            interactableToy.Transform.localScale = Vector3.one * 1.3f;
+            ZamertFollow.Attach(interactableToy.GameObject, target, Vector3.zero, Vector3.one * 1.3f);
+            interactableToy.IsStatic = false;
             interactableToy.OnInteracted += p => RunToyInteractionGroup(p, primitiveObjectToy.name);
             interactableToy.Spawn();
             Log.Debug("-- spawned IoToy for PrimitiveObjectToy: " + primitiveObjectToy.name);
 
             if (ZAMERTPlugin.Singleton.Config.IoToysDebug)
             {
+                ZamertNet.Publish(primitiveObjectToy.transform);
                 LabApi.Features.Wrappers.PrimitiveObjectToy indicator = LabApi.Features.Wrappers.PrimitiveObjectToy.Create(primitiveObjectToy.transform, false);
                 indicator.Flags = PrimitiveFlags.Visible;
                 indicator.Type = primitiveObjectToy.PrimitiveType;

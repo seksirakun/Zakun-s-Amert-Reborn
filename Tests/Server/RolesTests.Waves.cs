@@ -89,6 +89,19 @@ namespace ZamertNext.ServerTests
                 player.SetRole(RoleTypeId.ClassD);
             ZProject nobody = t.Run(null, new[] { Test.Var("spawned", "number", "5") }, Test.Store(t.B("waves.spawn", "Wave", "chaos"), "spawned"));
             t.Equal(0d, Test.Value(nobody, "spawned"), "with nobody waiting nothing happens");
+
+            foreach (Player player in waiting)
+                player.SetRole(RoleTypeId.Spectator);
+            yield return Timing.WaitForSeconds(0.5f);
+            RespawnWaves.PrimaryMtfWave.RespawnTokens = 3;
+            ZProject stopped = t.Run(null, null, t.B("waves.allow", "Wave", "all", "Allow", "false"));
+            RespawnWaves.PrimaryMtfWave.InstantRespawn();
+            yield return Timing.WaitForSeconds(0.5f);
+            t.Equal(3, waiting.Count(x => x.Role == RoleTypeId.Spectator), "a stopped wave that was already on its way does not come");
+            t.Run(null, null, t.B("waves.spawn", "Wave", "mtf"));
+            yield return Timing.WaitForSeconds(0.5f);
+            t.True(waiting.Any(x => x.Team == Team.FoundationForces), "the block that asks for a wave still brings it");
+            t.Stop(stopped);
             RespawnWaves.PrimaryMtfWave.RespawnTokens = tokens;
         }
 

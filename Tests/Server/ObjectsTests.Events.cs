@@ -128,10 +128,11 @@ namespace ZamertNext.ServerTests
             yield return Timing.WaitForSeconds(0.4f);
 
             ZObject door = rig.Find("Door");
-            InvisibleInteractableToy[] toys = door.GameObject.GetComponentsInChildren<InvisibleInteractableToy>();
+            InvisibleInteractableToy[] toys = Test.Areas(door.GameObject);
             t.Equal(1, toys.Length, "one area for the object, shared by all the events on it");
             InvisibleInteractableToy toy = toys[0];
             t.True(toy.netId != 0 && toy.InteractionDuration == 0f, "spawned, and the key works at once");
+            t.True(toy.transform.parent == null, "it hangs on nothing, so a player cannot get it before the thing it belongs to");
             Collider area = toy.GetComponent<Collider>();
             Bounds doorBox = new Bounds(door.Position, new Vector3(2f, 2f, 0.2f));
             t.True(area != null && area.bounds.Contains(doorBox.min) && area.bounds.Contains(doorBox.max), "the area covers the door: " + area?.bounds);
@@ -162,13 +163,13 @@ namespace ZamertNext.ServerTests
             t.Equal(2d, Test.Value(project, "used"), "a dead player does nothing");
 
             ZObject panel = rig.Find("Panel");
-            Collider panelArea = panel.GameObject.GetComponentInChildren<InvisibleInteractableToy>().GetComponent<Collider>();
+            Collider panelArea = Test.Areas(panel.GameObject).First().GetComponent<Collider>();
             t.True(Quaternion.Angle(panelArea.transform.rotation, panel.Transform.rotation) < 1f, "the area of a turned object is turned with it");
             t.True(Close(panelArea.transform.lossyScale, new Vector3(3f, 1f, 1f), 0.05f), "and as big as it: " + panelArea.transform.lossyScale);
             t.True(Close(panelArea.ClosestPoint(panel.Position), panel.Position, 0.01f), "and around it");
 
             ZObject group = rig.Find("Group");
-            Collider groupArea = group.GameObject.GetComponentInChildren<InvisibleInteractableToy>().GetComponent<Collider>();
+            Collider groupArea = Test.Areas(group.GameObject).First().GetComponent<Collider>();
             foreach (string part in new[] { "Group/G1", "Group/G2" })
                 t.True(Close(groupArea.ClosestPoint(rig.Find(part).Position), rig.Find(part).Position, 0.01f), "the area of an empty group covers " + part);
             t.True(groupArea.bounds.size.z > 5f, "along the turned group: " + groupArea.bounds.size);
@@ -178,7 +179,7 @@ namespace ZamertNext.ServerTests
             t.True(Close(panelArea.ClosestPoint(panel.Position), panel.Position, 0.01f), "the area goes with the object");
 
             ZProject holding = Scripts(t, rig, new[] { Test.Var("used") }, Sits("Marker", On(t, "Object.Used", new[] { "HoldSeconds", "2" }, Count(t, "used"))));
-            InvisibleInteractableToy markerToy = rig.Find("Marker").GameObject.GetComponentInChildren<InvisibleInteractableToy>();
+            InvisibleInteractableToy markerToy = Test.Areas(rig.Find("Marker").GameObject).First();
             t.Near(2f, markerToy.InteractionDuration, 0.001f, "the key has to be held for the time asked");
             far.Position = rig.World(0f, 1f, 11f);
             markerToy.ServerInteract(far.ReferenceHub, 0);

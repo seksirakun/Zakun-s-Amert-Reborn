@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
+using LabApi.Events.Arguments.ServerEvents;
+using LabApi.Events.Handlers;
 using LabApi.Features.Wrappers;
 using PlayerRoles;
 using Respawning.Waves;
@@ -17,6 +19,32 @@ namespace ZamertNext.Library
         private const float StopSeconds = 1000000000f;
 
         private static readonly Dictionary<RespawnWave, HashSet<ZProject>> Stoppers = new Dictionary<RespawnWave, HashSet<ZProject>>();
+
+        private static readonly HashSet<RespawnWave> Asked = new HashSet<RespawnWave>();
+        private static bool _guarding;
+
+        private static void Guard()
+        {
+            bool wanted = Stoppers.Count > 0;
+            if (wanted == _guarding)
+                return;
+
+            _guarding = wanted;
+            if (wanted)
+            {
+                ServerEvents.WaveRespawning += Refuse;
+                return;
+            }
+
+            ServerEvents.WaveRespawning -= Refuse;
+            Asked.Clear();
+        }
+
+        private static void Refuse(WaveRespawningEventArgs e)
+        {
+            if (e.Wave != null && !Asked.Remove(e.Wave) && Stoppers.ContainsKey(e.Wave))
+                e.IsAllowed = false;
+        }
 
         private static string Normal(string name)
         {
@@ -89,6 +117,8 @@ namespace ZamertNext.Library
             if (before == 0)
                 return 0;
 
+            if (Stoppers.ContainsKey(found))
+                Asked.Add(found);
             if (animation)
                 found.InitiateRespawn();
             else
@@ -216,6 +246,8 @@ namespace ZamertNext.Library
 
                 Set(found, false);
             }
+
+            Guard();
         }
 
         private static void Release(RespawnWave wave, ZProject project)
@@ -224,6 +256,7 @@ namespace ZamertNext.Library
             {
                 Stoppers.Remove(wave);
                 Set(wave, true);
+                Guard();
             }
         }
 

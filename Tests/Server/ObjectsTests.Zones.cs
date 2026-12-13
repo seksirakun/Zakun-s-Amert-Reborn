@@ -228,13 +228,13 @@ namespace ZamertNext.ServerTests
             t.Equal(1d, Test.Value(project, "b"), "and the second one too");
 
             ZObject door = rig.Find("Door");
-            t.Equal(1, door.GameObject.GetComponentsInChildren<InvisibleInteractableToy>().Length, "two scripts share one area");
+            t.Equal(1, Test.Areas(door.GameObject).Length, "two scripts share one area");
             IDestructible target = door.GameObject.GetComponent<IDestructible>();
             target.Damage(10f, new PlayerStatsSystem.CustomReasonDamageHandler("test", 10f), door.Position);
             t.Equal(2d, Test.Value(project, "hits"), "both scripts hear about a hit");
             t.Equal(90d, ZRegistry.ReadMember(door, "Durability"), "which counts once, against the biggest health");
 
-            door.GameObject.GetComponentInChildren<InvisibleInteractableToy>().ServerInteract(walker.ReferenceHub, 0);
+            Test.Areas(door.GameObject).First().ServerInteract(walker.ReferenceHub, 0);
             t.Equal(2d, Test.Value(project, "c"), "both scripts are used");
 
             NetworkServer.Destroy(door.GameObject);
