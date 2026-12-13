@@ -24,7 +24,7 @@ Put Map Door on an empty at the place the door should stand. Rotation and scale 
 
 ![Map Door values](../assets/doors.svg)
 
-The server applies that table when the schematic spawns. ProjectMER's own enum is smaller (0–4) and does not match these numbers. ZAMERT translates. Do not renumber old `MapDoors.json` files to "fix" them.
+The server applies that table when the schematic spawns. ProjectMER's own enum is smaller (0-4) and does not match these numbers. ZAMERT translates. Do not renumber old `MapDoors.json` files to "fix" them.
 
 From Lua, at runtime, you do not go through this enum:
 

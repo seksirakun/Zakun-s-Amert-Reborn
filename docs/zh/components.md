@@ -2,7 +2,7 @@
 
 [说明](index.md) · [安装](install.md) · [Unity](unity.md) · [Lua](lua.md) · [门和预制体](doors.md) · [服务器](server.md)
 
-菜单：`SchematicManager → Compile All ZAMERT`。每一行是组件、JSON 后缀，以及名为 `Hall` 的 schematic 会写出的文件。
+菜单：`SchematicManager > Compile All ZAMERT`。每一行是组件、JSON 后缀，以及名为 `Hall` 的 schematic 会写出的文件。
 
 | 组件 | 后缀 | 文件 |
 |---|---|---|
@@ -29,7 +29,7 @@
 | Counter | `Counters` | |
 | Lua Module | `LuaModules` | |
 | Function Executor | `Functions` | `Hall-Functions.json`，在根上 |
-| Interactable Teleporter | — | 导出根目录里的 `{地图名}-ITeleporters.json` |
+| Interactable Teleporter | - | 导出根目录里的 `{地图名}-ITeleporters.json` |
 
 **Use Script Value** 打开时才写 `F` 文件。那些字段是 `ScriptValue` 节点（常数、变量、随机、玩家属性），不是裸数字。里面的属性名跟旧地图已经在用的一样。
 
@@ -62,7 +62,7 @@ Interactable Object 和 Custom Interactable Toy 上的 Deny 列表在门卡检�
 
 ## Health Object
 
-`Health`，`ArmorEfficient`（0–100），`DeadType`，`DeadActionDelay`，`ResetHPTo`，`DoNotDestroyAfterDeath`。`whitelistWeapons` 限制哪件手持物品能打它。`AllowedScpDamageTypes` 是 SCP 近战白名单；`All` 允许每一种支持的 SCP 攻击。
+`Health`，`ArmorEfficient`（0-100），`DeadType`，`DeadActionDelay`，`ResetHPTo`，`DoNotDestroyAfterDeath`。`whitelistWeapons` 限制哪件手持物品能打它。`AllowedScpDamageTypes` 是 SCP 近战白名单；`All` 允许每一种支持的 SCP 攻击。
 
 消息如果用了这些记号：`{attacker_i}`、`{attacker_name}`、`{a_pos}`、`{a_room}`、`{a_zone}`、`{a_role}`、`{s_pos}`、`{s_room}`、`{s_zone}`、`{a_item}`、`{damage}`。
 

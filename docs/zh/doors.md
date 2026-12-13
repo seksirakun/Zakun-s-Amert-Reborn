@@ -24,7 +24,7 @@
 
 ![Map Door 的数值](../assets/doors.svg)
 
-schematic 生成时服务器套用这张表。ProjectMER 自己的枚举更短（0–4），和这些数字对不上。ZAMERT 做转换。不要为了“修正”去改旧 `MapDoors.json` 里的数字。
+schematic 生成时服务器套用这张表。ProjectMER 自己的枚举更短（0-4），和这些数字对不上。ZAMERT 做转换。不要为了“修正”去改旧 `MapDoors.json` 里的数字。
 
 Lua 在运行时不走这个枚举：
 

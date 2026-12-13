@@ -18,7 +18,7 @@ Lua Module은 컴포넌트입니다. 스크립트는 붙여 둔 오브젝트에�
 | `Tick Interval` | `on_tick` 사이 초. `0.1` 미만이면 tick이 꺼집니다. |
 | `Script Group` | 직접 적은 라벨. `object.scriptGroup`으로 읽습니다. |
 
-`SchematicManager → Compile Lua Modules` 또는 Compile All. 파일은 `{이름}-LuaModules.json`입니다.
+`SchematicManager > Compile Lua Modules` 또는 Compile All. 파일은 `{이름}-LuaModules.json`입니다.
 
 ## 언제 실행되는가
 
@@ -253,7 +253,7 @@ end)
 | `Tick` | 컴포넌트가 tick할 때 |
 | `Custom` | `Custom Event Name`, 그리고 `api.trigger` |
 
-행에는 priority, chance(`0`–`1`), cooldown, 한 번만, 취소된 상태에서도 실행, 성공하면 중단이 있습니다. 인라인이나 파일, 경로 규칙은 같습니다.
+행에는 priority, chance(`0`-`1`), cooldown, 한 번만, 취소된 상태에서도 실행, 성공하면 중단이 있습니다. 인라인이나 파일, 경로 규칙은 같습니다.
 
 이벤트 스크립트 안의 전역은 같습니다(`player`, `object`, `api`). `ctx.cancelled`, `ctx.damage`, `ctx.currentHealth`는 이벤트에 달렸습니다. `api.cancel()` / `api.uncancel()`은 컨텍스트를 표시합니다. `api.stop()`은 이 이벤트의 다음 바인딩을 끊습니다. 픽업 이벤트는 `api.remove_pickup()` 또는 `api.keep_pickup()`을 쓸 수 있습니다.
 

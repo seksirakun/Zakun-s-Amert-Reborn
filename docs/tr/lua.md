@@ -18,7 +18,7 @@ Lua Module bir bileşendir. Script, koyduğun objede çalışır. Aynı dosyayı
 | `Tick Interval` | `on_tick` arası saniye. `0.1` altı tick kapalıdır. |
 | `Script Group` | Senin etiketin. `object.scriptGroup` diye okunur. |
 
-`SchematicManager → Compile Lua Modules` veya Compile All. Dosya `{Ad}-LuaModules.json`.
+`SchematicManager > Compile Lua Modules` veya Compile All. Dosya `{Ad}-LuaModules.json`.
 
 ## Ne zaman çalışır
 
@@ -253,7 +253,7 @@ Her ZAMERT bileşeninde `Lua Events` listesi vardır. Bu, eski kanca: Interact, 
 | `Tick` | bileşen tick atıyorsa |
 | `Custom` | `Custom Event Name`, bir de `api.trigger` |
 
-Satırda priority, chance (`0`–`1`), cooldown, bir kez çalış, iptal edilmişken de çalış, başarıda dur vardır. Inline ya da dosya, yol kuralları aynı.
+Satırda priority, chance (`0`-`1`), cooldown, bir kez çalış, iptal edilmişken de çalış, başarıda dur vardır. Inline ya da dosya, yol kuralları aynı.
 
 Event scriptinin içinde globaller aynıdır (`player`, `object`, `api`). `ctx.cancelled`, `ctx.damage`, `ctx.currentHealth` olaya bağlıdır. `api.cancel()` / `api.uncancel()` context'i işaretler. `api.stop()` bu olayın sonraki binding'lerini keser. Pickup olayında `api.remove_pickup()` veya `api.keep_pickup()`.
 

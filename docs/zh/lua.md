@@ -18,7 +18,7 @@ Lua Module 是一个组件。脚本跑在你放它的那个物体上。十个物
 | `Tick Interval` | `on_tick` 的间隔秒数。低于 `0.1` 则 tick 关闭。 |
 | `Script Group` | 你写的标签。读作 `object.scriptGroup`。 |
 
-用 `SchematicManager → Compile Lua Modules` 或 Compile All。文件是 `{名字}-LuaModules.json`。
+用 `SchematicManager > Compile Lua Modules` 或 Compile All。文件是 `{名字}-LuaModules.json`。
 
 ## 什么时候跑
 
@@ -253,7 +253,7 @@ end)
 | `Tick` | 组件会 tick 的时候 |
 | `Custom` | `Custom Event Name`，也可以 `api.trigger` |
 
-每一行有 priority、chance（`0`–`1`）、cooldown、只跑一次、取消时也跑、成功后停止。内联或文件，路径规则相同。
+每一行有 priority、chance（`0`-`1`）、cooldown、只跑一次、取消时也跑、成功后停止。内联或文件，路径规则相同。
 
 事件脚本里的全局量一样（`player`、`object`、`api`）。`ctx.cancelled`、`ctx.damage`、`ctx.currentHealth` 看事件。`api.cancel()` / `api.uncancel()` 标记上下文。`api.stop()` 停掉这个事件后面的绑定。拾取事件可以 `api.remove_pickup()` 或 `api.keep_pickup()`。
 

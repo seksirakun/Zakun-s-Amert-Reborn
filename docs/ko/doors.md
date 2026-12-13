@@ -24,7 +24,7 @@
 
 ![Map Door 값](../assets/doors.svg)
 
-서버는 schematic이 생길 때 이 표를 적용합니다. ProjectMER 자신의 enum은 더 짧고(0–4) 이 숫자와 맞지 않습니다. ZAMERT가 바꿉니다. 옛 `MapDoors.json`의 숫자를 "고친다"고 다시 매기지 않습니다.
+서버는 schematic이 생길 때 이 표를 적용합니다. ProjectMER 자신의 enum은 더 짧고(0-4) 이 숫자와 맞지 않습니다. ZAMERT가 바꿉니다. 옛 `MapDoors.json`의 숫자를 "고친다"고 다시 매기지 않습니다.
 
 Lua에서는 실행 중에 이 enum을 거치지 않습니다.
 

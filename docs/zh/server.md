@@ -1,19 +1,10 @@
 # 服务器
 
-[说明](index.md) · [安装](install.md) · [Unity](unity.md) · [Lua](lua.md) · [组件](components.md) · [门和预制体](doors.md)
+[手册](index.md) · [安装](install.md) · [Unity](unity.md) · [Lua](lua.md) · [组件](components.md) · [门和预制体](doors.md)
 
-配置在第一次启动时生成。下面是 2.1.0 的默认值。
+经典组件的配置。它在第一次启动时生成。ZAMERT Nextgen 的设置和全部命令见[命令与配置](commands.md)。
 
-## Remote Admin
-
-| 命令 | |
-|---|---|
-| `zamert` 或 `zm` | 版本、schematic 数量、本局变量、按组件统计的存活物体。 |
-| `zamert prefabs` | 刷新网络预制体列表，在 DLL 旁边写 `ZAMERT-prefabs.txt`，打印前 12 个名字。 |
-| `zamert prefabs door` | 同上，带过滤。过滤是子串。 |
-| `zamert audio` | 忘掉缓存的音频片段。 |
-
-预制体文件就是用来抄名字的那份。每次执行命令都会按执行它的那台服务器重写。
+`zamert prefabs` 写出网络预制体的名称列表，方便你照抄名字。每次执行这个命令，都会按执行它的那台服务器重写一遍。
 
 ## 配置
 
@@ -29,7 +20,7 @@
 | `IoToysDebug` | false | 在 toy 交互物的位置放一个看得见的 primitive。 |
 | `IoToysBothModes` | false | toy 和设置里的按键一起用。200 毫秒，避免一次按下跑两遍。 |
 | `InteractableObjectDetectionMode` | RaycastWithAssist | `RaycastOnly`、`RaycastWithAssist`、`ProximityOnly`。 |
-| `InteractableObjectAssistSphereRadius` | 0.35 | 辅助探测的大小。 |
+| `InteractableObjectAssistSphereRadius` | 0.35 | 不再使用。保留它是为了让旧配置文件能加载。 |
 | `InteractableObjectAssistAngleDegrees` | 12 | 辅助用的瞄准锥。 |
 | `LuaEnabled` | true | Lua Module 和 Lua Events 的总开关。 |
 | `LuaCacheFileScripts` | true | 缓存 `ScriptPath` 文件，写入时间变了就重新加载。 |
@@ -37,10 +28,10 @@
 | `LuaAllowDelayedCallbacks` | true | `api.delay` 和 `api.repeat_every`。 |
 | `LuaMaxRepeatCount` | 100 | `api.repeat_every` 的上限。 |
 | `LuaLogApiErrors` | true | 失败的 `api.*` 调用写日志，而不是安静地返回 nil。 |
-| `AutoRun` | false | 挂上 MER 的门生成。不了解这个钩子就保持关闭。 |
+| `AutoRun` | false | 不再使用。保留它是为了让旧配置文件能加载。 |
 | `GroovyNoiseFireOnEnable` | true | Groovy Noise 被启用时跑一次。 |
 | `DisableSSS` | false | 不登记 ZAMERT 按键和音量滑条。 |
-| `CustomSpawnPointEnable` | true | 自定义出生点。 |
+| `CustomSpawnPointEnable` | true | 已经不用了：自定义出生点由 ProjectMER 处理。 |
 | `MaxFunctionWaitSeconds` | 600 | Function Executor 的 `Wait` 和 `api.wait` 的上限。0 表示不封顶。 |
 | `LogSchematicSummary` | true | 每个 schematic 一行：加载了多少行，跳过了多少行。 |
 | `LuaAutoYieldInstructions` | 2500 | Lua Module 让出一帧之前能跑的指令数。 |
@@ -62,10 +53,10 @@ schematic 生成时，ZAMERT 读取它认识的每一份旁路文件。每一行
 
 ## 脚本什么时候被停
 
-从不调用 `api.wait` 的 Lua Module 会把指令额度用完然后停下。日志行是 `Lua on {物体} was stopped because it ran too long without api.wait()`。在循环里放 `api.wait`。这个模块上已经有 8 个协程时，会出现 `already has 8 running scripts`。
+从不调用 `api.wait` 的 Lua Module 会把指令额度用完然后停下。日志行是 `Lua on {object} was stopped because it ran too long without api.wait()`。在循环里放 `api.wait`。这个模块上已经有 8 个协程时，会出现 `already has 8 running scripts`。
 
-语法错误或运行错误是 `Lua module failed to start` 或 `Lua failed on {物体}`，后面带着 Lua 的消息。`LuaLogApiErrors` 覆盖 `api.give_item` 和其他助手里的错误（不认识的物品名、nil 玩家），不会把整份脚本杀掉。
+语法错误或运行错误是 `Lua module failed to start` 或 `Lua failed on {object}`，后面带着 Lua 的消息。`LuaLogApiErrors` 覆盖 `api.give_item` 和其他助手里的错误（不认识的物品名、nil 玩家），不会把整份脚本杀掉。
 
 ## 旧地图
 
-后缀、`$type` 的程序集名 `AdvancedMERTools`，以及历史上拼错的字段都还在。2.1.0 之前做的地图加载时不用重新编译。要新组件是另一回事：编译那些后缀，把新文件放在旧文件旁边。
+后缀、`$type` 的程序集名 `AdvancedMERTools`，以及历史上拼错的字段都还在。2.1.0 之前做的地图加载时不用重新编译，除非你想要新组件。要加 Lua Module、Map Door 的修复、马达或预制体锚点，就得编译对应的那些后缀，把新文件和旧文件放在一起发布。

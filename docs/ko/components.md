@@ -2,7 +2,7 @@
 
 [설명](index.md) · [설치](install.md) · [Unity](unity.md) · [Lua](lua.md) · [문과 프리팹](doors.md) · [서버](server.md)
 
-메뉴: `SchematicManager → Compile All ZAMERT`. 행은 컴포넌트, JSON 접미사, 이름이 `Hall`인 schematic이 만드는 파일입니다.
+메뉴: `SchematicManager > Compile All ZAMERT`. 행은 컴포넌트, JSON 접미사, 이름이 `Hall`인 schematic이 만드는 파일입니다.
 
 | 컴포넌트 | 접미사 | 파일 |
 |---|---|---|
@@ -29,7 +29,7 @@
 | Counter | `Counters` | |
 | Lua Module | `LuaModules` | |
 | Function Executor | `Functions` | `Hall-Functions.json`, 루트에 |
-| Interactable Teleporter | — | 내보내기 루트의 `{맵이름}-ITeleporters.json` |
+| Interactable Teleporter | - | 내보내기 루트의 `{맵이름}-ITeleporters.json` |
 
 `F` 파일은 **Use Script Value**가 켜져 있을 때 씁니다. 그 필드는 맨 숫자 대신 `ScriptValue` 노드입니다(상수, 변수, 무작위, 플레이어 스탯). 안의 속성 이름은 옛 맵이 이미 쓰는 이름입니다.
 
@@ -62,7 +62,7 @@ Interactable Object와 Custom Interactable Toy의 Deny 목록은 키카드 검�
 
 ## Health Object
 
-`Health`, `ArmorEfficient`(0–100), `DeadType`, `DeadActionDelay`, `ResetHPTo`, `DoNotDestroyAfterDeath`. `whitelistWeapons`는 손에 든 어느 아이템이 피해를 주는지 제한합니다. `AllowedScpDamageTypes`는 SCP 근접 화이트리스트입니다. `All`은 지원하는 SCP 타격을 모두 허용합니다.
+`Health`, `ArmorEfficient`(0-100), `DeadType`, `DeadActionDelay`, `ResetHPTo`, `DoNotDestroyAfterDeath`. `whitelistWeapons`는 손에 든 어느 아이템이 피해를 주는지 제한합니다. `AllowedScpDamageTypes`는 SCP 근접 화이트리스트입니다. `All`은 지원하는 SCP 타격을 모두 허용합니다.
 
 메시지가 이 토큰을 쓰면: `{attacker_i}`, `{attacker_name}`, `{a_pos}`, `{a_room}`, `{a_zone}`, `{a_role}`, `{s_pos}`, `{s_room}`, `{s_zone}`, `{a_item}`, `{damage}`.
 

@@ -20,20 +20,20 @@ Bu klasörden:
 dotnet build ZAMERT\ZAMERT.csproj -c Release
 ```
 
-Çıktı: `ZAMERT\bin\Release\`.
+Çıktı: `ZAMERT\bin\Release\`. ZAMERT 3 eskisinin yerine doğrudan konur: DLL'in adı aynıdır ve 2.1.0 için yapılmış haritalar değişiklik istemeden yüklenir.
 
 | Dosya | Nereye |
 |---|---|
 | `ZAMERT.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\` |
 | `MoonSharp.Interpreter.dll`, `0Harmony.dll`, `Newtonsoft.Json.dll` | Sunucu logu bunları bulamadı diyorsa `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\` |
 
-Sunucu port klasörüne bölünmüşse (`plugins\7777\`) oraya da konur. Bir kopya yeter.
+Sunucu port klasörlerine bölünmüşse porta özel klasöre (`plugins\7777\`) de konabilir. Bir kopya yeter.
 
 `ZAMERT\libs\ProjectMER.dll` yerinde kalsın. O dosya sadece derleme referansı. Çalışan sunucu, senin kurduğun ProjectMER eklentisini kullanır.
 
 ## İlk açılış
 
-Sunucuyu bir kez başlat. LabAPI, `LabAPI\configs\` altına ZAMERT config'ini yazar. Dosya adı LabAPI sürümüne göre değişir; eklenti adı `ZAMERT` olan kayıttır.
+Sunucuyu bir kez başlat. LabAPI `LabAPI\configs\ZAMERT\ZAMERT.yml` dosyasını yazar (dosya adı LabAPI sürümüne göre değişebilir; `ZAMERT` eklentisinin config'idir).
 
 Ses klasörü yoksa açılır:
 
@@ -41,15 +41,19 @@ Ses klasörü yoksa açılır:
 
 Klipleri oraya koy. Loop Speaker'daki `AudioName`, bu klasörün içindeki dosya adıdır.
 
+## Dil
+
+ZAMERT mesajlarını İngilizce yazar. Türkçe için config'in `nextgen` bölümündeki `language` değerini `tr` yap; Rusça, Çince ve Korece için `ru`, `zh`, `ko`. Unity araçlarının dili ayrıdır; stüdyonun araç çubuğundan seçilir.
+
 ## Yüklendiğini görmek
 
-Remote Admin:
+Remote Admin ya da sunucu konsolu:
 
 ```text
 zamert
 ```
 
-Cevapta sürüm vardır. Raunt schematic doğurduysa, ayakta olan ZAMERT objelerinin sayısı da vardır.
+Cevapta sürüm, çalışan paketler ve mantığı olan schematic'ler, ayrıca raunt schematic doğurduysa ayakta kaç ZAMERT objesi olduğu yazar. Bütün komutlar [Komutlar ve config](commands.md) sayfasında.
 
 ```text
 zamert prefabs
@@ -66,12 +70,14 @@ zamert audio
 
 ## Unity araçları
 
-Sunucu DLL'i editör scriptlerini içermez. Repodaki `Tools` klasörünü harita projesine kopyala:
+Sunucu DLL'i editör scriptlerini içermez. Repodaki `Tools` klasörünü (`Nextgen` dahil) harita projesine kopyala:
 
 ```text
-HaritaProjen\Assets\ZAMERT\
+YourMapProject\Assets\ZAMERT\
 ```
 
-Unity 2021.3.17f1. Scriptler derlenince menü çubuğunda `SchematicManager` görünür. Menü yoksa scriptler `Assets` altında değildir, ya da Console'da editör sürümünden gelen derleme hatası vardır.
+Unity 2021.3.17f1 kullan. Scriptler derlenince menü çubuğunda `SchematicManager` ve `ZAMERT Nextgen` görünür. Menü yoksa scriptler `Assets` altında değildir ya da Console'da editör sürümü uyuşmazlığından gelen derleme hataları vardır.
 
-Sıradaki sayfa derleme sırası. ZAMERT JSON yazabilsin diye MER'in schematic'i önce dışa aktarması gerekir.
+**ZAMERT Nextgen > Settings** penceresini aç ve sunucu klasörünün, sunucunun `LabAPI/configs` klasörü olduğunu kontrol et: F7 yaptıklarını oraya gönderir.
+
+Sırada [Hızlı başlangıç](quickstart.md) var. Klasik bileşenlerin derleme sırası [Unity](unity.md) sayfasında: ZAMERT JSON yazabilsin diye MER'in schematic'i önce dışa aktarması gerekir.

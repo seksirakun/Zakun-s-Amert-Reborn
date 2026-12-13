@@ -2,18 +2,9 @@
 
 [Manual](index.md) · [Install](install.md) · [Unity](unity.md) · [Lua](lua.md) · [Components](components.md) · [Doors and prefabs](doors.md)
 
-Config is generated on first launch. Values below are the defaults in 2.1.0.
+Config of the classic components. It is generated on first launch. The settings of ZAMERT Nextgen and all commands are in [Commands and config](commands.md).
 
-## Remote Admin
-
-| Command | |
-|---|---|
-| `zamert` or `zm` | Version, schematic count, round variables, live object counts by component. |
-| `zamert prefabs` | Refresh the network-prefab list, write `ZAMERT-prefabs.txt` next to the DLL, print the first 12 names. |
-| `zamert prefabs door` | Same, filtered. The filter is a substring. |
-| `zamert audio` | Forget cached audio clips. |
-
-The prefab file is the one to copy names from. It is rewritten every time you run the command, from the server that executed it.
+`zamert prefabs` writes the list of network-prefab names to copy names from. It is rewritten every time you run the command, from the server that executed it.
 
 ## Config
 
@@ -29,7 +20,7 @@ The prefab file is the one to copy names from. It is rewritten every time you ru
 | `IoToysDebug` | false | Visible primitive where a toy interactable sits. |
 | `IoToysBothModes` | false | Toy plus the settings keybind. 200 ms so one press does not run twice. |
 | `InteractableObjectDetectionMode` | RaycastWithAssist | `RaycastOnly`, `RaycastWithAssist`, `ProximityOnly`. |
-| `InteractableObjectAssistSphereRadius` | 0.35 | Assist probe size. |
+| `InteractableObjectAssistSphereRadius` | 0.35 | Not used. Kept so old config files load. |
 | `InteractableObjectAssistAngleDegrees` | 12 | Aim cone for the assist. |
 | `LuaEnabled` | true | Master switch for Lua Module and Lua Events. |
 | `LuaCacheFileScripts` | true | Cache `ScriptPath` files, reload when the file's write time changes. |
@@ -37,10 +28,10 @@ The prefab file is the one to copy names from. It is rewritten every time you ru
 | `LuaAllowDelayedCallbacks` | true | `api.delay` and `api.repeat_every`. |
 | `LuaMaxRepeatCount` | 100 | Cap on `api.repeat_every`. |
 | `LuaLogApiErrors` | true | Log a failed `api.*` call instead of returning nil quietly. |
-| `AutoRun` | false | Hook MER door spawning. Leave off unless you know that hook. |
+| `AutoRun` | false | Not used. Kept so old config files load. |
 | `GroovyNoiseFireOnEnable` | true | Enabling a Groovy Noise runs it once. |
 | `DisableSSS` | false | Do not register ZAMERT keybinds or the audio slider. |
-| `CustomSpawnPointEnable` | true | Custom spawn-point support. |
+| `CustomSpawnPointEnable` | true | Not used any more: ProjectMER handles custom spawn points. |
 | `MaxFunctionWaitSeconds` | 600 | Cap for Function Executor `Wait` and for `api.wait`. 0 means no cap. |
 | `LogSchematicSummary` | true | One line per schematic: how many rows loaded, how many skipped. |
 | `LuaAutoYieldInstructions` | 2500 | Instructions before a Lua Module yields one frame. |

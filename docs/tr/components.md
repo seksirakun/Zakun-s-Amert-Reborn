@@ -2,7 +2,7 @@
 
 [Kılavuz](index.md) · [Kurulum](install.md) · [Unity](unity.md) · [Lua](lua.md) · [Kapılar ve prefab](doors.md) · [Sunucu](server.md)
 
-Menü: `SchematicManager → Compile All ZAMERT`. Satır, bileşen, JSON son eki ve `Hall` adlı schematic için çıkan dosyadır.
+Menü: `SchematicManager > Compile All ZAMERT`. Satır, bileşen, JSON son eki ve `Hall` adlı schematic için çıkan dosyadır.
 
 | Bileşen | Sonek | Dosya |
 |---|---|---|
@@ -29,7 +29,7 @@ Menü: `SchematicManager → Compile All ZAMERT`. Satır, bileşen, JSON son eki
 | Counter | `Counters` | |
 | Lua Module | `LuaModules` | |
 | Function Executor | `Functions` | `Hall-Functions.json`, kökte |
-| Interactable Teleporter | — | dışa aktarma kökünde `{HaritaAdı}-ITeleporters.json` |
+| Interactable Teleporter | - | dışa aktarma kökünde `{HaritaAdı}-ITeleporters.json` |
 
 `F` dosyası **Use Script Value** açıkken yazılır. O alanlar ham sayı yerine `ScriptValue` düğümüdür (sabit, değişken, rastgele, oyuncu istatistiği). İçindeki özellik adları eski haritaların kullandığı adlardır.
 
@@ -62,7 +62,7 @@ Algılama, config'deki `InteractableObjectDetectionMode`: sadece ray, ray artı 
 
 ## Health Object
 
-`Health`, `ArmorEfficient` (0–100), `DeadType`, `DeadActionDelay`, `ResetHPTo`, `DoNotDestroyAfterDeath`. `whitelistWeapons` hangi eldeki eşyanın vuracağını sınırlar. `AllowedScpDamageTypes` SCP yakın dövüş beyaz listesidir; `All` desteklenen her SCP vuruşuna izin verir.
+`Health`, `ArmorEfficient` (0-100), `DeadType`, `DeadActionDelay`, `ResetHPTo`, `DoNotDestroyAfterDeath`. `whitelistWeapons` hangi eldeki eşyanın vuracağını sınırlar. `AllowedScpDamageTypes` SCP yakın dövüş beyaz listesidir; `All` desteklenen her SCP vuruşuna izin verir.
 
 Mesaj şu token'ları kullanıyorsa: `{attacker_i}`, `{attacker_name}`, `{a_pos}`, `{a_room}`, `{a_zone}`, `{a_role}`, `{s_pos}`, `{s_room}`, `{s_zone}`, `{a_item}`, `{damage}`.
 

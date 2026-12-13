@@ -1,14 +1,14 @@
 # ZAMERT wiki
 
-Usage manual for 2.1.0. The pages are the same in five languages. Code samples are identical, so a script copied from one language runs as written.
+Manual of ZAMERT 3. The pages are the same in five languages. Code samples are identical, so a script copied from one language runs as written.
 
 | | |
 |---|---|
-| Türkçe | [Kurulum](tr/install.md) · [Unity](tr/unity.md) · [Lua](tr/lua.md) · [Bileşenler](tr/components.md) · [Kapılar](tr/doors.md) · [Sunucu](tr/server.md) |
-| English | [Install](en/install.md) · [Unity](en/unity.md) · [Lua](en/lua.md) · [Components](en/components.md) · [Doors](en/doors.md) · [Server](en/server.md) |
-| Русский | [Установка](ru/install.md) · [Unity](ru/unity.md) · [Lua](ru/lua.md) · [Компоненты](ru/components.md) · [Двери](ru/doors.md) · [Сервер](ru/server.md) |
-| 中文 | [安装](zh/install.md) · [Unity](zh/unity.md) · [Lua](zh/lua.md) · [组件](zh/components.md) · [门](zh/doors.md) · [服务器](zh/server.md) |
-| 한국어 | [설치](ko/install.md) · [Unity](ko/unity.md) · [Lua](ko/lua.md) · [컴포넌트](ko/components.md) · [문](ko/doors.md) · [서버](ko/server.md) |
+| Türkçe | [Resimli anlatım](tr/wiki.md) · [Kılavuz](tr/index.md) · [Hızlı başlangıç](tr/quickstart.md) · [Modlar](tr/mods.md) · [Tarifler](tr/cookbook.md) · [Stüdyo](tr/studio.md) · [Komutlar](tr/commands.md) · [Klasik bileşenler](tr/components.md) |
+| English | [Visual guide with pictures](en/wiki.md) · [Manual](en/index.md) · [Quickstart](en/quickstart.md) · [Mods](en/mods.md) · [Cookbook](en/cookbook.md) · [Studio](en/studio.md) · [Commands](en/commands.md) · [Classic components](en/components.md) |
+| Русский | [Наглядное руководство с картинками](ru/wiki.md) · [Руководство](ru/index.md) · [Быстрый старт](ru/quickstart.md) · [Моды](ru/mods.md) · [Рецепты](ru/cookbook.md) · [Студия](ru/studio.md) · [Команды](ru/commands.md) · [Классические компоненты](ru/components.md) |
+| 中文 | [图解指南](zh/wiki.md) · [手册](zh/index.md) · [快速上手](zh/quickstart.md) · [模组](zh/mods.md) · [范例](zh/cookbook.md) · [工作室](zh/studio.md) · [命令](zh/commands.md) · [经典组件](zh/components.md) |
+| 한국어 | [그림으로 보는 안내서](ko/wiki.md) · [설명서](ko/index.md) · [빠른 시작](ko/quickstart.md) · [모드](ko/mods.md) · [예제](ko/cookbook.md) · [스튜디오](ko/studio.md) · [명령어](ko/commands.md) · [기존 컴포넌트](ko/components.md) |
 
 ![Compile path](assets/pipeline.svg)
 

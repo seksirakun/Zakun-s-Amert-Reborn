@@ -18,7 +18,7 @@ Lua Module is a component. The script runs on the object you put it on. A shared
 | `Tick Interval` | Seconds between `on_tick`. Below `0.1` the tick is off. |
 | `Script Group` | Your label. Read it as `object.scriptGroup`. |
 
-Compile with `SchematicManager → Compile Lua Modules` or Compile All. The file is `{Name}-LuaModules.json`.
+Compile with `SchematicManager > Compile Lua Modules` or Compile All. The file is `{Name}-LuaModules.json`.
 
 ## What runs, and when
 
@@ -168,7 +168,7 @@ api.trigger_group("doors", "custom")
 api.counter_add("button", 1)           -- Counter by code or name
 api.timer_start("clock")
 api.timer_stop("clock")
-api.light_set("lamp", 2)               -- intensity, 0 turns it off
+api.light_set("lamp", true, 2)         -- on or off, then the brightness if you give one
 api.rotator_speed("fan", 0, 90, 0)
 api.mover_restart("platform")
 api.spawn_schematic("SubRoom")         -- Schematic Anchor by name, or spawn that schematic name here
@@ -253,7 +253,7 @@ Every ZAMERT component has a `Lua Events` list. That is the older hook: a short 
 | `Tick` | where the component ticks |
 | `Custom` | `Custom Event Name`, also `api.trigger` |
 
-Each row has priority, chance (`0`–`1`), cooldown, run once, run when cancelled, stop on success. Inline or a file, same path rules.
+Each row has priority, chance (`0`-`1`), cooldown, run once, run when cancelled, stop on success. Inline or a file, same path rules.
 
 Inside an event script the globals are the same (`player`, `object`, `api`). `ctx.cancelled`, `ctx.damage`, `ctx.currentHealth` depend on the event. `api.cancel()` / `api.uncancel()` mark the context. `api.stop()` stops later bindings of this event. Pickup events can `api.remove_pickup()` or `api.keep_pickup()`.
 

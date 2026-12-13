@@ -4,12 +4,12 @@
 
 ## Порядок
 
-На корне schematic стоит компонент MER `Schematic`. Имя GameObject — имя папки. Переименуйте корень до сборки.
+На корне schematic стоит компонент MER `Schematic`. Имя GameObject - имя папки. Переименуйте корень до сборки.
 
 1. Соберите сетку в редакторе MER.
 2. Скомпилируйте её ProjectMER. Каталог берётся из `SchematicManager.Config.ExportPath`. Если пути нет, ZAMERT пишет в `Desktop\MapEditorReborn_CompiledSchematics`.
 3. Повесьте компоненты ZAMERT на детей этого schematic.
-4. `SchematicManager → Compile All ZAMERT`.
+4. `SchematicManager > Compile All ZAMERT`.
 
 Шаг 4 пишет в папку из шага 2. Если папки нет, Console пишет `could not find the compiled-schematics directory`, и файлы не появляются.
 
@@ -25,7 +25,7 @@
 
 Function Executor отдельно. Он на корне schematic и пишет `{Имя}-Functions.json`.
 
-Interactable Teleporter пишет `{TargetMapName}-ITeleporters.json` в корень экспорта, не внутрь папки schematic. `ObjectId` в этом файле — индекс телепорта с единицы. Скопируйте файл в каталог Maps у MER, рядом с картой.
+Interactable Teleporter пишет `{TargetMapName}-ITeleporters.json` в корень экспорта, не внутрь папки schematic. `ObjectId` в этом файле - индекс телепорта с единицы. Скопируйте файл в каталог Maps у MER, рядом с картой.
 
 ## Поля идентификации
 
@@ -43,9 +43,9 @@ Interactable Teleporter пишет `{TargetMapName}-ITeleporters.json` в кор
 
 ## Клавиши
 
-`InputKeyCode` — число Unity `KeyCode`. `E` это 101, `F` это 102, `None` это 0. У Lua Module 0 значит, что у модуля нет клавиши.
+`InputKeyCode` - число Unity `KeyCode`. `E` это 101, `F` это 102, `None` это 0. У Lua Module 0 значит, что у модуля нет клавиши.
 
-Сервер регистрирует одну строку Server-Specific Settings на каждую отдельную клавишу: `ZAMERT - Interactable Object - E`. Игрок назначает её один раз. Предложенная клавиша — та, что вы выбрали; игрок может переназначить. `DisableSSS` в конфиге отключает регистрацию, и тогда ни одна клавиша ZAMERT не работает.
+Сервер регистрирует одну строку Server-Specific Settings на каждую отдельную клавишу: `ZAMERT - Interactable Object - E`. Игрок назначает её один раз. Предложенная клавиша - та, что вы выбрали; игрок может переназначить. `DisableSSS` в конфиге отключает регистрацию, и тогда ни одна клавиша ZAMERT не работает.
 
 Нажатие E на клавиатуре ничего не делает, пока этой строки нет и игрок её не назначил. Наблюдатели не вызывают её.
 
@@ -59,4 +59,4 @@ Interactable Teleporter пишет `{TargetMapName}-ITeleporters.json` в кор
 
 ## Файл скрипта рядом с картой
 
-`ScriptPath` — имя файла относительно папки schematic или абсолютный путь. Непустой `Inline Script` важнее. Пример: в папке schematic лежит `buttons.lua`, в поле Script Path модуля написано `buttons.lua`.
+`ScriptPath` - имя файла относительно папки schematic или абсолютный путь. Непустой `Inline Script` важнее. Пример: в папке schematic лежит `buttons.lua`, в поле Script Path модуля написано `buttons.lua`.

@@ -24,7 +24,7 @@ Kapının duracağı yere, boş objeye Map Door koy. O objenin dönüşü ve öl
 
 ![Map Door değerleri](../assets/doors.svg)
 
-Sunucu schematic doğunca bu tabloyu uygular. ProjectMER'in kendi enum'u daha kısadır (0–4) ve bu sayılarla uyuşmaz. ZAMERT çevirir. Eski `MapDoors.json` dosyalarının numaralarını "düzeltmek" için değiştirme.
+Sunucu schematic doğunca bu tabloyu uygular. ProjectMER'in kendi enum'u daha kısadır (0-4) ve bu sayılarla uyuşmaz. ZAMERT çevirir. Eski `MapDoors.json` dosyalarının numaralarını "düzeltmek" için değiştirme.
 
 Lua'da, çalışma anında bu enum'dan geçmezsin:
 

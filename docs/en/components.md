@@ -2,7 +2,7 @@
 
 [Manual](index.md) · [Install](install.md) · [Unity](unity.md) · [Lua](lua.md) · [Doors and prefabs](doors.md) · [Server](server.md)
 
-Menu: `SchematicManager → Compile All ZAMERT`. Each row is one component, the JSON suffix, and the file it produces for a schematic named `Hall`.
+Menu: `SchematicManager > Compile All ZAMERT`. Each row is one component, the JSON suffix, and the file it produces for a schematic named `Hall`.
 
 | Component | Suffix | File |
 |---|---|---|
@@ -29,7 +29,7 @@ Menu: `SchematicManager → Compile All ZAMERT`. Each row is one component, the 
 | Counter | `Counters` | |
 | Lua Module | `LuaModules` | |
 | Function Executor | `Functions` | `Hall-Functions.json`, on the root |
-| Interactable Teleporter | — | `{MapName}-ITeleporters.json` in the export root |
+| Interactable Teleporter | - | `{MapName}-ITeleporters.json` in the export root |
 
 The `F` file is written when **Use Script Value** is on. Those fields are `ScriptValue` nodes (a constant, a variable, a random, a player stat) instead of raw numbers. The property names inside are the same ones old maps already use.
 
@@ -62,7 +62,7 @@ Detection is the config `InteractableObjectDetectionMode`: ray only, ray plus a 
 
 ## Health Object
 
-`Health`, `ArmorEfficient` (0–100), `DeadType`, `DeadActionDelay`, `ResetHPTo`, `DoNotDestroyAfterDeath`. `whitelistWeapons` limits which held items hurt it. `AllowedScpDamageTypes` is the SCP melee whitelist; `All` allows every supported SCP hit.
+`Health`, `ArmorEfficient` (0-100), `DeadType`, `DeadActionDelay`, `ResetHPTo`, `DoNotDestroyAfterDeath`. `whitelistWeapons` limits which held items hurt it. `AllowedScpDamageTypes` is the SCP melee whitelist; `All` allows every supported SCP hit.
 
 Message format tokens, if a message uses them: `{attacker_i}`, `{attacker_name}`, `{a_pos}`, `{a_room}`, `{a_zone}`, `{a_role}`, `{s_pos}`, `{s_room}`, `{s_zone}`, `{a_item}`, `{damage}`.
 
@@ -132,4 +132,4 @@ Custom Collider is a gameplay collider exported with the schematic (`Colliders.j
 
 Groovy Noise is a named, reusable action bundle. Other components call it by the id (`GroovieNoiseId`) or by `Script Group`. `GroovyNoiseFireOnEnable` (default on) fires a Groovy Noise once when something sets its `Active` on. Old multi-stage doors depend on that.
 
-Custom Interactable Toy is the interactable aimed at primitive toys: `IncludeRootPrimitive`, `IncludeChildPrimitives`, `ToyScaleMultiplier` (default 1.3), plus the same action and deny lists. It is what `EnableIoToys` swaps in for the keycodes you list.
+Custom Interactable Toy is the interactable aimed at primitive toys: `IncludeRootPrimitive`, `IncludeChildPrimitives`, `ToyScaleMultiplier` (default 1.3, not used at the moment), plus the same action and deny lists. It is what `EnableIoToys` swaps in for the keycodes you list.

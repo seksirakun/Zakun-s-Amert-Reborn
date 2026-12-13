@@ -20,7 +20,7 @@ From this repo:
 dotnet build ZAMERT\ZAMERT.csproj -c Release
 ```
 
-Output: `ZAMERT\bin\Release\`.
+Output: `ZAMERT\bin\Release\`. ZAMERT 3 is a drop-in replacement: the DLL has the same name, and maps made for 2.1.0 load unchanged.
 
 | File | Where it goes |
 |---|---|
@@ -41,15 +41,19 @@ The audio directory is created if it is missing:
 
 Put clips there. Loop Speaker's `AudioName` is the file name inside that folder.
 
+## Language
+
+ZAMERT writes its messages in English. Set `language` in the `nextgen` section of the config to `tr`, `ru`, `zh` or `ko` for Turkish, Russian, Chinese or Korean. The Unity tools have their own choice in the toolbar of the studio.
+
 ## Check that it loaded
 
-Remote Admin:
+Remote Admin or the server console:
 
 ```text
 zamert
 ```
 
-The reply includes the version and, once a round has spawned schematics, how many live ZAMERT objects exist.
+The reply includes the version, the packages and schematics with logic that run, and, once a round has spawned schematics, how many live ZAMERT objects exist. All commands are listed in [Commands and config](commands.md).
 
 ```text
 zamert prefabs
@@ -66,12 +70,14 @@ Drops cached clips so the next playback reads the files again.
 
 ## Unity tools
 
-The server DLL does not contain the editor scripts. Copy the repo's `Tools` folder into the map project:
+The server DLL does not contain the editor scripts. Copy the repo's `Tools` folder (including `Nextgen`) into the map project:
 
 ```text
 YourMapProject\Assets\ZAMERT\
 ```
 
-Use Unity 2021.3.17f1. After the scripts compile, the menu bar has `SchematicManager`. If the menu is missing, the scripts are not under `Assets`, or the Console has compile errors from an editor mismatch.
+Use Unity 2021.3.17f1. After the scripts compile, the menu bar has `SchematicManager` and `ZAMERT Nextgen`. If the menu is missing, the scripts are not under `Assets`, or the Console has compile errors from an editor mismatch.
 
-The next page is the compile order. MER has to export the schematic before ZAMERT can write its JSON.
+Open **ZAMERT Nextgen > Settings** and check that the server folder is the `LabAPI/configs` folder of your server: F7 sends your work there.
+
+Next: the [Quickstart](quickstart.md). For the classic components, [Unity](unity.md) has the compile order: MER has to export the schematic before ZAMERT can write its JSON.

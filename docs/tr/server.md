@@ -2,18 +2,9 @@
 
 [Kılavuz](index.md) · [Kurulum](install.md) · [Unity](unity.md) · [Lua](lua.md) · [Bileşenler](components.md) · [Kapılar ve prefab](doors.md)
 
-Config ilk açılışta oluşur. Aşağıdaki değerler 2.1.0 varsayılanlarıdır.
+Klasik bileşenlerin config'i. İlk açılışta oluşur. ZAMERT Nextgen'in ayarları ve bütün komutlar [Komutlar ve config](commands.md) sayfasında.
 
-## Remote Admin
-
-| Komut | |
-|---|---|
-| `zamert` veya `zm` | Sürüm, schematic sayısı, raunt değişkenleri, bileşene göre ayaktaki obje sayısı. |
-| `zamert prefabs` | Network prefab listesini tazeler, DLL'in yanına `ZAMERT-prefabs.txt` yazar, ilk 12 adı basar. |
-| `zamert prefabs door` | Aynı, filtreli. Filtre alt stringdir. |
-| `zamert audio` | Önbellekteki ses kliplerini unutur. |
-
-Prefab dosyası, ad kopyalayacağın dosyadır. Komutu her çalıştırışında, komutu çalıştıran sunucudan yeniden yazılır.
+`zamert prefabs`, ad kopyalayacağın network prefab listesini yazar. Komutu her çalıştırışında, komutu çalıştıran sunucudan yeniden yazılır.
 
 ## Config
 
@@ -29,7 +20,7 @@ Prefab dosyası, ad kopyalayacağın dosyadır. Komutu her çalıştırışında
 | `IoToysDebug` | false | Toy interactable'ın durduğu yerde görünen primitive. |
 | `IoToysBothModes` | false | Hem toy hem settings tuşu. 200 ms, bir basış iki kez çalışmasın diye. |
 | `InteractableObjectDetectionMode` | RaycastWithAssist | `RaycastOnly`, `RaycastWithAssist`, `ProximityOnly`. |
-| `InteractableObjectAssistSphereRadius` | 0.35 | Assist yoklama boyu. |
+| `InteractableObjectAssistSphereRadius` | 0.35 | Kullanılmıyor. Eski config dosyaları yüklensin diye duruyor. |
 | `InteractableObjectAssistAngleDegrees` | 12 | Assist nişan konisi. |
 | `LuaEnabled` | true | Lua Module ve Lua Events ana anahtarı. |
 | `LuaCacheFileScripts` | true | `ScriptPath` dosyalarını önbelleğe al, yazılma zamanı değişince yeniden yükle. |
@@ -37,10 +28,10 @@ Prefab dosyası, ad kopyalayacağın dosyadır. Komutu her çalıştırışında
 | `LuaAllowDelayedCallbacks` | true | `api.delay` ve `api.repeat_every`. |
 | `LuaMaxRepeatCount` | 100 | `api.repeat_every` tavanı. |
 | `LuaLogApiErrors` | true | Bozuk `api.*` çağrısını sessiz nil yerine logla. |
-| `AutoRun` | false | MER kapı doğurma kancası. O kancayı bilmiyorsan kapalı bırak. |
+| `AutoRun` | false | Kullanılmıyor. Eski config dosyaları yüklensin diye duruyor. |
 | `GroovyNoiseFireOnEnable` | true | Groovy Noise açılınca bir kez çalışır. |
 | `DisableSSS` | false | ZAMERT tuşlarını ve ses kaydırıcısını kaydetme. |
-| `CustomSpawnPointEnable` | true | Özel spawn noktası desteği. |
+| `CustomSpawnPointEnable` | true | Artık kullanılmıyor: özel spawn noktalarını ProjectMER hallediyor. |
 | `MaxFunctionWaitSeconds` | 600 | Function Executor `Wait` ve `api.wait` tavanı. 0, tavan yok. |
 | `LogSchematicSummary` | true | Schematic başına bir satır: kaç satır yüklendi, kaçı atlandı. |
 | `LuaAutoYieldInstructions` | 2500 | Lua Module bir kare vermeden önce işleyeceği komut sayısı. |
@@ -62,9 +53,9 @@ Dosyalar `AudioFolderPath` içindedir. Dosyayı değiştirdikten sonra `zamert a
 
 ## Script ne zaman ölür
 
-`api.wait` çağırmayan Lua Module komut hakkını bitirir ve durur. Log satırı: `Lua on {obje} was stopped because it ran too long without api.wait()`. Döngünün içine `api.wait` koy. O modülde 8 coroutine zaten çalışıyorsa `already has 8 running scripts` çıkar.
+`api.wait` çağırmayan Lua Module komut hakkını bitirir ve durur. Log satırı: `Lua on {object} was stopped because it ran too long without api.wait()`. Döngünün içine `api.wait` koy. O modülde 8 coroutine zaten çalışıyorsa `already has 8 running scripts` çıkar.
 
-Sözdizimi veya çalışma hatası `Lua module failed to start` ya da `Lua failed on {obje}` diye düşer, yanında Lua mesajı vardır. `LuaLogApiErrors`, `api.give_item` ve diğer yardımcılardaki hataları (bilinmeyen eşya adı, nil oyuncu) scriptin tamamını öldürmeden kapsar.
+Sözdizimi veya çalışma hatası `Lua module failed to start` ya da `Lua failed on {object}` diye düşer, yanında Lua mesajı vardır. `LuaLogApiErrors`, `api.give_item` ve diğer yardımcılardaki hataları (bilinmeyen eşya adı, nil oyuncu) scriptin tamamını öldürmeden kapsar.
 
 ## Eski haritalar
 
