@@ -1,0 +1,20 @@
+{
+  "Format": 1,
+  "Id": "lobby",
+  "Name": "Lobby Room",
+  "Version": "1.0.0",
+  "Author": "ZAMERT",
+  "Description": "Players wait for the round in their own room high above the surface, with the countdown on their screen.",
+  "ZamertVersion": "3.0.0",
+  "Spawns": [
+    {
+      "Schematic": "ZamertLobby",
+      "Room": "Outside",
+      "Position": {
+        "X": 0,
+        "Y": 100,
+        "Z": 0
+      }
+    }
+  ]
+}

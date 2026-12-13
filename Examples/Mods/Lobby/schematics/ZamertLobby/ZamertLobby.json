@@ -1,0 +1,894 @@
+{
+  "RootObjectId": 1,
+  "Blocks": [
+    {
+      "Name": "Floor",
+      "ObjectId": 2,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": -0.25,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 16,
+        "y": 0.5,
+        "z": 16
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#2B2D31FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Platform",
+      "ObjectId": 3,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.1,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 5,
+        "y": 0.1,
+        "z": 5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#3A3D45FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "PlatformGlow",
+      "ObjectId": 4,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.205,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 4,
+        "y": 0.005,
+        "z": 4
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#00C2FFFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "WallNorth",
+      "ObjectId": 5,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 3,
+        "z": 8.25
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 17,
+        "y": 6,
+        "z": 0.5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#1E1F23FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallSouth",
+      "ObjectId": 6,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 3,
+        "z": -8.25
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 17,
+        "y": 6,
+        "z": 0.5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#1E1F23FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallEast",
+      "ObjectId": 7,
+      "ParentId": 1,
+      "Position": {
+        "x": 8.25,
+        "y": 3,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.5,
+        "y": 6,
+        "z": 16
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#1E1F23FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallWest",
+      "ObjectId": 8,
+      "ParentId": 1,
+      "Position": {
+        "x": -8.25,
+        "y": 3,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.5,
+        "y": 6,
+        "z": 16
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#1E1F23FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Ceiling",
+      "ObjectId": 9,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 6.25,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 17,
+        "y": 0.5,
+        "z": 17
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#141518FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "StripNorth",
+      "ObjectId": 10,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.03,
+        "z": 7.9
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 15.8,
+        "y": 0.06,
+        "z": 0.2
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#00C2FFFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "StripSouth",
+      "ObjectId": 11,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.03,
+        "z": -7.9
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 15.8,
+        "y": 0.06,
+        "z": 0.2
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#00C2FFFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "StripEast",
+      "ObjectId": 12,
+      "ParentId": 1,
+      "Position": {
+        "x": 7.9,
+        "y": 0.03,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.2,
+        "y": 0.06,
+        "z": 15.8
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#00C2FFFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "StripWest",
+      "ObjectId": 13,
+      "ParentId": 1,
+      "Position": {
+        "x": -7.9,
+        "y": 0.03,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.2,
+        "y": 0.06,
+        "z": 15.8
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#00C2FFFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "BandNorth",
+      "ObjectId": 14,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 4.6,
+        "z": 7.95
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 15.8,
+        "y": 0.15,
+        "z": 0.1
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#00C2FFFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "BandSouth",
+      "ObjectId": 15,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 4.6,
+        "z": -7.95
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 15.8,
+        "y": 0.15,
+        "z": 0.1
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#00C2FFFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "BandEast",
+      "ObjectId": 16,
+      "ParentId": 1,
+      "Position": {
+        "x": 7.95,
+        "y": 4.6,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.1,
+        "y": 0.15,
+        "z": 15.8
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#00C2FFFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "BandWest",
+      "ObjectId": 17,
+      "ParentId": 1,
+      "Position": {
+        "x": -7.95,
+        "y": 4.6,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.1,
+        "y": 0.15,
+        "z": 15.8
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#00C2FFFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "Pillar1",
+      "ObjectId": 18,
+      "ParentId": 1,
+      "Position": {
+        "x": 7.4,
+        "y": 3,
+        "z": 7.4
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.7,
+        "y": 3,
+        "z": 0.7
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#3A3D45FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Pillar2",
+      "ObjectId": 19,
+      "ParentId": 1,
+      "Position": {
+        "x": -7.4,
+        "y": 3,
+        "z": 7.4
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.7,
+        "y": 3,
+        "z": 0.7
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#3A3D45FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Pillar3",
+      "ObjectId": 20,
+      "ParentId": 1,
+      "Position": {
+        "x": 7.4,
+        "y": 3,
+        "z": -7.4
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.7,
+        "y": 3,
+        "z": 0.7
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#3A3D45FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Pillar4",
+      "ObjectId": 21,
+      "ParentId": 1,
+      "Position": {
+        "x": -7.4,
+        "y": 3,
+        "z": -7.4
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.7,
+        "y": 3,
+        "z": 0.7
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#3A3D45FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Bench1Seat",
+      "ObjectId": 22,
+      "ParentId": 1,
+      "Position": {
+        "x": 5.5,
+        "y": 0.45,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 0.15,
+        "z": 4
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#5A4636FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Bench1LegA",
+      "ObjectId": 23,
+      "ParentId": 1,
+      "Position": {
+        "x": 5.5,
+        "y": 0.2,
+        "z": -1.6
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.8,
+        "y": 0.4,
+        "z": 0.2
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#3A3D45FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Bench1LegB",
+      "ObjectId": 24,
+      "ParentId": 1,
+      "Position": {
+        "x": 5.5,
+        "y": 0.2,
+        "z": 1.6
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.8,
+        "y": 0.4,
+        "z": 0.2
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#3A3D45FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Bench2Seat",
+      "ObjectId": 25,
+      "ParentId": 1,
+      "Position": {
+        "x": -5.5,
+        "y": 0.45,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 0.15,
+        "z": 4
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#5A4636FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Bench2LegA",
+      "ObjectId": 26,
+      "ParentId": 1,
+      "Position": {
+        "x": -5.5,
+        "y": 0.2,
+        "z": -1.6
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.8,
+        "y": 0.4,
+        "z": 0.2
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#3A3D45FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Bench2LegB",
+      "ObjectId": 27,
+      "ParentId": 1,
+      "Position": {
+        "x": -5.5,
+        "y": 0.2,
+        "z": 1.6
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.8,
+        "y": 0.4,
+        "z": 0.2
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#3A3D45FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Lamp1",
+      "ObjectId": 28,
+      "ParentId": 1,
+      "Position": {
+        "x": 4.5,
+        "y": 5.3,
+        "z": 4.5
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFE3BCFF",
+        "Intensity": 1.2,
+        "Range": 9,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Lamp2",
+      "ObjectId": 29,
+      "ParentId": 1,
+      "Position": {
+        "x": -4.5,
+        "y": 5.3,
+        "z": 4.5
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFE3BCFF",
+        "Intensity": 1.2,
+        "Range": 9,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Lamp3",
+      "ObjectId": 30,
+      "ParentId": 1,
+      "Position": {
+        "x": 4.5,
+        "y": 5.3,
+        "z": -4.5
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFE3BCFF",
+        "Intensity": 1.2,
+        "Range": 9,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Lamp4",
+      "ObjectId": 31,
+      "ParentId": 1,
+      "Position": {
+        "x": -4.5,
+        "y": 5.3,
+        "z": -4.5
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFE3BCFF",
+        "Intensity": 1.2,
+        "Range": 9,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Glow",
+      "ObjectId": 32,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 2.5,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#00C2FFFF",
+        "Intensity": 0.8,
+        "Range": 7,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Title",
+      "ObjectId": 33,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 3.3,
+        "z": 7.9
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "BlockType": 8,
+      "Properties": {
+        "Text": "<size=200%><b>ZAMERT LOBBY</b></size>\nThe round starts soon.",
+        "DisplaySize": {
+          "x": 7,
+          "y": 2
+        }
+      }
+    },
+    {
+      "Name": "Exit",
+      "ObjectId": 34,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 3.3,
+        "z": -7.9
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 180,
+        "z": 0
+      },
+      "Scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "BlockType": 8,
+      "Properties": {
+        "Text": "<b>Waiting for players</b>\nSit back and relax.",
+        "DisplaySize": {
+          "x": 7,
+          "y": 2
+        }
+      }
+    },
+    {
+      "Name": "Waypoint",
+      "ObjectId": 35,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 40,
+        "y": 20,
+        "z": 40
+      },
+      "BlockType": 10,
+      "Properties": {}
+    }
+  ]
+}

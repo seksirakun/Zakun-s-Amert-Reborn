@@ -1,0 +1,20 @@
+{
+  "Format": 1,
+  "Id": "surface-garden",
+  "Name": "Surface Garden",
+  "Version": "1.0.0",
+  "Author": "ZAMERT",
+  "Description": "A small garden with a fountain appears on the surface near the NTF spawn. Resting in it heals you.",
+  "ZamertVersion": "3.0.0",
+  "Spawns": [
+    {
+      "Schematic": "ZamertGarden",
+      "Room": "Outside",
+      "Position": {
+        "X": 114,
+        "Y": -5.5,
+        "Z": -44
+      }
+    }
+  ]
+}

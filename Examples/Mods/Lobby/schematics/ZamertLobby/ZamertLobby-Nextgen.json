@@ -1,0 +1,119 @@
+{
+  "Format": 1,
+  "Kind": "schematic",
+  "Name": "ZamertLobby",
+  "Points": [
+    {
+      "Id": "spawn",
+      "Object": {},
+      "Position": {
+        "X": 0,
+        "Y": 0.6,
+        "Z": -2
+      },
+      "Rotation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      }
+    }
+  ],
+  "Scripts": [
+    {
+      "Id": "s12",
+      "Name": "Lobby",
+      "Triggers": [
+        {
+          "Id": "t3",
+          "Event": "Project.Started",
+          "Blocks": [
+            {
+              "Id": "b1",
+              "Type": "lobby.screen",
+              "Args": {
+                "Hidden": "true"
+              }
+            },
+            {
+              "Id": "b2",
+              "Type": "lobby.join",
+              "Args": {
+                "Players": "everyone",
+                "Point": "spawn"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "t6",
+          "Event": "Player.Joined",
+          "Blocks": [
+            {
+              "Id": "b4",
+              "Type": "flow.wait",
+              "Args": {
+                "Seconds": "0.5"
+              }
+            },
+            {
+              "Id": "b5",
+              "Type": "lobby.join",
+              "Args": {
+                "Players": "player",
+                "Point": "spawn"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "t11",
+          "Event": "Timer.Every",
+          "Blocks": [
+            {
+              "Id": "b10",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "inLobby"
+              },
+              "Body": [
+                {
+                  "Id": "b9",
+                  "Type": "flow.if",
+                  "Args": {
+                    "Condition": "lobbyTime < 0"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b7",
+                      "Type": "screen.hint",
+                      "Args": {
+                        "Players": "lobbyGuests",
+                        "Text": "<size=36><b>Waiting for players…</b></size>\n{playerCount} connected",
+                        "Seconds": "1.5"
+                      }
+                    }
+                  ],
+                  "Else": [
+                    {
+                      "Id": "b8",
+                      "Type": "screen.hint",
+                      "Args": {
+                        "Players": "lobbyGuests",
+                        "Text": "<size=36><b>The round starts in {lobbyTime} seconds</b></size>",
+                        "Seconds": "1.5"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "Args": {
+            "Seconds": "1",
+            "OnlyInRound": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

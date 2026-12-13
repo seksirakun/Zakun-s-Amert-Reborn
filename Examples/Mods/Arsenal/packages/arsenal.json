@@ -1,0 +1,246 @@
+{
+  "Format": 1,
+  "Kind": "package",
+  "Name": "Arsenal",
+  "Items": [
+    {
+      "Id": "HealingPistol",
+      "Name": "Healing Pistol",
+      "Description": "Aim at someone and shoot to heal them.",
+      "BaseItem": "GunCOM18",
+      "BlockUse": true,
+      "UseCooldown": 1,
+      "GlowColor": "#39FF6AFF"
+    },
+    {
+      "Id": "LuckyCoin",
+      "Name": "Lucky Coin",
+      "Description": "Flip it and see what happens.",
+      "BaseItem": "Coin",
+      "Uses": 3
+    }
+  ],
+  "Scripts": [
+    {
+      "Id": "s34",
+      "Name": "Healing pistol",
+      "Triggers": [
+        {
+          "Id": "t33",
+          "Event": "Item.Shot",
+          "Blocks": [
+            {
+              "Id": "b32",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "target != nothing"
+              },
+              "Body": [
+                {
+                  "Id": "b29",
+                  "Type": "player.heal",
+                  "Args": {
+                    "Players": "target",
+                    "Amount": "25"
+                  }
+                },
+                {
+                  "Id": "b30",
+                  "Type": "screen.hint",
+                  "Args": {
+                    "Players": "player",
+                    "Text": "You healed {target.Nickname}.",
+                    "Seconds": "2"
+                  }
+                },
+                {
+                  "Id": "b31",
+                  "Type": "screen.hint",
+                  "Args": {
+                    "Players": "target",
+                    "Text": "<color=#39FF6A>{player.Nickname} healed you.</color>",
+                    "Seconds": "2"
+                  }
+                }
+              ]
+            }
+          ],
+          "Args": {
+            "Item": "HealingPistol"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "s49",
+      "Name": "Lucky coin",
+      "Triggers": [
+        {
+          "Id": "t48",
+          "Event": "Item.Used",
+          "Blocks": [
+            {
+              "Id": "b47",
+              "Type": "flow.random",
+              "Args": {},
+              "Body": [
+                {
+                  "Id": "b37",
+                  "Type": "flow.randomcase",
+                  "Args": {
+                    "Weight": "3"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b35",
+                      "Type": "inventory.give",
+                      "Args": {
+                        "Players": "player",
+                        "Item": "Medkit"
+                      }
+                    },
+                    {
+                      "Id": "b36",
+                      "Type": "screen.hint",
+                      "Args": {
+                        "Players": "player",
+                        "Text": "Heads: a medkit!",
+                        "Seconds": "3"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Id": "b40",
+                  "Type": "flow.randomcase",
+                  "Args": {
+                    "Weight": "2"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b38",
+                      "Type": "effect.give",
+                      "Args": {
+                        "Players": "player",
+                        "Effect": "MovementBoost",
+                        "Intensity": "40",
+                        "Seconds": "8"
+                      }
+                    },
+                    {
+                      "Id": "b39",
+                      "Type": "screen.hint",
+                      "Args": {
+                        "Players": "player",
+                        "Text": "Heads: you feel fast!",
+                        "Seconds": "3"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Id": "b43",
+                  "Type": "flow.randomcase",
+                  "Args": {
+                    "Weight": "1"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b41",
+                      "Type": "player.teleportzone",
+                      "Args": {
+                        "Players": "player",
+                        "Zone": "LightContainment"
+                      }
+                    },
+                    {
+                      "Id": "b42",
+                      "Type": "screen.hint",
+                      "Args": {
+                        "Players": "player",
+                        "Text": "Tails: where are you now?",
+                        "Seconds": "3"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Id": "b46",
+                  "Type": "flow.randomcase",
+                  "Args": {
+                    "Weight": "1"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b44",
+                      "Type": "combat.flash",
+                      "Args": {
+                        "Position": "player"
+                      }
+                    },
+                    {
+                      "Id": "b45",
+                      "Type": "screen.hint",
+                      "Args": {
+                        "Players": "player",
+                        "Text": "Tails: flash!",
+                        "Seconds": "3"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "Args": {
+            "Item": "LuckyCoin"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "s55",
+      "Name": "Round start",
+      "Triggers": [
+        {
+          "Id": "t54",
+          "Event": "Server.RoundStarted",
+          "Blocks": [
+            {
+              "Id": "b50",
+              "Type": "flow.wait",
+              "Args": {
+                "Seconds": "1"
+              }
+            },
+            {
+              "Id": "b51",
+              "Type": "inventory.give",
+              "Args": {
+                "Players": "classD",
+                "Item": "LuckyCoin"
+              }
+            },
+            {
+              "Id": "b53",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "scientists.Count > 0"
+              },
+              "Body": [
+                {
+                  "Id": "b52",
+                  "Type": "inventory.give",
+                  "Args": {
+                    "Players": "scientists.Random",
+                    "Item": "HealingPistol"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "Format": 1,
+  "Kind": "schematic",
+  "Name": "ZamertGarden",
+  "Zones": [
+    {
+      "Id": "garden",
+      "Object": {},
+      "Shape": "box",
+      "Center": {
+        "X": 0,
+        "Y": 1.8,
+        "Z": 0
+      },
+      "Size": {
+        "X": 8,
+        "Y": 3.4,
+        "Z": 8
+      }
+    }
+  ],
+  "Scripts": [
+    {
+      "Id": "s28",
+      "Name": "Garden",
+      "Triggers": [
+        {
+          "Id": "t24",
+          "Event": "Zone.Entered",
+          "Blocks": [
+            {
+              "Id": "b23",
+              "Type": "screen.hint",
+              "Args": {
+                "Players": "player",
+                "Text": "<b>The garden</b>\nYou feel better here.",
+                "Seconds": "4"
+              }
+            }
+          ],
+          "Args": {
+            "Zone": "garden"
+          }
+        },
+        {
+          "Id": "t27",
+          "Event": "Zone.Inside",
+          "Blocks": [
+            {
+              "Id": "b26",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "player.Health < player.MaxHealth"
+              },
+              "Body": [
+                {
+                  "Id": "b25",
+                  "Type": "player.heal",
+                  "Args": {
+                    "Players": "player",
+                    "Amount": "2"
+                  }
+                }
+              ]
+            }
+          ],
+          "Args": {
+            "Zone": "garden",
+            "Seconds": "1"
+          }
+        }
+      ]
+    }
+  ]
+}

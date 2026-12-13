@@ -1,0 +1,124 @@
+{
+  "Format": 1,
+  "Kind": "package",
+  "Name": "Robot",
+  "Variables": [
+    {
+      "Name": "friend",
+      "Type": "Player"
+    }
+  ],
+  "Npcs": [
+    {
+      "Id": "robot",
+      "Name": "R0-B0T",
+      "Role": "Tutorial",
+      "Point": {
+        "Id": "robot",
+        "Room": "LczClassDSpawn",
+        "Position": {
+          "X": 0,
+          "Y": 1,
+          "Z": 0
+        }
+      },
+      "Scale": {
+        "X": 0.9,
+        "Y": 0.9,
+        "Z": 0.9
+      },
+      "Wander": true,
+      "TalkRange": 3,
+      "LookRange": 8,
+      "Info": "Press E to talk"
+    }
+  ],
+  "Scripts": [
+    {
+      "Id": "s22",
+      "Name": "Robot",
+      "Triggers": [
+        {
+          "Id": "t21",
+          "Event": "Npc.Talked",
+          "Blocks": [
+            {
+              "Id": "b20",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "friend == player"
+              },
+              "Body": [
+                {
+                  "Id": "b13",
+                  "Type": "var.set",
+                  "Args": {
+                    "Target": "friend",
+                    "Value": "nothing"
+                  }
+                },
+                {
+                  "Id": "b14",
+                  "Type": "npc.stop",
+                  "Args": {
+                    "Npc": "thisNpc"
+                  }
+                },
+                {
+                  "Id": "b15",
+                  "Type": "npc.wander",
+                  "Args": {
+                    "Npc": "thisNpc",
+                    "On": "true"
+                  }
+                },
+                {
+                  "Id": "b16",
+                  "Type": "npc.say",
+                  "Args": {
+                    "Npc": "thisNpc",
+                    "Text": "See you, {player.Nickname}! I'll keep walking.",
+                    "Seconds": "4",
+                    "Range": "12"
+                  }
+                }
+              ],
+              "Else": [
+                {
+                  "Id": "b17",
+                  "Type": "var.set",
+                  "Args": {
+                    "Target": "friend",
+                    "Value": "player"
+                  }
+                },
+                {
+                  "Id": "b18",
+                  "Type": "npc.follow",
+                  "Args": {
+                    "Npc": "thisNpc",
+                    "Player": "player",
+                    "Distance": "2"
+                  }
+                },
+                {
+                  "Id": "b19",
+                  "Type": "npc.say",
+                  "Args": {
+                    "Npc": "thisNpc",
+                    "Text": "Hello {player.Nickname}! I'll come with you. Press E again to say goodbye.",
+                    "Seconds": "4",
+                    "Range": "12"
+                  }
+                }
+              ]
+            }
+          ],
+          "Args": {
+            "Npc": "robot"
+          }
+        }
+      ]
+    }
+  ]
+}

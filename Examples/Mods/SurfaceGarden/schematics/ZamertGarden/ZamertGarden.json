@@ -1,0 +1,788 @@
+{
+  "RootObjectId": 1,
+  "Blocks": [
+    {
+      "Name": "Deck",
+      "ObjectId": 2,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.1,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 8,
+        "y": 0.2,
+        "z": 8
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#8B5A2BFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Post1",
+      "ObjectId": 3,
+      "ParentId": 1,
+      "Position": {
+        "x": 3.6,
+        "y": 1.8,
+        "z": 3.6
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.35,
+        "y": 3,
+        "z": 0.35
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#5C3A1BFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Lantern1",
+      "ObjectId": 4,
+      "ParentId": 1,
+      "Position": {
+        "x": 3.3480000000000003,
+        "y": 2.9,
+        "z": 3.3480000000000003
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.3,
+        "y": 0.3,
+        "z": 0.3
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 0,
+        "Color": "#FFD27FFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "LanternLight1",
+      "ObjectId": 5,
+      "ParentId": 1,
+      "Position": {
+        "x": 3.06,
+        "y": 2.7,
+        "z": 3.06
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFC16EFF",
+        "Intensity": 0.9,
+        "Range": 6,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Post2",
+      "ObjectId": 6,
+      "ParentId": 1,
+      "Position": {
+        "x": -3.6,
+        "y": 1.8,
+        "z": 3.6
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.35,
+        "y": 3,
+        "z": 0.35
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#5C3A1BFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Lantern2",
+      "ObjectId": 7,
+      "ParentId": 1,
+      "Position": {
+        "x": -3.3480000000000003,
+        "y": 2.9,
+        "z": 3.3480000000000003
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.3,
+        "y": 0.3,
+        "z": 0.3
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 0,
+        "Color": "#FFD27FFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "LanternLight2",
+      "ObjectId": 8,
+      "ParentId": 1,
+      "Position": {
+        "x": -3.06,
+        "y": 2.7,
+        "z": 3.06
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFC16EFF",
+        "Intensity": 0.9,
+        "Range": 6,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Post3",
+      "ObjectId": 9,
+      "ParentId": 1,
+      "Position": {
+        "x": 3.6,
+        "y": 1.8,
+        "z": -3.6
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.35,
+        "y": 3,
+        "z": 0.35
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#5C3A1BFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Lantern3",
+      "ObjectId": 10,
+      "ParentId": 1,
+      "Position": {
+        "x": 3.3480000000000003,
+        "y": 2.9,
+        "z": -3.3480000000000003
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.3,
+        "y": 0.3,
+        "z": 0.3
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 0,
+        "Color": "#FFD27FFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "LanternLight3",
+      "ObjectId": 11,
+      "ParentId": 1,
+      "Position": {
+        "x": 3.06,
+        "y": 2.7,
+        "z": -3.06
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFC16EFF",
+        "Intensity": 0.9,
+        "Range": 6,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Post4",
+      "ObjectId": 12,
+      "ParentId": 1,
+      "Position": {
+        "x": -3.6,
+        "y": 1.8,
+        "z": -3.6
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.35,
+        "y": 3,
+        "z": 0.35
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#5C3A1BFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Lantern4",
+      "ObjectId": 13,
+      "ParentId": 1,
+      "Position": {
+        "x": -3.3480000000000003,
+        "y": 2.9,
+        "z": -3.3480000000000003
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.3,
+        "y": 0.3,
+        "z": 0.3
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 0,
+        "Color": "#FFD27FFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "LanternLight4",
+      "ObjectId": 14,
+      "ParentId": 1,
+      "Position": {
+        "x": -3.06,
+        "y": 2.7,
+        "z": -3.06
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFC16EFF",
+        "Intensity": 0.9,
+        "Range": 6,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Roof",
+      "ObjectId": 15,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 3.45,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 8.4,
+        "y": 0.25,
+        "z": 8.4
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#6E1F1FFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "RoofTop",
+      "ObjectId": 16,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 3.75,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 5,
+        "y": 0.35,
+        "z": 5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#6E1F1FFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "FountainBase",
+      "ObjectId": 17,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.55,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 2.2,
+        "y": 0.25,
+        "z": 2.2
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#8A8D91FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "FountainWater",
+      "ObjectId": 18,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.82,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1.9,
+        "y": 0.02,
+        "z": 1.9
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#3FA9F5A0",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "FountainPillar",
+      "ObjectId": 19,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 1.1,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.35,
+        "y": 0.3,
+        "z": 0.35
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#8A8D91FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "FountainTop",
+      "ObjectId": 20,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 1.5,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.45,
+        "y": 0.45,
+        "z": 0.45
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 0,
+        "Color": "#3FA9F5A0",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "FountainLight",
+      "ObjectId": 21,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 1.9,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#7FD4FFFF",
+        "Intensity": 0.7,
+        "Range": 5,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Trunk1",
+      "ObjectId": 22,
+      "ParentId": 1,
+      "Position": {
+        "x": 5.2,
+        "y": 1,
+        "z": 2
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.45,
+        "y": 1,
+        "z": 0.45
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#6B4423FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Leaves1",
+      "ObjectId": 23,
+      "ParentId": 1,
+      "Position": {
+        "x": 5.2,
+        "y": 2.6,
+        "z": 2
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 2,
+        "y": 1.8,
+        "z": 2
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 0,
+        "Color": "#2E8B3AFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "Trunk2",
+      "ObjectId": 24,
+      "ParentId": 1,
+      "Position": {
+        "x": -5.2,
+        "y": 1,
+        "z": -2
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.45,
+        "y": 1,
+        "z": 0.45
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#6B4423FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Leaves2",
+      "ObjectId": 25,
+      "ParentId": 1,
+      "Position": {
+        "x": -5.2,
+        "y": 2.6,
+        "z": -2
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 2,
+        "y": 1.8,
+        "z": 2
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 0,
+        "Color": "#2E8B3AFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "Trunk3",
+      "ObjectId": 26,
+      "ParentId": 1,
+      "Position": {
+        "x": 2,
+        "y": 1,
+        "z": -5.2
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.45,
+        "y": 1,
+        "z": 0.45
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#6B4423FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Leaves3",
+      "ObjectId": 27,
+      "ParentId": 1,
+      "Position": {
+        "x": 2,
+        "y": 2.6,
+        "z": -5.2
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 2,
+        "y": 1.8,
+        "z": 2
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 0,
+        "Color": "#2E8B3AFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "SignPost",
+      "ObjectId": 28,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.9,
+        "z": 4.6
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.15,
+        "y": 1.8,
+        "z": 0.15
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#5C3A1BFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "SignBoard",
+      "ObjectId": 29,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 1.9,
+        "z": 4.55
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 2.6,
+        "y": 0.9,
+        "z": 0.1
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#8B5A2BFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "SignText",
+      "ObjectId": 30,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 1.9,
+        "z": 4.62
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 180,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 8,
+      "Properties": {
+        "Text": "<b>Surface Garden</b>\nRest here and recover.",
+        "DisplaySize": {
+          "x": 2.6,
+          "y": 0.9
+        }
+      }
+    },
+    {
+      "Name": "Waypoint",
+      "ObjectId": 31,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 30,
+        "y": 12,
+        "z": 30
+      },
+      "BlockType": 10,
+      "Properties": {}
+    }
+  ]
+}
