@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>ZamertServerTests</AssemblyName>
+    <RootNamespace>ZamertNext.ServerTests</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Nullable>disable</Nullable>
+    <ScpslManaged Condition="'$(ScpslManaged)' == ''">C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</ScpslManaged>
+    <ZamertDll Condition="'$(ZamertDll)' == ''">..\..\ZAMERT\bin\Release\ZAMERT.dll</ZamertDll>
+    <ZamertLibs Condition="'$(ZamertLibs)' == ''">..\..\ZAMERT\libs</ZamertLibs>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Tools\Nextgen\Components\*.cs" LinkBase="Unity" />
+    <Compile Include="..\..\Tools\Nextgen\Logic\*.cs" LinkBase="Unity" />
+    <Compile Include="..\..\Tools\Nextgen\Editor\ZProjectBuilder.cs" LinkBase="Unity" />
+    <Compile Include="..\..\Tools\Nextgen\Editor\ZModExporter.cs" LinkBase="Unity" />
+    <EmbeddedResource Include="..\..\Examples\Mods\**\*.*" LogicalName="example/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.2.2" ExcludeAssets="runtime" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" ExcludeAssets="runtime" />
+    <Reference Include="ZAMERT"><HintPath>$(ZamertDll)</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="ProjectMER"><HintPath>$(ZamertLibs)\ProjectMER.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ScpslManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(ScpslManaged)\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LabApi"><HintPath>$(ScpslManaged)\LabApi.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Mirror"><HintPath>$(ScpslManaged)\Mirror.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="CommandSystem.Core"><HintPath>$(ScpslManaged)\CommandSystem.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="NorthwoodLib"><HintPath>$(ScpslManaged)\NorthwoodLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="YamlDotNet"><HintPath>$(ScpslManaged)\YamlDotNet.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Pooling"><HintPath>$(ScpslManaged)\Pooling.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ScpslManaged)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ScpslManaged)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(ScpslManaged)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(ScpslManaged)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

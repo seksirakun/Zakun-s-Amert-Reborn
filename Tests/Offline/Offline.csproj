@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <RootNamespace>ZamertNext.Tests</RootNamespace>
+    <AssemblyName>ZamertOfflineTests</AssemblyName>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <Compile Include="*.cs" />
+    <Compile Include="..\..\ZAMERT\Nextgen\Shared\*.cs" LinkBase="Shared" />
+    <Compile Include="..\..\Tools\Nextgen\Logic\*.cs" LinkBase="Logic" />
+  </ItemGroup>
+</Project>
