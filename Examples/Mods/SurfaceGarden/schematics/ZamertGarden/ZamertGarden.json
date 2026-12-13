@@ -749,16 +749,16 @@
         "z": 0
       },
       "Scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
+        "x": 0.25,
+        "y": 0.25,
+        "z": 0.25
       },
       "BlockType": 8,
       "Properties": {
         "Text": "<b>Surface Garden</b>\nRest here and recover.",
         "DisplaySize": {
-          "x": 2.6,
-          "y": 0.9
+          "x": 13,
+          "y": 3
         }
       }
     },
