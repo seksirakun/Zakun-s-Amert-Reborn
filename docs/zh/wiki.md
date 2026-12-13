@@ -293,7 +293,7 @@ ZAMERT 给 Unity 增加一个菜单和一个窗口。下面的场景里有一个
 | 查找错误 | `zamert errors` 会指出哪个积木以及原因。 |
 | 获取房间形状 | `zamert guide Outside`（或 `all`） |
 | 查看自己的位置 | `zamert where` |
-| 现成模组 | 仓库中的 `Examples/Mods`：大厅、机器人、地表花园、武器。 |
+| 现成模组 | 仓库中的 `Examples/Mods`：大厅、机器人、地表花园、武器、小型合作游戏。 |
 
 ## 15. 遇到问题
 

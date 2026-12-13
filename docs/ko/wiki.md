@@ -293,7 +293,7 @@ ZAMERT는 Unity에 메뉴 하나와 창 하나를 더합니다. 아래 장면에
 | 오류 찾기 | `zamert errors`가 어느 블록이 왜 안 되는지 알려 줍니다. |
 | 방 모양 얻기 | `zamert guide Outside` (또는 `all`) |
 | 현재 위치 알기 | `zamert where` |
-| 완성된 모드 | 저장소의 `Examples/Mods`: 로비, 로봇, 지상 정원, 무기. |
+| 완성된 모드 | 저장소의 `Examples/Mods`: 로비, 로봇, 지상 정원, 무기, 작은 협동 게임. |
 
 ## 15. 막혔을 때
 

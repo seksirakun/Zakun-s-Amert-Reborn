@@ -1,0 +1,2024 @@
+{
+  "Format": 1,
+  "Kind": "package",
+  "Name": "ScrapShift",
+  "Settings": [
+    {
+      "Name": "DayLength",
+      "Type": "number",
+      "Default": "300",
+      "Description": "Seconds the crew has each day."
+    },
+    {
+      "Name": "QuotaPerPlayer",
+      "Type": "number",
+      "Default": "60",
+      "Description": "First day quota for each crew member."
+    },
+    {
+      "Name": "QuotaGrowth",
+      "Type": "number",
+      "Default": "1.3",
+      "Description": "The quota is multiplied by this after every day."
+    },
+    {
+      "Name": "ScrapRichness",
+      "Type": "number",
+      "Default": "1.6",
+      "Description": "Scrap is scattered until it is worth this many times the quota (10 to 150 pieces)."
+    },
+    {
+      "Name": "HollowDamage",
+      "Type": "number",
+      "Default": "35",
+      "Description": "Damage of one hit by The Hollow."
+    },
+    {
+      "Name": "ChaseRange",
+      "Type": "number",
+      "Default": "14",
+      "Description": "The Hollow chases crew members this close, in metres."
+    }
+  ],
+  "Variables": [
+    {
+      "Name": "shiftState",
+      "Type": "text",
+      "Scope": "server",
+      "Default": "off",
+      "Note": "off, starting, ship, departing, day or ending."
+    },
+    {
+      "Name": "shiftDay",
+      "Type": "number",
+      "Scope": "server",
+      "Default": "1",
+      "Note": "The day the crew is on."
+    },
+    {
+      "Name": "shiftQuota",
+      "Type": "number",
+      "Scope": "server",
+      "Default": "0",
+      "Note": "What has to be sold today."
+    },
+    {
+      "Name": "shiftSold",
+      "Type": "number",
+      "Scope": "server",
+      "Default": "0",
+      "Note": "What has been sold today."
+    },
+    {
+      "Name": "shiftTime",
+      "Type": "number",
+      "Scope": "server",
+      "Default": "0",
+      "Note": "Seconds until the ship leaves."
+    },
+    {
+      "Name": "bestDay",
+      "Type": "number",
+      "Scope": "project",
+      "Default": "0",
+      "Saved": true,
+      "Note": "The furthest day any crew reached on this server."
+    },
+    {
+      "Name": "spotCount",
+      "Type": "number",
+      "Scope": "project",
+      "Default": "28",
+      "Note": "Scrap lies at the points scrap1 to scrapN. Raise this when you add points."
+    },
+    {
+      "Name": "crew",
+      "Type": "list:Player",
+      "Scope": "project",
+      "Note": "Everyone who belongs to this shift, alive or not. The HUD and the rules use the scavenger role for who is playing now."
+    },
+    {
+      "Name": "left",
+      "Type": "list:Player",
+      "Scope": "project"
+    },
+    {
+      "Name": "lying",
+      "Type": "number",
+      "Scope": "project"
+    },
+    {
+      "Name": "pieces",
+      "Type": "number",
+      "Scope": "project"
+    },
+    {
+      "Name": "spots",
+      "Type": "list:vector",
+      "Scope": "project"
+    },
+    {
+      "Name": "farSpots",
+      "Type": "list:vector",
+      "Scope": "project"
+    },
+    {
+      "Name": "spot",
+      "Type": "vector",
+      "Scope": "project"
+    },
+    {
+      "Name": "held",
+      "Type": "Item",
+      "Scope": "project"
+    },
+    {
+      "Name": "price",
+      "Type": "number",
+      "Scope": "project"
+    },
+    {
+      "Name": "prey",
+      "Type": "Player",
+      "Scope": "project"
+    },
+    {
+      "Name": "hunting",
+      "Type": "bool",
+      "Scope": "project",
+      "Default": "false"
+    }
+  ],
+  "Functions": [
+    {
+      "Id": "f179",
+      "Name": "TakeScrap",
+      "Description": "Takes a piece of scrap from the seller and gives its price. 0 means it is not scrap.",
+      "Inputs": [
+        {
+          "Name": "seller",
+          "Type": "Player"
+        },
+        {
+          "Name": "item",
+          "Type": "Item"
+        }
+      ],
+      "Returns": "number",
+      "Blocks": [
+        {
+          "Id": "b3",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "isItem(item, \"rusty_cog\")"
+          },
+          "Body": [
+            {
+              "Id": "b1",
+              "Type": "inventory.take",
+              "Args": {
+                "Players": "seller",
+                "Item": "rusty_cog"
+              }
+            },
+            {
+              "Id": "b2",
+              "Type": "flow.return",
+              "Args": {
+                "Value": "15"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b6",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "isItem(item, \"broken_radio\")"
+          },
+          "Body": [
+            {
+              "Id": "b4",
+              "Type": "inventory.take",
+              "Args": {
+                "Players": "seller",
+                "Item": "broken_radio"
+              }
+            },
+            {
+              "Id": "b5",
+              "Type": "flow.return",
+              "Args": {
+                "Value": "30"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b9",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "isItem(item, \"sealed_case\")"
+          },
+          "Body": [
+            {
+              "Id": "b7",
+              "Type": "inventory.take",
+              "Args": {
+                "Players": "seller",
+                "Item": "sealed_case"
+              }
+            },
+            {
+              "Id": "b8",
+              "Type": "flow.return",
+              "Args": {
+                "Value": "45"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b12",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "isItem(item, \"glowing_bottle\")"
+          },
+          "Body": [
+            {
+              "Id": "b10",
+              "Type": "inventory.take",
+              "Args": {
+                "Players": "seller",
+                "Item": "glowing_bottle"
+              }
+            },
+            {
+              "Id": "b11",
+              "Type": "flow.return",
+              "Args": {
+                "Value": "70"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b13",
+          "Type": "flow.return",
+          "Args": {
+            "Value": "0"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "f180",
+      "Name": "StartShift",
+      "Description": "Turns everyone into the crew and takes them to the ship.",
+      "Blocks": [
+        {
+          "Id": "b18",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "shiftState != \"off\""
+          },
+          "Body": [
+            {
+              "Id": "b17",
+              "Type": "flow.return",
+              "Args": {
+                "Value": "nothing"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b19",
+          "Type": "var.set",
+          "Args": {
+            "Target": "shiftState",
+            "Value": "\"starting\""
+          }
+        },
+        {
+          "Id": "b20",
+          "Type": "var.set",
+          "Args": {
+            "Target": "shiftDay",
+            "Value": "1"
+          }
+        },
+        {
+          "Id": "b21",
+          "Type": "var.set",
+          "Args": {
+            "Target": "shiftSold",
+            "Value": "0"
+          }
+        },
+        {
+          "Id": "b22",
+          "Type": "var.set",
+          "Args": {
+            "Target": "crew",
+            "Value": "where(everyone, p => p.Role != \"Overwatch\")"
+          }
+        },
+        {
+          "Id": "b23",
+          "Type": "var.set",
+          "Args": {
+            "Target": "shiftQuota",
+            "Value": "QuotaPerPlayer * max(count(crew), 1)"
+          }
+        },
+        {
+          "Id": "b24",
+          "Type": "round.lock",
+          "Args": {
+            "Locked": "true"
+          }
+        },
+        {
+          "Id": "b25",
+          "Type": "decontamination.stop",
+          "Args": {}
+        },
+        {
+          "Id": "b26",
+          "Type": "waves.allow",
+          "Args": {
+            "Wave": "all",
+            "Allow": "false"
+          }
+        },
+        {
+          "Id": "b27",
+          "Type": "flow.call",
+          "Args": {
+            "Function": "GatherCrew"
+          }
+        },
+        {
+          "Id": "b28",
+          "Type": "flow.wait",
+          "Args": {
+            "Seconds": "1"
+          }
+        },
+        {
+          "Id": "b30",
+          "Type": "flow.foreach",
+          "Args": {
+            "List": "crew",
+            "Name": "member"
+          },
+          "Body": [
+            {
+              "Id": "b29",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "Shift.ToShip",
+                "Player": "member"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b31",
+          "Type": "var.set",
+          "Args": {
+            "Target": "shiftState",
+            "Value": "\"ship\""
+          }
+        },
+        {
+          "Id": "b32",
+          "Type": "screen.broadcast",
+          "Args": {
+            "Players": "everyone",
+            "Seconds": "8",
+            "Text": "<color=#FFB000><b>SCRAP SHIFT</b></color>\nDay 1. Pull the red lever on the ship to start."
+          }
+        }
+      ]
+    },
+    {
+      "Id": "f181",
+      "Name": "GatherCrew",
+      "Description": "Gives every crew member who lacks it the scavenger role: the dead, late joiners and anyone a respawn wave took.",
+      "Blocks": [
+        {
+          "Id": "b16",
+          "Type": "flow.foreach",
+          "Args": {
+            "List": "crew",
+            "Name": "member"
+          },
+          "Body": [
+            {
+              "Id": "b15",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "customRole(member) != \"scavenger\" && member.Role != \"Overwatch\""
+              },
+              "Body": [
+                {
+                  "Id": "b14",
+                  "Type": "customrole.give",
+                  "Args": {
+                    "Players": "member",
+                    "Role": "scavenger"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "f182",
+      "Name": "StartDay",
+      "Description": "Scatters scrap, releases The Hollow and sends the crew down.",
+      "Blocks": [
+        {
+          "Id": "b49",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "shiftState != \"ship\""
+          },
+          "Body": [
+            {
+              "Id": "b48",
+              "Type": "flow.return",
+              "Args": {
+                "Value": "nothing"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b50",
+          "Type": "var.set",
+          "Args": {
+            "Target": "shiftState",
+            "Value": "\"departing\""
+          }
+        },
+        {
+          "Id": "b51",
+          "Type": "flow.call",
+          "Args": {
+            "Function": "GatherCrew"
+          }
+        },
+        {
+          "Id": "b52",
+          "Type": "flow.wait",
+          "Args": {
+            "Seconds": "1"
+          }
+        },
+        {
+          "Id": "b53",
+          "Type": "var.set",
+          "Args": {
+            "Target": "shiftTime",
+            "Value": "DayLength"
+          }
+        },
+        {
+          "Id": "b54",
+          "Type": "var.set",
+          "Args": {
+            "Target": "spots",
+            "Value": "where(map(range(1, spotCount), n => point(\"scrap\" + n)), s => s != vec(0, 0, 0))"
+          }
+        },
+        {
+          "Id": "b55",
+          "Type": "var.set",
+          "Args": {
+            "Target": "lying",
+            "Value": "0"
+          }
+        },
+        {
+          "Id": "b56",
+          "Type": "var.set",
+          "Args": {
+            "Target": "pieces",
+            "Value": "0"
+          }
+        },
+        {
+          "Id": "b57",
+          "Type": "flow.while",
+          "Args": {
+            "Condition": "count(spots) > 0 && (lying < shiftQuota * ScrapRichness || pieces < 10) && pieces < 150"
+          },
+          "Body": [
+            {
+              "Id": "b33",
+              "Type": "var.set",
+              "Args": {
+                "Target": "spot",
+                "Value": "randomAround(pick(spots), 0.25) + vec(0, 0.6, 0)"
+              }
+            },
+            {
+              "Id": "b46",
+              "Type": "flow.random",
+              "Args": {},
+              "Body": [
+                {
+                  "Id": "b36",
+                  "Type": "flow.randomcase",
+                  "Args": {
+                    "Weight": "4"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b34",
+                      "Type": "item.spawn",
+                      "Args": {
+                        "Item": "rusty_cog",
+                        "Position": "spot"
+                      }
+                    },
+                    {
+                      "Id": "b35",
+                      "Type": "var.add",
+                      "Args": {
+                        "Target": "lying",
+                        "Amount": "15"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Id": "b39",
+                  "Type": "flow.randomcase",
+                  "Args": {
+                    "Weight": "3"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b37",
+                      "Type": "item.spawn",
+                      "Args": {
+                        "Item": "broken_radio",
+                        "Position": "spot"
+                      }
+                    },
+                    {
+                      "Id": "b38",
+                      "Type": "var.add",
+                      "Args": {
+                        "Target": "lying",
+                        "Amount": "30"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Id": "b42",
+                  "Type": "flow.randomcase",
+                  "Args": {
+                    "Weight": "2"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b40",
+                      "Type": "item.spawn",
+                      "Args": {
+                        "Item": "sealed_case",
+                        "Position": "spot"
+                      }
+                    },
+                    {
+                      "Id": "b41",
+                      "Type": "var.add",
+                      "Args": {
+                        "Target": "lying",
+                        "Amount": "45"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Id": "b45",
+                  "Type": "flow.randomcase",
+                  "Args": {
+                    "Weight": "1"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b43",
+                      "Type": "item.spawn",
+                      "Args": {
+                        "Item": "glowing_bottle",
+                        "Position": "spot"
+                      }
+                    },
+                    {
+                      "Id": "b44",
+                      "Type": "var.add",
+                      "Args": {
+                        "Target": "lying",
+                        "Amount": "70"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Id": "b47",
+              "Type": "var.add",
+              "Args": {
+                "Target": "pieces",
+                "Amount": "1"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b58",
+          "Type": "var.set",
+          "Args": {
+            "Target": "farSpots",
+            "Value": "where(spots, s => distance(s, roomNamed(\"LczClassDSpawn\").Position) > 30)"
+          }
+        },
+        {
+          "Id": "b60",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "count(farSpots) == 0"
+          },
+          "Body": [
+            {
+              "Id": "b59",
+              "Type": "var.set",
+              "Args": {
+                "Target": "farSpots",
+                "Value": "spots"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b61",
+          "Type": "npc.create",
+          "Args": {
+            "Name": "The Hollow",
+            "Position": "pick(farSpots) + vec(0, 1, 0)",
+            "Role": "Scp0492",
+            "Id": "hollow",
+            "lookRange": "8"
+          }
+        },
+        {
+          "Id": "b62",
+          "Type": "var.set",
+          "Args": {
+            "Target": "hunting",
+            "Value": "false"
+          }
+        },
+        {
+          "Id": "b63",
+          "Type": "npc.wander",
+          "Args": {
+            "Npc": "npc(\"hollow\")",
+            "On": "true"
+          }
+        },
+        {
+          "Id": "b64",
+          "Type": "var.set",
+          "Args": {
+            "Target": "shiftState",
+            "Value": "\"day\""
+          }
+        },
+        {
+          "Id": "b66",
+          "Type": "flow.foreach",
+          "Args": {
+            "List": "playersWithCustomRole(\"scavenger\")",
+            "Name": "member"
+          },
+          "Body": [
+            {
+              "Id": "b65",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "Shift.ToBeacon",
+                "Player": "member"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b67",
+          "Type": "screen.broadcast",
+          "Args": {
+            "Players": "playersWithCustomRole(\"scavenger\")",
+            "Seconds": "8",
+            "Text": "<color=#FFB000>Day {shiftDay}</color>: find scrap and sell at least <b>{shiftQuota}</b>.\nSomething else is down here."
+          }
+        }
+      ]
+    },
+    {
+      "Id": "f183",
+      "Name": "CleanUpDay",
+      "Description": "Takes away the scrap, the dropped ship tools and The Hollow.",
+      "Blocks": [
+        {
+          "Id": "b68",
+          "Type": "item.removepickups",
+          "Args": {
+            "Item": "rusty_cog",
+            "Position": "vec(0, 0, 0)"
+          }
+        },
+        {
+          "Id": "b69",
+          "Type": "item.removepickups",
+          "Args": {
+            "Item": "broken_radio",
+            "Position": "vec(0, 0, 0)"
+          }
+        },
+        {
+          "Id": "b70",
+          "Type": "item.removepickups",
+          "Args": {
+            "Item": "sealed_case",
+            "Position": "vec(0, 0, 0)"
+          }
+        },
+        {
+          "Id": "b71",
+          "Type": "item.removepickups",
+          "Args": {
+            "Item": "glowing_bottle",
+            "Position": "vec(0, 0, 0)"
+          }
+        },
+        {
+          "Id": "b72",
+          "Type": "item.removepickups",
+          "Args": {
+            "Item": "ship_key",
+            "Position": "vec(0, 0, 0)"
+          }
+        },
+        {
+          "Id": "b73",
+          "Type": "item.removepickups",
+          "Args": {
+            "Item": "ship_lamp",
+            "Position": "vec(0, 0, 0)"
+          }
+        },
+        {
+          "Id": "b75",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "npc(\"hollow\") != nothing"
+          },
+          "Body": [
+            {
+              "Id": "b74",
+              "Type": "npc.remove",
+              "Args": {
+                "Npc": "npc(\"hollow\")"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "f184",
+      "Name": "EndDay",
+      "Description": "Leaves behind whoever is not on the ship and checks the quota.",
+      "Blocks": [
+        {
+          "Id": "b77",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "shiftState != \"day\""
+          },
+          "Body": [
+            {
+              "Id": "b76",
+              "Type": "flow.return",
+              "Args": {
+                "Value": "nothing"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b78",
+          "Type": "var.set",
+          "Args": {
+            "Target": "shiftState",
+            "Value": "\"ending\""
+          }
+        },
+        {
+          "Id": "b79",
+          "Type": "var.set",
+          "Args": {
+            "Target": "left",
+            "Value": "where(playersWithCustomRole(\"scavenger\"), p => distance(p.Position, roomNamed(\"Outside\").Position + vec(0, 100, 0)) > 30)"
+          }
+        },
+        {
+          "Id": "b82",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "count(left) > 0"
+          },
+          "Body": [
+            {
+              "Id": "b80",
+              "Type": "screen.broadcast",
+              "Args": {
+                "Players": "everyone",
+                "Seconds": "4",
+                "Text": "The ship left {count(left)} crew behind."
+              }
+            },
+            {
+              "Id": "b81",
+              "Type": "player.kill",
+              "Args": {
+                "Players": "left",
+                "Reason": "Left behind by the ship"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b83",
+          "Type": "flow.call",
+          "Args": {
+            "Function": "CleanUpDay"
+          }
+        },
+        {
+          "Id": "b84",
+          "Type": "flow.wait",
+          "Args": {
+            "Seconds": "1"
+          }
+        },
+        {
+          "Id": "b95",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "shiftSold >= shiftQuota"
+          },
+          "Body": [
+            {
+              "Id": "b85",
+              "Type": "screen.broadcast",
+              "Args": {
+                "Players": "everyone",
+                "Seconds": "8",
+                "Replace": "false",
+                "Text": "<color=#7CFF6B>Quota met: {shiftSold} / {shiftQuota}.</color>\nPull the lever for day {shiftDay + 1}."
+              }
+            },
+            {
+              "Id": "b86",
+              "Type": "var.add",
+              "Args": {
+                "Target": "shiftDay",
+                "Amount": "1"
+              }
+            },
+            {
+              "Id": "b87",
+              "Type": "var.set",
+              "Args": {
+                "Target": "shiftQuota",
+                "Value": "round(shiftQuota * QuotaGrowth, 0)"
+              }
+            },
+            {
+              "Id": "b88",
+              "Type": "var.set",
+              "Args": {
+                "Target": "shiftSold",
+                "Value": "0"
+              }
+            },
+            {
+              "Id": "b89",
+              "Type": "flow.call",
+              "Args": {
+                "Function": "GatherCrew"
+              }
+            },
+            {
+              "Id": "b90",
+              "Type": "flow.wait",
+              "Args": {
+                "Seconds": "1"
+              }
+            },
+            {
+              "Id": "b92",
+              "Type": "flow.foreach",
+              "Args": {
+                "List": "crew",
+                "Name": "member"
+              },
+              "Body": [
+                {
+                  "Id": "b91",
+                  "Type": "signal.send",
+                  "Args": {
+                    "Name": "Shift.ToShip",
+                    "Player": "member"
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "b93",
+              "Type": "var.set",
+              "Args": {
+                "Target": "shiftState",
+                "Value": "\"ship\""
+              }
+            }
+          ],
+          "Else": [
+            {
+              "Id": "b94",
+              "Type": "flow.call",
+              "Args": {
+                "Function": "GameOver"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "f185",
+      "Name": "GameOver",
+      "Description": "Ends the shift and gives the server back.",
+      "Blocks": [
+        {
+          "Id": "b97",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "shiftState == \"off\""
+          },
+          "Body": [
+            {
+              "Id": "b96",
+              "Type": "flow.return",
+              "Args": {
+                "Value": "nothing"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b98",
+          "Type": "flow.stopothers",
+          "Args": {
+            "What": "project"
+          }
+        },
+        {
+          "Id": "b99",
+          "Type": "var.set",
+          "Args": {
+            "Target": "shiftState",
+            "Value": "\"off\""
+          }
+        },
+        {
+          "Id": "b101",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "shiftDay > bestDay"
+          },
+          "Body": [
+            {
+              "Id": "b100",
+              "Type": "var.set",
+              "Args": {
+                "Target": "bestDay",
+                "Value": "shiftDay"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b102",
+          "Type": "screen.broadcast",
+          "Args": {
+            "Players": "everyone",
+            "Seconds": "10",
+            "Replace": "false",
+            "Text": "<color=#FF4D4D><b>THE CREW IS FIRED</b></color>\nYou reached day {shiftDay}. Server record: day {bestDay}."
+          }
+        },
+        {
+          "Id": "b103",
+          "Type": "flow.call",
+          "Args": {
+            "Function": "CleanUpDay"
+          }
+        },
+        {
+          "Id": "b104",
+          "Type": "customrole.remove",
+          "Args": {
+            "Players": "crew"
+          }
+        },
+        {
+          "Id": "b105",
+          "Type": "player.setrole",
+          "Args": {
+            "Players": "crew",
+            "Role": "Spectator"
+          }
+        },
+        {
+          "Id": "b106",
+          "Type": "list.clear",
+          "Args": {
+            "List": "crew"
+          }
+        },
+        {
+          "Id": "b107",
+          "Type": "waves.allow",
+          "Args": {
+            "Wave": "all",
+            "Allow": "true"
+          }
+        },
+        {
+          "Id": "b108",
+          "Type": "round.lock",
+          "Args": {
+            "Locked": "false"
+          }
+        },
+        {
+          "Id": "b109",
+          "Type": "decontamination.allow",
+          "Args": {}
+        }
+      ]
+    }
+  ],
+  "Points": [
+    {
+      "Id": "scrap1",
+      "Room": "Lcz914",
+      "Position": {
+        "X": -0.35,
+        "Y": 0.03,
+        "Z": 3.94
+      }
+    },
+    {
+      "Id": "scrap2",
+      "Room": "Lcz914",
+      "Position": {
+        "X": 1.74,
+        "Y": 0.03,
+        "Z": 5.72
+      }
+    },
+    {
+      "Id": "scrap3",
+      "Room": "Lcz914",
+      "Position": {
+        "X": 2.99,
+        "Y": 0.03,
+        "Z": -2.92
+      }
+    },
+    {
+      "Id": "scrap4",
+      "Room": "Lcz914",
+      "Position": {
+        "X": 1.62,
+        "Y": 0.03,
+        "Z": -5.44
+      }
+    },
+    {
+      "Id": "scrap5",
+      "Room": "Lcz914",
+      "Position": {
+        "X": 1.32,
+        "Y": 0.03,
+        "Z": 1.26
+      }
+    },
+    {
+      "Id": "scrap6",
+      "Room": "Lcz173",
+      "Position": {
+        "X": -3.18,
+        "Y": 0.03,
+        "Z": -0.45
+      }
+    },
+    {
+      "Id": "scrap7",
+      "Room": "Lcz173",
+      "Position": {
+        "X": -5.51,
+        "Y": 0.03,
+        "Z": 1.18
+      }
+    },
+    {
+      "Id": "scrap8",
+      "Room": "Lcz173",
+      "Position": {
+        "X": -5.78,
+        "Y": 0.03,
+        "Z": -2.23
+      }
+    },
+    {
+      "Id": "scrap9",
+      "Room": "LczGreenhouse",
+      "Position": {
+        "X": 4.45,
+        "Y": 0.03,
+        "Z": 1.18
+      }
+    },
+    {
+      "Id": "scrap10",
+      "Room": "LczGreenhouse",
+      "Position": {
+        "X": 1.32,
+        "Y": 0.03,
+        "Z": 1.26
+      }
+    },
+    {
+      "Id": "scrap11",
+      "Room": "LczGreenhouse",
+      "Position": {
+        "X": -1.77,
+        "Y": 0.03,
+        "Z": -0.17
+      }
+    },
+    {
+      "Id": "scrap12",
+      "Room": "LczGreenhouse",
+      "Position": {
+        "X": -5.51,
+        "Y": 0.03,
+        "Z": 1.18
+      }
+    },
+    {
+      "Id": "scrap13",
+      "Room": "LczGreenhouse",
+      "Position": {
+        "X": 0.63,
+        "Y": 0.03,
+        "Z": -2.19
+      }
+    },
+    {
+      "Id": "scrap14",
+      "Room": "LczComputerRoom",
+      "Position": {
+        "X": 5.49,
+        "Y": 0.03,
+        "Z": -2.96
+      }
+    },
+    {
+      "Id": "scrap15",
+      "Room": "LczComputerRoom",
+      "Position": {
+        "X": 6.82,
+        "Y": 0.03,
+        "Z": 2.89
+      }
+    },
+    {
+      "Id": "scrap16",
+      "Room": "LczComputerRoom",
+      "Position": {
+        "X": -5.5,
+        "Y": 0.03,
+        "Z": -2.99
+      }
+    },
+    {
+      "Id": "scrap17",
+      "Room": "LczComputerRoom",
+      "Position": {
+        "X": 8.68,
+        "Y": 0.03,
+        "Z": -0.97
+      }
+    },
+    {
+      "Id": "scrap18",
+      "Room": "LczComputerRoom",
+      "Position": {
+        "X": 4.82,
+        "Y": 0.03,
+        "Z": 0.18
+      }
+    },
+    {
+      "Id": "scrap19",
+      "Room": "LczToilets",
+      "Position": {
+        "X": 4.88,
+        "Y": 0.03,
+        "Z": -3.65
+      }
+    },
+    {
+      "Id": "scrap20",
+      "Room": "LczToilets",
+      "Position": {
+        "X": -3.42,
+        "Y": 0.03,
+        "Z": -2.06
+      }
+    },
+    {
+      "Id": "scrap21",
+      "Room": "LczToilets",
+      "Position": {
+        "X": 4.82,
+        "Y": 0.03,
+        "Z": 0.18
+      }
+    },
+    {
+      "Id": "scrap22",
+      "Room": "LczToilets",
+      "Position": {
+        "X": -3.55,
+        "Y": 0.03,
+        "Z": -4.69
+      }
+    },
+    {
+      "Id": "scrap23",
+      "Room": "LczToilets",
+      "Position": {
+        "X": -1.77,
+        "Y": 0.03,
+        "Z": -0.17
+      }
+    },
+    {
+      "Id": "scrap24",
+      "Room": "LczAirlock",
+      "Position": {
+        "X": 1.62,
+        "Y": 0.03,
+        "Z": -5.44
+      }
+    },
+    {
+      "Id": "scrap25",
+      "Room": "LczAirlock",
+      "Position": {
+        "X": -0.28,
+        "Y": 0.03,
+        "Z": -2.05
+      }
+    },
+    {
+      "Id": "scrap26",
+      "Room": "LczAirlock",
+      "Position": {
+        "X": 0.65,
+        "Y": 0.03,
+        "Z": 0.41
+      }
+    },
+    {
+      "Id": "scrap27",
+      "Room": "LczAirlock",
+      "Position": {
+        "X": -1.61,
+        "Y": 0.03,
+        "Z": -6.09
+      }
+    },
+    {
+      "Id": "scrap28",
+      "Room": "LczAirlock",
+      "Position": {
+        "X": -5.19,
+        "Y": 0.03,
+        "Z": -0.09
+      }
+    }
+  ],
+  "Items": [
+    {
+      "Id": "rusty_cog",
+      "Name": "Rusty Cog",
+      "Description": "Scrap worth 15. Carry it to the ship and use the sell hatch.",
+      "BaseItem": "Coin",
+      "BlockUse": true,
+      "GlowColor": "#C9772BFF"
+    },
+    {
+      "Id": "broken_radio",
+      "Name": "Broken Radio",
+      "Description": "Scrap worth 30. Carry it to the ship and use the sell hatch.",
+      "BaseItem": "Radio",
+      "BlockUse": true,
+      "GlowColor": "#3FA7FFFF"
+    },
+    {
+      "Id": "sealed_case",
+      "Name": "Sealed Case",
+      "Description": "Scrap worth 45. Carry it to the ship and use the sell hatch.",
+      "BaseItem": "Medkit",
+      "BlockUse": true,
+      "GlowColor": "#7CFF6BFF"
+    },
+    {
+      "Id": "glowing_bottle",
+      "Name": "Glowing Bottle",
+      "Description": "Scrap worth 70. Carry it to the ship and use the sell hatch.",
+      "BaseItem": "SCP207",
+      "BlockUse": true,
+      "GlowColor": "#C05CFFFF"
+    },
+    {
+      "Id": "ship_key",
+      "Name": "Ship Key",
+      "BaseItem": "KeycardO5",
+      "HintOnPickup": false,
+      "HintOnEquip": false
+    },
+    {
+      "Id": "ship_lamp",
+      "Name": "Ship Lamp",
+      "BaseItem": "Flashlight",
+      "HintOnPickup": false,
+      "HintOnEquip": false
+    }
+  ],
+  "Roles": [
+    {
+      "Id": "scavenger",
+      "Name": "Scavenger",
+      "Description": "Collects scrap for the ship.",
+      "BaseRole": "ClassD",
+      "Info": "Scavenger",
+      "Items": [
+        "ship_key",
+        "ship_lamp"
+      ],
+      "CanEscape": false
+    }
+  ],
+  "Commands": [
+    {
+      "Id": "shift",
+      "Name": "shift",
+      "Description": "Start or stop a Scrap Shift.",
+      "InPlayerConsole": false,
+      "InRemoteAdmin": true,
+      "InServerConsole": true,
+      "Inputs": [
+        {
+          "Name": "action",
+          "Type": "text",
+          "Optional": true
+        }
+      ]
+    },
+    {
+      "Id": "scrap",
+      "Name": "scrap",
+      "Description": "Shows the quota and the time left.",
+      "InPlayerConsole": true
+    }
+  ],
+  "Huds": [
+    {
+      "Id": "quota",
+      "Height": 82,
+      "Align": "left",
+      "Size": 20,
+      "AlwaysOn": true,
+      "VisibleWhen": "shiftState != \"off\" && customRole(player) == \"scavenger\"",
+      "Text": "<color=#FFB000><b>SCRAP SHIFT</b></color>  day {shiftDay}\n{shiftSold} / {shiftQuota}  <color=#7CFF6B>{bar(shiftSold, shiftQuota, 10, \"■\", \"□\")}</color>"
+    },
+    {
+      "Id": "clock",
+      "Height": 72,
+      "Align": "left",
+      "Size": 20,
+      "AlwaysOn": true,
+      "VisibleWhen": "shiftState == \"day\" && customRole(player) == \"scavenger\"",
+      "Text": "Ship leaves in <b>{clock(shiftTime)}</b>"
+    }
+  ],
+  "Scripts": [
+    {
+      "Id": "s147",
+      "Name": "Commands",
+      "Triggers": [
+        {
+          "Id": "t144",
+          "Event": "Command.Used",
+          "Args": {
+            "Command": "shift"
+          },
+          "Blocks": [
+            {
+              "Id": "b141",
+              "Type": "flow.switch",
+              "Args": {
+                "Value": "action"
+              },
+              "Body": [
+                {
+                  "Id": "b135",
+                  "Type": "flow.case",
+                  "Args": {
+                    "Value": "\"start\""
+                  },
+                  "Body": [
+                    {
+                      "Id": "b127",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "inLobby"
+                      },
+                      "Body": [
+                        {
+                          "Id": "b125",
+                          "Type": "command.reply",
+                          "Args": {
+                            "Text": "Start the round first.",
+                            "Success": "false"
+                          }
+                        },
+                        {
+                          "Id": "b126",
+                          "Type": "flow.stop",
+                          "Args": {}
+                        }
+                      ]
+                    },
+                    {
+                      "Id": "b130",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "count(everyone) == 0"
+                      },
+                      "Body": [
+                        {
+                          "Id": "b128",
+                          "Type": "command.reply",
+                          "Args": {
+                            "Text": "There is nobody to send down.",
+                            "Success": "false"
+                          }
+                        },
+                        {
+                          "Id": "b129",
+                          "Type": "flow.stop",
+                          "Args": {}
+                        }
+                      ]
+                    },
+                    {
+                      "Id": "b134",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "shiftState == \"off\""
+                      },
+                      "Body": [
+                        {
+                          "Id": "b131",
+                          "Type": "command.reply",
+                          "Args": {
+                            "Text": "The shift is starting."
+                          }
+                        },
+                        {
+                          "Id": "b132",
+                          "Type": "flow.call",
+                          "Args": {
+                            "Function": "StartShift"
+                          }
+                        }
+                      ],
+                      "Else": [
+                        {
+                          "Id": "b133",
+                          "Type": "command.reply",
+                          "Args": {
+                            "Text": "A shift is already running.",
+                            "Success": "false"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Id": "b140",
+                  "Type": "flow.case",
+                  "Args": {
+                    "Value": "\"stop\""
+                  },
+                  "Body": [
+                    {
+                      "Id": "b139",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "shiftState != \"off\""
+                      },
+                      "Body": [
+                        {
+                          "Id": "b136",
+                          "Type": "command.reply",
+                          "Args": {
+                            "Text": "The shift is over."
+                          }
+                        },
+                        {
+                          "Id": "b137",
+                          "Type": "flow.call",
+                          "Args": {
+                            "Function": "GameOver"
+                          }
+                        }
+                      ],
+                      "Else": [
+                        {
+                          "Id": "b138",
+                          "Type": "command.reply",
+                          "Args": {
+                            "Text": "No shift is running.",
+                            "Success": "false"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Id": "b143",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "action != \"start\" && action != \"stop\""
+              },
+              "Body": [
+                {
+                  "Id": "b142",
+                  "Type": "command.reply",
+                  "Args": {
+                    "Text": "Use: shift start, shift stop. State: {shiftState}, day {shiftDay}, quota {shiftSold}/{shiftQuota}."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Id": "t146",
+          "Event": "Command.Used",
+          "Args": {
+            "Command": "scrap"
+          },
+          "Blocks": [
+            {
+              "Id": "b145",
+              "Type": "command.reply",
+              "Args": {
+                "Text": "Day {shiftDay}, sold {shiftSold} of {shiftQuota}, {clock(shiftTime)} left. Server record: day {bestDay}."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s159",
+      "Name": "Ship controls",
+      "Triggers": [
+        {
+          "Id": "t149",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Shift.StartDay"
+          },
+          "Blocks": [
+            {
+              "Id": "b148",
+              "Type": "flow.call",
+              "Args": {
+                "Function": "StartDay"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "t151",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Shift.EndDay"
+          },
+          "Blocks": [
+            {
+              "Id": "b150",
+              "Type": "flow.call",
+              "Args": {
+                "Function": "EndDay"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "t158",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Shift.Sell"
+          },
+          "Blocks": [
+            {
+              "Id": "b152",
+              "Type": "var.set",
+              "Args": {
+                "Target": "held",
+                "Value": "player.CurrentItem"
+              }
+            },
+            {
+              "Id": "b153",
+              "Type": "flow.call",
+              "Args": {
+                "Function": "TakeScrap",
+                "$seller": "player",
+                "$item": "held"
+              },
+              "Store": "price"
+            },
+            {
+              "Id": "b157",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "price > 0 && shiftState != \"off\""
+              },
+              "Body": [
+                {
+                  "Id": "b154",
+                  "Type": "var.add",
+                  "Args": {
+                    "Target": "shiftSold",
+                    "Amount": "price"
+                  }
+                },
+                {
+                  "Id": "b155",
+                  "Type": "screen.broadcast",
+                  "Args": {
+                    "Players": "playersWithCustomRole(\"scavenger\")",
+                    "Seconds": "4",
+                    "Text": "{player.Nickname} sold scrap for <color=#7CFF6B>{price}</color>. Quota {shiftSold} / {shiftQuota}."
+                  }
+                }
+              ],
+              "Else": [
+                {
+                  "Id": "b156",
+                  "Type": "screen.hint",
+                  "Args": {
+                    "Players": "player",
+                    "Text": "Hold a piece of scrap in your hand to sell it.",
+                    "Seconds": "3"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s169",
+      "Name": "Day clock",
+      "Triggers": [
+        {
+          "Id": "t168",
+          "Event": "Timer.Every",
+          "Args": {
+            "Seconds": "1"
+          },
+          "Blocks": [
+            {
+              "Id": "b165",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "shiftState == \"day\""
+              },
+              "Body": [
+                {
+                  "Id": "b160",
+                  "Type": "var.add",
+                  "Args": {
+                    "Target": "shiftTime",
+                    "Amount": "-1"
+                  }
+                },
+                {
+                  "Id": "b162",
+                  "Type": "flow.if",
+                  "Args": {
+                    "Condition": "shiftTime == 60"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b161",
+                      "Type": "screen.broadcast",
+                      "Args": {
+                        "Players": "playersWithCustomRole(\"scavenger\")",
+                        "Seconds": "5",
+                        "Text": "<color=#FFB000>The ship leaves in one minute.</color>"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Id": "b164",
+                  "Type": "flow.if",
+                  "Args": {
+                    "Condition": "shiftTime <= 0 || count(playersWithCustomRole(\"scavenger\")) == 0"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b163",
+                      "Type": "flow.call",
+                      "Args": {
+                        "Function": "EndDay"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Id": "b167",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "shiftState == \"ship\" && count(playersWithCustomRole(\"scavenger\")) == 0"
+              },
+              "Body": [
+                {
+                  "Id": "b166",
+                  "Type": "flow.call",
+                  "Args": {
+                    "Function": "GameOver"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s171",
+      "Name": "The Hollow",
+      "Triggers": [
+        {
+          "Id": "t170",
+          "Event": "Timer.Every",
+          "Args": {
+            "Seconds": "0.5"
+          },
+          "Blocks": [
+            {
+              "Id": "b124",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "shiftState == \"day\" && npc(\"hollow\") != nothing"
+              },
+              "Body": [
+                {
+                  "Id": "b110",
+                  "Type": "var.set",
+                  "Args": {
+                    "Target": "prey",
+                    "Value": "nearestPlayer(npc(\"hollow\").Position, where(playersWithCustomRole(\"scavenger\"), p => distance(p.Position, roomNamed(\"Outside\").Position + vec(0, 100, 0)) > 30))"
+                  }
+                },
+                {
+                  "Id": "b123",
+                  "Type": "flow.if",
+                  "Args": {
+                    "Condition": "prey != nothing && distance(prey.Position, npc(\"hollow\").Position) <= ChaseRange"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b114",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "distance(prey.Position, npc(\"hollow\").Position) <= 1.8"
+                      },
+                      "Body": [
+                        {
+                          "Id": "b113",
+                          "Type": "flow.cooldown",
+                          "Args": {
+                            "Seconds": "2",
+                            "For": "prey"
+                          },
+                          "Body": [
+                            {
+                              "Id": "b111",
+                              "Type": "player.damage",
+                              "Args": {
+                                "Players": "prey",
+                                "Amount": "HollowDamage",
+                                "Reason": "Caught by The Hollow"
+                              }
+                            },
+                            {
+                              "Id": "b112",
+                              "Type": "screen.hint",
+                              "Args": {
+                                "Players": "prey",
+                                "Text": "<color=#FF4D4D><b>RUN!</b></color>",
+                                "Seconds": "2"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "Id": "b116",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "hunting == false"
+                      },
+                      "Body": [
+                        {
+                          "Id": "b115",
+                          "Type": "screen.hint",
+                          "Args": {
+                            "Players": "prey",
+                            "Text": "<i>You hear wet footsteps behind you...</i>",
+                            "Seconds": "3"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "Id": "b117",
+                      "Type": "var.set",
+                      "Args": {
+                        "Target": "hunting",
+                        "Value": "true"
+                      }
+                    },
+                    {
+                      "Id": "b118",
+                      "Type": "npc.follow",
+                      "Args": {
+                        "Npc": "npc(\"hollow\")",
+                        "Player": "prey",
+                        "Distance": "1"
+                      }
+                    }
+                  ],
+                  "Else": [
+                    {
+                      "Id": "b122",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "hunting"
+                      },
+                      "Body": [
+                        {
+                          "Id": "b119",
+                          "Type": "var.set",
+                          "Args": {
+                            "Target": "hunting",
+                            "Value": "false"
+                          }
+                        },
+                        {
+                          "Id": "b120",
+                          "Type": "npc.stop",
+                          "Args": {
+                            "Npc": "npc(\"hollow\")"
+                          }
+                        },
+                        {
+                          "Id": "b121",
+                          "Type": "npc.wander",
+                          "Args": {
+                            "Npc": "npc(\"hollow\")",
+                            "On": "true"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s178",
+      "Name": "Joining and leaving",
+      "Triggers": [
+        {
+          "Id": "t173",
+          "Event": "Player.Left",
+          "Args": {},
+          "Blocks": [
+            {
+              "Id": "b172",
+              "Type": "list.remove",
+              "Args": {
+                "List": "crew",
+                "Value": "player"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "t177",
+          "Event": "Player.Joined",
+          "Args": {},
+          "Blocks": [
+            {
+              "Id": "b176",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "shiftState != \"off\""
+              },
+              "Body": [
+                {
+                  "Id": "b174",
+                  "Type": "list.add",
+                  "Args": {
+                    "List": "crew",
+                    "Value": "player",
+                    "Once": "true"
+                  }
+                },
+                {
+                  "Id": "b175",
+                  "Type": "screen.hint",
+                  "Args": {
+                    "Players": "player",
+                    "Text": "A shift is running. You join the crew when the next day starts.",
+                    "Seconds": "8"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

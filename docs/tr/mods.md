@@ -9,9 +9,10 @@ Bir mod neler olabilir, birkaç örnek:
 - oyuncuların can tazelediği, **yüzeyde bir bahçe**,
 - tesiste dolaşan, üstünde **E**'ye basana selam verip onu takip eden bir **robot**,
 - **yeni silahlar**, örneğin iyileştiren bir tabanca ya da sürprizler yapan bir bozuk para,
-- "oyuncular bekleniyor" ekranının yerine geçen, kendi mekânın olan bir **lobi odası**.
+- "oyuncular bekleniyor" ekranının yerine geçen, kendi mekânın olan bir **lobi odası**,
+- bir ekibin hurda toplayıp gemi kalkmadan sattığı küçük bir **ortak oyun**.
 
-Dördü de ZAMERT ile birlikte `Examples/Mods` klasöründe gelir. Her birinin nasıl yapıldığını [Tarifler](cookbook.md) sayfası anlatır.
+Beşi de ZAMERT ile birlikte `Examples/Mods` klasöründe gelir. Her birinin nasıl yapıldığını [Tarifler](cookbook.md) sayfası anlatır.
 
 ## Mod kurmak
 

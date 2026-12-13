@@ -1,0 +1,505 @@
+{
+  "RootObjectId": 1,
+  "Blocks": [
+    {
+      "Name": "Floor",
+      "ObjectId": 2,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": -0.25,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 12,
+        "y": 0.5,
+        "z": 10
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#3A3D45FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallBack",
+      "ObjectId": 3,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 2,
+        "z": 5.25
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 13,
+        "y": 4.5,
+        "z": 0.5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#2A2D33FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallFront",
+      "ObjectId": 4,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 2,
+        "z": -5.25
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 13,
+        "y": 4.5,
+        "z": 0.5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#2A2D33FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallLeft",
+      "ObjectId": 5,
+      "ParentId": 1,
+      "Position": {
+        "x": -6.25,
+        "y": 2,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.5,
+        "y": 4.5,
+        "z": 10
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#2A2D33FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallRight",
+      "ObjectId": 6,
+      "ParentId": 1,
+      "Position": {
+        "x": 6.25,
+        "y": 2,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.5,
+        "y": 4.5,
+        "z": 10
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#2A2D33FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Roof",
+      "ObjectId": 7,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 4.5,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 13,
+        "y": 0.5,
+        "z": 11
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#1B1D22FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "StripeBack",
+      "ObjectId": 8,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 1.1,
+        "z": 4.95
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 12,
+        "y": 0.12,
+        "z": 0.05
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#FFB000FF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "StripeFront",
+      "ObjectId": 9,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 1.1,
+        "z": -4.95
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 12,
+        "y": 0.12,
+        "z": 0.05
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#FFB000FF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "LeverBase",
+      "ObjectId": 10,
+      "ParentId": 1,
+      "Position": {
+        "x": -4,
+        "y": 0.45,
+        "z": 3.6
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.7,
+        "y": 0.9,
+        "z": 0.7
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#15161AFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Lever",
+      "ObjectId": 11,
+      "ParentId": 1,
+      "Position": {
+        "x": -4,
+        "y": 1.25,
+        "z": 3.6
+      },
+      "Rotation": {
+        "x": -25,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.18,
+        "y": 0.75,
+        "z": 0.18
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#FF3B30FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Hatch",
+      "ObjectId": 12,
+      "ParentId": 1,
+      "Position": {
+        "x": 4,
+        "y": 0.65,
+        "z": 3.8
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1.6,
+        "y": 1.3,
+        "z": 1.0
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#FFB000FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Screen",
+      "ObjectId": 13,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 2.6,
+        "z": 4.9
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 2,
+        "y": 2,
+        "z": 2
+      },
+      "BlockType": 8,
+      "Properties": {
+        "Text": "SCRAP SHIFT",
+        "DisplaySize": {
+          "x": 6,
+          "y": 2
+        }
+      }
+    },
+    {
+      "Name": "LeverSign",
+      "ObjectId": 14,
+      "ParentId": 1,
+      "Position": {
+        "x": -4,
+        "y": 2.2,
+        "z": 4.9
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 8,
+      "Properties": {
+        "Text": "<b>LEVER</b>\nHold to start the day",
+        "DisplaySize": {
+          "x": 3,
+          "y": 1
+        }
+      }
+    },
+    {
+      "Name": "HatchSign",
+      "ObjectId": 15,
+      "ParentId": 1,
+      "Position": {
+        "x": 4,
+        "y": 2.2,
+        "z": 4.9
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 8,
+      "Properties": {
+        "Text": "<b>SELL HATCH</b>\nHold scrap and use it",
+        "DisplaySize": {
+          "x": 3,
+          "y": 1
+        }
+      }
+    },
+    {
+      "Name": "LampA",
+      "ObjectId": 16,
+      "ParentId": 1,
+      "Position": {
+        "x": -3,
+        "y": 3.8,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFE3BCFF",
+        "Intensity": 1.3,
+        "Range": 9,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "LampB",
+      "ObjectId": 17,
+      "ParentId": 1,
+      "Position": {
+        "x": 3,
+        "y": 3.8,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFE3BCFF",
+        "Intensity": 1.3,
+        "Range": 9,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "LeverGlow",
+      "ObjectId": 18,
+      "ParentId": 1,
+      "Position": {
+        "x": -4,
+        "y": 2,
+        "z": 3
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FF3B30FF",
+        "Intensity": 1,
+        "Range": 3,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "HatchGlow",
+      "ObjectId": 19,
+      "ParentId": 1,
+      "Position": {
+        "x": 4,
+        "y": 2,
+        "z": 3
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFB000FF",
+        "Intensity": 1,
+        "Range": 3,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Waypoint",
+      "ObjectId": 20,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 30,
+        "y": 12,
+        "z": 30
+      },
+      "BlockType": 10,
+      "Properties": {}
+    }
+  ]
+}

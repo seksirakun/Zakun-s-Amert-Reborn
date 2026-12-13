@@ -1,0 +1,101 @@
+{
+  "Format": 1,
+  "Kind": "schematic",
+  "Name": "ScrapShiftBeacon",
+  "Points": [
+    {
+      "Id": "arrive",
+      "Object": {},
+      "Position": {
+        "X": 1.2,
+        "Y": 1.1,
+        "Z": 0
+      },
+      "Rotation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      }
+    }
+  ],
+  "Variables": [
+    {
+      "Name": "shiftState",
+      "Type": "text",
+      "Scope": "server",
+      "Default": "off",
+      "Note": "off, starting, ship, departing, day or ending."
+    }
+  ],
+  "Scripts": [
+    {
+      "Id": "s214",
+      "Name": "Arrivals",
+      "Triggers": [
+        {
+          "Id": "t213",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Shift.ToBeacon"
+          },
+          "Blocks": [
+            {
+              "Id": "b212",
+              "Type": "player.teleportpoint",
+              "Args": {
+                "Players": "player",
+                "Point": "arrive"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s219",
+      "Name": "Beam up",
+      "Object": {
+        "Path": "Button"
+      },
+      "Triggers": [
+        {
+          "Id": "t218",
+          "Event": "Object.Used",
+          "Args": {
+            "HoldSeconds": "1"
+          },
+          "Blocks": [
+            {
+              "Id": "b217",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "shiftState == \"day\""
+              },
+              "Body": [
+                {
+                  "Id": "b215",
+                  "Type": "signal.send",
+                  "Args": {
+                    "Name": "Shift.ToShip",
+                    "Player": "player"
+                  }
+                }
+              ],
+              "Else": [
+                {
+                  "Id": "b216",
+                  "Type": "screen.hint",
+                  "Args": {
+                    "Players": "player",
+                    "Text": "The ship is not waiting for you.",
+                    "Seconds": "3"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
