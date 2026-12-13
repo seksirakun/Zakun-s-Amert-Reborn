@@ -10,7 +10,7 @@ Nextgen is an editor window inside Unity where you build logic from blocks. The 
 
 There are blocks for custom items and roles, commands, settings menus and keys, HUD text, zones, NPCs, lobbies and SCP-914 recipes.
 
-**Mods.** A scene can be exported as one `.zmod` file. Copy it into `LabAPI/configs/ZAMERT/Mods/` and its schematics and scripts load every round. `Examples/Mods` has five: a surface garden, a robot, two custom items, a lobby room and Scrap Shift, a small co-op game.
+**Mods.** A scene can be exported as one `.zmod` file. Copy it into `LabAPI/configs/ZAMERT/Mods/` and its schematics and scripts load every round. `Examples/Mods` has five: a surface garden, a robot, two custom items, a lobby room and Freeze!, a running game.
 
 **Languages.** English, Türkçe, Русский, 简体中文 and 한국어, for the server (`language` in the config) and for the studio.
 

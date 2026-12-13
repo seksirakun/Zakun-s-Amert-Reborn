@@ -41,32 +41,19 @@ ZAMERT 的 `Examples/Mods` 里的模组都是完整可用的：把其中一个�
 - **Lucky Coin**（幸运硬币），可用 3 次。**使用了物品** > **随机挑一个**：一个急救包、一段时间的加速、轻收容区里的一个随机房间，或者一次闪光。
 - **回合已开始** > 给每个 D 级人员一枚硬币，再给一名科学家（`scientists.Random`）那把手枪。
 
-## Scrap Shift
+## Freeze!
 
-`Examples/Mods/ScrapShift`：一个小型合作游戏。队员在地表上空的飞船上等待，下到轻收容区收集废品，并在飞船离开前卖掉。下面还有别的东西在游荡。回合开始后，在 Remote Admin 或服务器控制台输入 `shift start`；`shift stop` 结束游戏。玩家输入 `.scrap` 查看配额和时间。
-
-一天的流程：
-
-1. 在红色拉杆上按住 **E**。队员被送到设施里的信标处，计时开始。
-2. 捡起废品，在信标上按住 **E** 返回飞船。
-3. 手里拿着一件废品，使用出售口。
-4. 卖够配额后，再拉一次拉杆，或等时间结束。下一天要求更多。时间结束时配额不够，全员被解雇。飞船离开时还在下面的人会被留下。
-
-实现方式：
+`Examples/Mods/Freeze`：在地表高空的跑道上逃命。终点站着一个巨大的看守。它背对你时就跑；它一转身，谁动谁就爆炸。回合开始后，在 Remote Admin 或服务器控制台输入 `freeze start`；`freeze stop` 结束游戏。一个人也能玩。
 
 | 部分 | 看哪里 |
 |---|---|
-| 规则 | `packages/scrapshift.json`：函数 `StartShift`、`StartDay`、`EndDay` 和 `GameOver` |
-| 游戏状态 | 服务器变量 `shiftState`（`off`、`starting`、`ship`、`departing`、`day`、`ending`）、`shiftDay`、`shiftQuota`、`shiftSold`、`shiftTime` |
-| 飞船和信标 | 由 `mod.json` 放置的两个 schematic。它们的脚本只用 **发送信号** 报告玩家做了什么，由包来决定结果 |
-| 废品 | 四种价格不同的自定义物品，以及函数 `TakeScrap` |
-| 废品放在哪里 | 包里的 **点**（`scrap1` 起），每个点以某个房间为基准。可在 Studio 里移动或新增。新增点之后请把变量 `spotCount` 调大 |
-| The Hollow | **创建 NPC**，以及脚本 `The Hollow`，每秒两次在追逐和游荡之间选择 |
-| 玩家看到的内容 | 飞船屏幕上的 **修改物体的文字**、两个 **HUD 文字**，以及记录服务器最好成绩的 **保存** 变量 `bestDay` |
+| 游戏本身 | `packages/freeze.json`：函数 `Start`、`Run`、`Results` 和 `Stop` |
+| 谁动了 | 脚本 `Watch`：红灯时每秒十次，把每个跑者的位置与看守看过来那一刻的位置做比较 |
+| 场地 | 一个 schematic。它的脚本创建看守（**创建 NPC**、**改变大小**），用 **让 NPC 看向某处** 让它转身，并给灯光上色 |
+| 终点线 | schematic 的一个 **区域**，向包发送信号 |
+| 纪录 | **保存** 变量 `best` |
 
-这些数值是包的设置：`DayLength`、`QuotaPerPlayer`、`QuotaGrowth`、`ScrapRichness`、`HollowDamage` 和 `ChaseRange`。在服务器写到 `LabAPI/configs/ZAMERT/Settings/` 的文件里修改。
-
-一个班次进行时，增援波次、回合结束和消毒都会暂停，处于 Overwatch 的玩家不会被拉入。任何有 Remote Admin 权限的人都能开始；如需限制，请在 Studio 里给 `shift` 命令设置权限。
+`GreenMin`、`GreenMax`、`Reaction` 和 `TimeLimit` 是 `LabAPI/configs/ZAMERT/Settings/` 里的设置。
 
 ## 更多做法
 

@@ -41,32 +41,19 @@ The robot finds its way around walls, up stairs and through doors that need no k
 - **Lucky Coin** with 3 uses. **Item used** > **Pick one at random**: a medkit, speed for a while, a random room of Light Containment, or a flash.
 - **Round started** > give every Class-D a coin, and one scientist (`scientists.Random`) the pistol.
 
-## Scrap Shift
+## Freeze!
 
-`Examples/Mods/ScrapShift`: a small co-op game. The crew waits on a ship high above the surface, goes down into Light Containment, collects scrap and sells it before the ship leaves. Something else walks down there. Start the round, then type `shift start` in Remote Admin or the server console; `shift stop` ends it. Players type `.scrap` to see the quota and the time.
-
-A day goes like this:
-
-1. Hold **E** on the red lever. The crew is sent to a beacon in the facility and the clock runs.
-2. Pick up scrap and hold **E** on the beacon to go back to the ship.
-3. Hold a piece of scrap in your hand and use the sell hatch.
-4. Once the quota is sold, pull the lever again or wait for the clock. The next day asks for more. If the clock ends under quota, the crew is fired. Whoever is still down when the ship leaves is left behind.
-
-How it is built:
+`Examples/Mods/Freeze`: a run for your life on a track high above the surface. A giant Warden stands at the end. While it looks away you run. When it turns around, anyone who moves explodes. Start the round, then type `freeze start` in Remote Admin or the server console; `freeze stop` ends it. It also works alone.
 
 | Part | Where to look |
 |---|---|
-| The rules | `packages/scrapshift.json`: the functions `StartShift`, `StartDay`, `EndDay` and `GameOver` |
-| The state of the game | Server variables `shiftState` (`off`, `starting`, `ship`, `departing`, `day`, `ending`), `shiftDay`, `shiftQuota`, `shiftSold`, `shiftTime` |
-| Ship and beacon | Two schematics placed by `mod.json`. Their scripts only report what a player did, with **Send a signal**; the package decides what happens |
-| Scrap | Four custom items with different prices, and the function `TakeScrap` |
-| Where scrap lies | **Points** of the package (`scrap1` and on), each measured from a room. Move them or add more in the Studio. Raise the variable `spotCount` when you add one |
-| The Hollow | **Create an NPC**, and the script `The Hollow`, which picks between chasing and wandering twice a second |
-| What players see | **Change the text of an object** on the ship screen, two **HUD texts**, and a **saved** variable `bestDay` for the server record |
+| The game | `packages/freeze.json`: the functions `Start`, `Run`, `Results` and `Stop` |
+| Who moved | The script `Watch`: ten times a second, while red, it compares each runner with where they stood when The Warden looked |
+| The field | One schematic. Its script makes The Warden (**Create an NPC**, **Change size**), turns it with **Make an NPC look somewhere** and colors the lights |
+| Finish line | A **zone** of the schematic, which sends a signal to the package |
+| Record | A **saved** variable `best` |
 
-The numbers are settings of the package: `DayLength`, `QuotaPerPlayer`, `QuotaGrowth`, `ScrapRichness`, `HollowDamage` and `ChaseRange`. Change them in the file the server writes to `LabAPI/configs/ZAMERT/Settings/`.
-
-While a shift runs, respawn waves, the round end and decontamination are held back, and Overwatch players are left out. Anyone with Remote Admin can start it; give the `shift` command a permission in the Studio to limit that.
+`GreenMin`, `GreenMax`, `Reaction` and `TimeLimit` are settings in `LabAPI/configs/ZAMERT/Settings/`.
 
 ## More recipes
 

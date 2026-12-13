@@ -1,0 +1,905 @@
+{
+  "Format": 1,
+  "Kind": "package",
+  "Name": "Freeze",
+  "Settings": [
+    {
+      "Name": "GreenMin",
+      "Type": "number",
+      "Default": "2",
+      "Description": "Shortest time The Warden looks away, in seconds."
+    },
+    {
+      "Name": "GreenMax",
+      "Type": "number",
+      "Default": "4.5",
+      "Description": "Longest time The Warden looks away, in seconds."
+    },
+    {
+      "Name": "Reaction",
+      "Type": "number",
+      "Default": "0.7",
+      "Description": "Seconds to stop after The Warden starts to turn."
+    },
+    {
+      "Name": "TimeLimit",
+      "Type": "number",
+      "Default": "120",
+      "Description": "The game ends after this many seconds."
+    }
+  ],
+  "Variables": [
+    {
+      "Name": "state",
+      "Type": "text",
+      "Scope": "project",
+      "Default": "off",
+      "Note": "off, countdown, green, turning, red or over."
+    },
+    {
+      "Name": "clock",
+      "Type": "number",
+      "Scope": "project",
+      "Default": "0",
+      "Note": "Seconds since the countdown ended."
+    },
+    {
+      "Name": "runners",
+      "Type": "list:Player",
+      "Scope": "project",
+      "Note": "Everyone who was in the last game."
+    },
+    {
+      "Name": "finishers",
+      "Type": "list:Player",
+      "Scope": "project",
+      "Note": "Who crossed the line, in order."
+    },
+    {
+      "Name": "results",
+      "Type": "text",
+      "Scope": "project",
+      "Default": ""
+    },
+    {
+      "Name": "mark",
+      "Type": "vector",
+      "Scope": "project",
+      "PerPlayer": true,
+      "Note": "Where a runner stood when The Warden looked."
+    },
+    {
+      "Name": "done",
+      "Type": "bool",
+      "Scope": "project",
+      "Default": "false",
+      "PerPlayer": true,
+      "Note": "Caught or across the line."
+    },
+    {
+      "Name": "best",
+      "Type": "number",
+      "Scope": "project",
+      "Default": "0",
+      "Saved": true,
+      "Note": "The fastest run ever on this server."
+    }
+  ],
+  "Functions": [
+    {
+      "Id": "f97",
+      "Name": "Start",
+      "Description": "Puts everyone on the start line and counts down.",
+      "Blocks": [
+        {
+          "Id": "b1",
+          "Type": "var.set",
+          "Args": {
+            "Target": "state",
+            "Value": "\"countdown\""
+          }
+        },
+        {
+          "Id": "b2",
+          "Type": "var.set",
+          "Args": {
+            "Target": "runners",
+            "Value": "where(everyone, p => p.Role != \"Overwatch\")"
+          }
+        },
+        {
+          "Id": "b3",
+          "Type": "list.clear",
+          "Args": {
+            "List": "finishers"
+          }
+        },
+        {
+          "Id": "b4",
+          "Type": "var.set",
+          "Args": {
+            "Target": "results",
+            "Value": "\"\""
+          }
+        },
+        {
+          "Id": "b5",
+          "Type": "round.lock",
+          "Args": {
+            "Locked": "true"
+          }
+        },
+        {
+          "Id": "b6",
+          "Type": "decontamination.stop",
+          "Args": {}
+        },
+        {
+          "Id": "b7",
+          "Type": "waves.allow",
+          "Args": {
+            "Wave": "all",
+            "Allow": "false"
+          }
+        },
+        {
+          "Id": "b8",
+          "Type": "signal.send",
+          "Args": {
+            "Name": "Freeze.Setup"
+          }
+        },
+        {
+          "Id": "b9",
+          "Type": "customrole.give",
+          "Args": {
+            "Players": "runners",
+            "Role": "runner"
+          }
+        },
+        {
+          "Id": "b10",
+          "Type": "flow.wait",
+          "Args": {
+            "Seconds": "1"
+          }
+        },
+        {
+          "Id": "b13",
+          "Type": "flow.foreach",
+          "Args": {
+            "List": "playersWithCustomRole(\"runner\")",
+            "Name": "runner"
+          },
+          "Body": [
+            {
+              "Id": "b11",
+              "Type": "var.set",
+              "Args": {
+                "Target": "done[runner]",
+                "Value": "false"
+              }
+            },
+            {
+              "Id": "b12",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "Freeze.ToStart",
+                "Player": "runner"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b14",
+          "Type": "signal.send",
+          "Args": {
+            "Name": "Freeze.Red"
+          }
+        },
+        {
+          "Id": "b15",
+          "Type": "screen.broadcast",
+          "Args": {
+            "Players": "runners",
+            "Seconds": "5",
+            "Text": "<size=40><b>FREEZE!</b></size>\nReach the green line. Move only while The Warden looks away."
+          }
+        },
+        {
+          "Id": "b16",
+          "Type": "screen.countdown",
+          "Args": {
+            "Players": "runners",
+            "Seconds": "5",
+            "Text": "<b>[time]</b>"
+          }
+        },
+        {
+          "Id": "b17",
+          "Type": "flow.wait",
+          "Args": {
+            "Seconds": "5"
+          }
+        },
+        {
+          "Id": "b18",
+          "Type": "var.set",
+          "Args": {
+            "Target": "clock",
+            "Value": "0"
+          }
+        },
+        {
+          "Id": "b19",
+          "Type": "flow.call",
+          "Args": {
+            "Function": "Run"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "f98",
+      "Name": "Run",
+      "Description": "Green and red light until nobody is still running.",
+      "Blocks": [
+        {
+          "Id": "b32",
+          "Type": "flow.while",
+          "Args": {
+            "Condition": "count(where(playersWithCustomRole(\"runner\"), p => done[p] == false)) > 0 && clock < TimeLimit"
+          },
+          "Body": [
+            {
+              "Id": "b20",
+              "Type": "var.set",
+              "Args": {
+                "Target": "state",
+                "Value": "\"green\""
+              }
+            },
+            {
+              "Id": "b21",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "Freeze.Green"
+              }
+            },
+            {
+              "Id": "b22",
+              "Type": "screen.broadcast",
+              "Args": {
+                "Players": "runners",
+                "Seconds": "2",
+                "Text": "<size=60><color=#3CFF6B><b>GO!</b></color></size>"
+              }
+            },
+            {
+              "Id": "b23",
+              "Type": "flow.wait",
+              "Args": {
+                "Seconds": "random(GreenMin, GreenMax)"
+              }
+            },
+            {
+              "Id": "b24",
+              "Type": "var.set",
+              "Args": {
+                "Target": "state",
+                "Value": "\"turning\""
+              }
+            },
+            {
+              "Id": "b25",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "Freeze.Red"
+              }
+            },
+            {
+              "Id": "b26",
+              "Type": "screen.broadcast",
+              "Args": {
+                "Players": "runners",
+                "Seconds": "2",
+                "Text": "<size=60><color=#FF3B30><b>FREEZE!</b></color></size>"
+              }
+            },
+            {
+              "Id": "b27",
+              "Type": "flow.wait",
+              "Args": {
+                "Seconds": "Reaction"
+              }
+            },
+            {
+              "Id": "b29",
+              "Type": "flow.foreach",
+              "Args": {
+                "List": "where(playersWithCustomRole(\"runner\"), p => done[p] == false)",
+                "Name": "runner"
+              },
+              "Body": [
+                {
+                  "Id": "b28",
+                  "Type": "var.set",
+                  "Args": {
+                    "Target": "mark[runner]",
+                    "Value": "runner.Position"
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "b30",
+              "Type": "var.set",
+              "Args": {
+                "Target": "state",
+                "Value": "\"red\""
+              }
+            },
+            {
+              "Id": "b31",
+              "Type": "flow.wait",
+              "Args": {
+                "Seconds": "random(2, 3.5)"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b33",
+          "Type": "flow.call",
+          "Args": {
+            "Function": "Results"
+          }
+        }
+      ]
+    },
+    {
+      "Id": "f99",
+      "Name": "Results",
+      "Description": "Shows who made it and fires the fireworks.",
+      "Blocks": [
+        {
+          "Id": "b34",
+          "Type": "var.set",
+          "Args": {
+            "Target": "state",
+            "Value": "\"over\""
+          }
+        },
+        {
+          "Id": "b35",
+          "Type": "signal.send",
+          "Args": {
+            "Name": "Freeze.Over"
+          }
+        },
+        {
+          "Id": "b38",
+          "Type": "flow.if",
+          "Args": {
+            "Condition": "count(finishers) > 0"
+          },
+          "Body": [
+            {
+              "Id": "b36",
+              "Type": "screen.broadcast",
+              "Args": {
+                "Players": "everyone",
+                "Seconds": "10",
+                "Text": "<size=45><color=#FFD23F><b>FINISHED</b></color></size>\n{results}"
+              }
+            }
+          ],
+          "Else": [
+            {
+              "Id": "b37",
+              "Type": "screen.broadcast",
+              "Args": {
+                "Players": "everyone",
+                "Seconds": "10",
+                "Text": "<size=45><color=#FF3B30><b>THE WARDEN WINS</b></color></size>\nNobody made it."
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b41",
+          "Type": "flow.repeat",
+          "Args": {
+            "Count": "10"
+          },
+          "Body": [
+            {
+              "Id": "b39",
+              "Type": "combat.explosion",
+              "Args": {
+                "Position": "roomNamed(\"Outside\").Position + vec(random(-6, 6), random(104, 107), random(6, 16))",
+                "Damage": "false"
+              }
+            },
+            {
+              "Id": "b40",
+              "Type": "flow.wait",
+              "Args": {
+                "Seconds": "0.3"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "b42",
+          "Type": "var.set",
+          "Args": {
+            "Target": "state",
+            "Value": "\"off\""
+          }
+        }
+      ]
+    },
+    {
+      "Id": "f100",
+      "Name": "Stop",
+      "Description": "Ends the game and gives the server back.",
+      "Blocks": [
+        {
+          "Id": "b43",
+          "Type": "flow.stopothers",
+          "Args": {
+            "What": "project"
+          }
+        },
+        {
+          "Id": "b44",
+          "Type": "var.set",
+          "Args": {
+            "Target": "state",
+            "Value": "\"off\""
+          }
+        },
+        {
+          "Id": "b45",
+          "Type": "signal.send",
+          "Args": {
+            "Name": "Freeze.Teardown"
+          }
+        },
+        {
+          "Id": "b46",
+          "Type": "screen.clearbroadcast",
+          "Args": {
+            "Players": "everyone"
+          }
+        },
+        {
+          "Id": "b47",
+          "Type": "customrole.remove",
+          "Args": {
+            "Players": "runners"
+          }
+        },
+        {
+          "Id": "b48",
+          "Type": "player.setrole",
+          "Args": {
+            "Players": "where(runners, p => p.IsAlive)",
+            "Role": "Spectator"
+          }
+        },
+        {
+          "Id": "b49",
+          "Type": "list.clear",
+          "Args": {
+            "List": "runners"
+          }
+        },
+        {
+          "Id": "b50",
+          "Type": "waves.allow",
+          "Args": {
+            "Wave": "all",
+            "Allow": "true"
+          }
+        },
+        {
+          "Id": "b51",
+          "Type": "round.lock",
+          "Args": {
+            "Locked": "false"
+          }
+        },
+        {
+          "Id": "b52",
+          "Type": "decontamination.allow",
+          "Args": {}
+        }
+      ]
+    }
+  ],
+  "Roles": [
+    {
+      "Id": "runner",
+      "Name": "Runner",
+      "Description": "Runs for the green line.",
+      "BaseRole": "ClassD",
+      "Info": "Runner",
+      "CanEscape": false
+    }
+  ],
+  "Commands": [
+    {
+      "Id": "freeze",
+      "Name": "freeze",
+      "Description": "Start or stop a game of Freeze!.",
+      "InPlayerConsole": false,
+      "InRemoteAdmin": true,
+      "InServerConsole": true,
+      "Inputs": [
+        {
+          "Name": "action",
+          "Type": "text",
+          "Optional": true
+        }
+      ]
+    }
+  ],
+  "Scripts": [
+    {
+      "Id": "s89",
+      "Name": "Commands",
+      "Triggers": [
+        {
+          "Id": "t88",
+          "Event": "Command.Used",
+          "Args": {
+            "Command": "freeze"
+          },
+          "Blocks": [
+            {
+              "Id": "b85",
+              "Type": "flow.switch",
+              "Args": {
+                "Value": "action"
+              },
+              "Body": [
+                {
+                  "Id": "b81",
+                  "Type": "flow.case",
+                  "Args": {
+                    "Value": "\"start\""
+                  },
+                  "Body": [
+                    {
+                      "Id": "b73",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "inLobby"
+                      },
+                      "Body": [
+                        {
+                          "Id": "b71",
+                          "Type": "command.reply",
+                          "Args": {
+                            "Text": "Start the round first.",
+                            "Success": "false"
+                          }
+                        },
+                        {
+                          "Id": "b72",
+                          "Type": "flow.stop",
+                          "Args": {}
+                        }
+                      ]
+                    },
+                    {
+                      "Id": "b76",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "count(everyone) == 0"
+                      },
+                      "Body": [
+                        {
+                          "Id": "b74",
+                          "Type": "command.reply",
+                          "Args": {
+                            "Text": "There is nobody to play.",
+                            "Success": "false"
+                          }
+                        },
+                        {
+                          "Id": "b75",
+                          "Type": "flow.stop",
+                          "Args": {}
+                        }
+                      ]
+                    },
+                    {
+                      "Id": "b80",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "state == \"off\""
+                      },
+                      "Body": [
+                        {
+                          "Id": "b77",
+                          "Type": "command.reply",
+                          "Args": {
+                            "Text": "Get ready!"
+                          }
+                        },
+                        {
+                          "Id": "b78",
+                          "Type": "flow.call",
+                          "Args": {
+                            "Function": "Start"
+                          }
+                        }
+                      ],
+                      "Else": [
+                        {
+                          "Id": "b79",
+                          "Type": "command.reply",
+                          "Args": {
+                            "Text": "A game is already running.",
+                            "Success": "false"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Id": "b84",
+                  "Type": "flow.case",
+                  "Args": {
+                    "Value": "\"stop\""
+                  },
+                  "Body": [
+                    {
+                      "Id": "b82",
+                      "Type": "command.reply",
+                      "Args": {
+                        "Text": "The game is over."
+                      }
+                    },
+                    {
+                      "Id": "b83",
+                      "Type": "flow.call",
+                      "Args": {
+                        "Function": "Stop"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Id": "b87",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "action != \"start\" && action != \"stop\""
+              },
+              "Body": [
+                {
+                  "Id": "b86",
+                  "Type": "command.reply",
+                  "Args": {
+                    "Text": "Use: freeze start, freeze stop. Record: {best} s."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s91",
+      "Name": "Watch",
+      "Triggers": [
+        {
+          "Id": "t90",
+          "Event": "Timer.Every",
+          "Args": {
+            "Seconds": "0.1"
+          },
+          "Blocks": [
+            {
+              "Id": "b59",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "state == \"red\""
+              },
+              "Body": [
+                {
+                  "Id": "b58",
+                  "Type": "flow.foreach",
+                  "Args": {
+                    "List": "where(playersWithCustomRole(\"runner\"), p => done[p] == false)",
+                    "Name": "runner"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b57",
+                      "Type": "flow.if",
+                      "Args": {
+                        "Condition": "distance(runner.Position, mark[runner]) > 0.35"
+                      },
+                      "Body": [
+                        {
+                          "Id": "b53",
+                          "Type": "var.set",
+                          "Args": {
+                            "Target": "done[runner]",
+                            "Value": "true"
+                          }
+                        },
+                        {
+                          "Id": "b54",
+                          "Type": "combat.explosion",
+                          "Args": {
+                            "Position": "runner.Position",
+                            "Damage": "false"
+                          }
+                        },
+                        {
+                          "Id": "b55",
+                          "Type": "screen.broadcast",
+                          "Args": {
+                            "Players": "everyone",
+                            "Seconds": "3",
+                            "Text": "<color=#FF3B30><b>{runner.Nickname}</b> moved!</color>"
+                          }
+                        },
+                        {
+                          "Id": "b56",
+                          "Type": "player.kill",
+                          "Args": {
+                            "Players": "runner",
+                            "Reason": "The Warden saw you move"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Id": "b61",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "state == \"green\" || state == \"turning\" || state == \"red\""
+              },
+              "Body": [
+                {
+                  "Id": "b60",
+                  "Type": "var.add",
+                  "Args": {
+                    "Target": "clock",
+                    "Amount": "0.1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s93",
+      "Name": "Finish line",
+      "Triggers": [
+        {
+          "Id": "t92",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Freeze.Finish"
+          },
+          "Blocks": [
+            {
+              "Id": "b70",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "(state == \"green\" || state == \"turning\" || state == \"red\") && customRole(player) == \"runner\" && done[player] == false"
+              },
+              "Body": [
+                {
+                  "Id": "b62",
+                  "Type": "var.set",
+                  "Args": {
+                    "Target": "done[player]",
+                    "Value": "true"
+                  }
+                },
+                {
+                  "Id": "b63",
+                  "Type": "list.add",
+                  "Args": {
+                    "List": "finishers",
+                    "Value": "player"
+                  }
+                },
+                {
+                  "Id": "b64",
+                  "Type": "var.set",
+                  "Args": {
+                    "Target": "results",
+                    "Value": "results + count(finishers) + \". \" + player.Nickname + \"  \" + round(clock, 1) + \" s\\n\""
+                  }
+                },
+                {
+                  "Id": "b65",
+                  "Type": "player.godmode",
+                  "Args": {
+                    "Players": "player",
+                    "On": "true"
+                  }
+                },
+                {
+                  "Id": "b66",
+                  "Type": "screen.broadcast",
+                  "Args": {
+                    "Players": "everyone",
+                    "Seconds": "3",
+                    "Text": "<color=#FFD23F><b>{player.Nickname}</b> made it in {round(clock, 1)} s!</color>"
+                  }
+                },
+                {
+                  "Id": "b69",
+                  "Type": "flow.if",
+                  "Args": {
+                    "Condition": "best == 0 || clock < best"
+                  },
+                  "Body": [
+                    {
+                      "Id": "b67",
+                      "Type": "var.set",
+                      "Args": {
+                        "Target": "best",
+                        "Value": "round(clock, 1)"
+                      }
+                    },
+                    {
+                      "Id": "b68",
+                      "Type": "screen.hint",
+                      "Args": {
+                        "Players": "player",
+                        "Text": "<b>New server record: {best} s</b>",
+                        "Seconds": "5"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s96",
+      "Name": "Leaving",
+      "Triggers": [
+        {
+          "Id": "t95",
+          "Event": "Player.Left",
+          "Args": {},
+          "Blocks": [
+            {
+              "Id": "b94",
+              "Type": "list.remove",
+              "Args": {
+                "List": "runners",
+                "Value": "player"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

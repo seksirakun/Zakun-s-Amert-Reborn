@@ -41,32 +41,19 @@ Robot duvarların etrafından dolaşarak, merdivenlerden çıkarak ve kart istem
 - 3 kullanım hakkı olan **Lucky Coin** (şanslı bozuk para). **Eşya kullanılınca** > **Rastgele birini seç**: bir medkit, bir süreliğine hız, Light Containment'ta rastgele bir oda ya da bir flaş.
 - **Raunt başladı** > her D sınıfına bir bozuk para, bir bilim insanına da (`scientists.Random`) tabancayı ver.
 
-## Scrap Shift
+## Freeze!
 
-`Examples/Mods/ScrapShift`: küçük bir ortak oyun. Ekip yüzeyin çok üstündeki bir gemide bekler, Light Containment'a iner, hurda toplar ve gemi kalkmadan satar. Aşağıda başka bir şey de dolaşır. Raundu başlat, sonra Remote Admin'e ya da sunucu konsoluna `shift start` yaz; `shift stop` bitirir. Oyuncular kotayı ve süreyi `.scrap` ile görür.
-
-Bir gün şöyle geçer:
-
-1. Kırmızı kolda **E** tuşunu basılı tut. Ekip tesisteki işaret direğine gönderilir ve süre başlar.
-2. Hurda topla, gemiye dönmek için işaret direğinde **E** tuşunu basılı tut.
-3. Bir hurdayı eline al ve satış kapağını kullan.
-4. Kota dolunca kolu tekrar çek ya da sürenin bitmesini bekle. Ertesi gün daha fazlası istenir. Süre kota dolmadan biterse ekip kovulur. Gemi kalkarken aşağıda kalan geride bırakılır.
-
-Nasıl yapıldı:
+`Examples/Mods/Freeze`: yüzeyin üstündeki bir pistte can pazarı. Sonunda dev bir Bekçi durur. Arkasını dönükken koşarsın. Döndüğünde kıpırdayan patlar. Raundu başlat, sonra Remote Admin'e ya da sunucu konsoluna `freeze start` yaz; `freeze stop` bitirir. Tek kişiyle de oynanır.
 
 | Parça | Nereye bakmalı |
 |---|---|
-| Kurallar | `packages/scrapshift.json`: `StartShift`, `StartDay`, `EndDay` ve `GameOver` fonksiyonları |
-| Oyunun durumu | Sunucu değişkenleri `shiftState` (`off`, `starting`, `ship`, `departing`, `day`, `ending`), `shiftDay`, `shiftQuota`, `shiftSold`, `shiftTime` |
-| Gemi ve işaret direği | `mod.json` ile yerleştirilen iki schematic. Scriptleri yalnızca **Sinyal gönder** ile oyuncunun ne yaptığını bildirir; ne olacağına paket karar verir |
-| Hurda | Fiyatları farklı dört özel eşya ve `TakeScrap` fonksiyonu |
-| Hurdanın yeri | Paketin **Noktaları** (`scrap1` ve sonrası), her biri bir odaya göre ölçülür. Studio'da taşıyabilir ya da yenisini ekleyebilirsin. Yeni nokta eklersen `spotCount` değişkenini artır |
-| The Hollow | **NPC oluştur** ve saniyede iki kez kovalamakla gezmek arasında seçim yapan `The Hollow` scripti |
-| Oyuncunun gördükleri | Gemi ekranında **Objenin yazısını değiştir**, iki **HUD yazısı** ve sunucu rekoru için **kaydedilen** `bestDay` değişkeni |
+| Oyun | `packages/freeze.json`: `Start`, `Run`, `Results` ve `Stop` fonksiyonları |
+| Kim kıpırdadı | `Watch` scripti: kırmızıyken saniyede on kez her koşucuyu Bekçi'nin baktığı andaki yeriyle karşılaştırır |
+| Pist | Tek bir schematic. Scripti Bekçi'yi yapar (**NPC oluştur**, **Boyut değiştir**), **NPC'yi bir yere baktır** ile döndürür ve ışıkları boyar |
+| Bitiş çizgisi | Schematic'in bir **bölgesi**; pakete sinyal gönderir |
+| Rekor | **Kaydedilen** `best` değişkeni |
 
-Sayılar paketin ayarlarıdır: `DayLength`, `QuotaPerPlayer`, `QuotaGrowth`, `ScrapRichness`, `HollowDamage` ve `ChaseRange`. Sunucunun `LabAPI/configs/ZAMERT/Settings/` içine yazdığı dosyadan değiştir.
-
-Vardiya sürerken takviye dalgaları, raunt sonu ve dekontaminasyon bekletilir; Overwatch oyuncuları dahil edilmez. Remote Admin yetkisi olan herkes başlatabilir; sınırlamak için Studio'da `shift` komutuna bir izin ver.
+`GreenMin`, `GreenMax`, `Reaction` ve `TimeLimit`, `LabAPI/configs/ZAMERT/Settings/` içindeki ayarlardır.
 
 ## Başka tarifler
 

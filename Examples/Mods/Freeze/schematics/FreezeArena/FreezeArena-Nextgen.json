@@ -1,0 +1,562 @@
+{
+  "Format": 1,
+  "Kind": "schematic",
+  "Name": "FreezeArena",
+  "Points": [
+    {
+      "Id": "start",
+      "Object": {},
+      "Position": {
+        "X": 0,
+        "Y": 1.1,
+        "Z": -17
+      }
+    },
+    {
+      "Id": "warden",
+      "Object": {},
+      "Position": {
+        "X": 0,
+        "Y": 1.8,
+        "Z": 19
+      }
+    },
+    {
+      "Id": "ahead",
+      "Object": {},
+      "Position": {
+        "X": 0,
+        "Y": 3,
+        "Z": -17
+      }
+    },
+    {
+      "Id": "behind",
+      "Object": {},
+      "Position": {
+        "X": 0,
+        "Y": 3,
+        "Z": 40
+      }
+    }
+  ],
+  "Zones": [
+    {
+      "Id": "finish",
+      "Object": {},
+      "Shape": "box",
+      "Center": {
+        "X": 0,
+        "Y": 1.5,
+        "Z": 13.8
+      },
+      "Size": {
+        "X": 14,
+        "Y": 4,
+        "Z": 1.6
+      }
+    }
+  ],
+  "Scripts": [
+    {
+      "Id": "s108",
+      "Name": "Warden",
+      "Triggers": [
+        {
+          "Id": "t104",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Freeze.Setup"
+          },
+          "Blocks": [
+            {
+              "Id": "b103",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "npc(\"warden\") == nothing"
+              },
+              "Body": [
+                {
+                  "Id": "b101",
+                  "Type": "npc.create",
+                  "Args": {
+                    "Name": "The Warden",
+                    "Position": "point(\"warden\")",
+                    "Role": "FacilityGuard",
+                    "Id": "warden",
+                    "lookRange": "0"
+                  }
+                },
+                {
+                  "Id": "b102",
+                  "Type": "player.size",
+                  "Args": {
+                    "Players": "npc(\"warden\")",
+                    "Size": "3"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Id": "t107",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Freeze.Teardown"
+          },
+          "Blocks": [
+            {
+              "Id": "b106",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "npc(\"warden\") != nothing"
+              },
+              "Body": [
+                {
+                  "Id": "b105",
+                  "Type": "npc.remove",
+                  "Args": {
+                    "Npc": "npc(\"warden\")"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s155",
+      "Name": "Mood",
+      "Triggers": [
+        {
+          "Id": "t120",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Freeze.Green"
+          },
+          "Blocks": [
+            {
+              "Id": "b109",
+              "Type": "npc.look",
+              "Args": {
+                "Npc": "npc(\"warden\")",
+                "Position": "point(\"behind\")"
+              }
+            },
+            {
+              "Id": "b110",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL1\")",
+                "Color": "\"#35FF62\""
+              }
+            },
+            {
+              "Id": "b111",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR1\")",
+                "Color": "\"#35FF62\""
+              }
+            },
+            {
+              "Id": "b112",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL2\")",
+                "Color": "\"#35FF62\""
+              }
+            },
+            {
+              "Id": "b113",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR2\")",
+                "Color": "\"#35FF62\""
+              }
+            },
+            {
+              "Id": "b114",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL3\")",
+                "Color": "\"#35FF62\""
+              }
+            },
+            {
+              "Id": "b115",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR3\")",
+                "Color": "\"#35FF62\""
+              }
+            },
+            {
+              "Id": "b116",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"WardenLight\")",
+                "Color": "\"#35FF62\""
+              }
+            },
+            {
+              "Id": "b117",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"StripLeft\")",
+                "Color": "\"#35FF62\""
+              }
+            },
+            {
+              "Id": "b118",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"StripRight\")",
+                "Color": "\"#35FF62\""
+              }
+            },
+            {
+              "Id": "b119",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"WardenRing\")",
+                "Color": "\"#35FF62\""
+              }
+            }
+          ]
+        },
+        {
+          "Id": "t132",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Freeze.Red"
+          },
+          "Blocks": [
+            {
+              "Id": "b121",
+              "Type": "npc.look",
+              "Args": {
+                "Npc": "npc(\"warden\")",
+                "Position": "point(\"ahead\")"
+              }
+            },
+            {
+              "Id": "b122",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL1\")",
+                "Color": "\"#FF2A20\""
+              }
+            },
+            {
+              "Id": "b123",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR1\")",
+                "Color": "\"#FF2A20\""
+              }
+            },
+            {
+              "Id": "b124",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL2\")",
+                "Color": "\"#FF2A20\""
+              }
+            },
+            {
+              "Id": "b125",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR2\")",
+                "Color": "\"#FF2A20\""
+              }
+            },
+            {
+              "Id": "b126",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL3\")",
+                "Color": "\"#FF2A20\""
+              }
+            },
+            {
+              "Id": "b127",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR3\")",
+                "Color": "\"#FF2A20\""
+              }
+            },
+            {
+              "Id": "b128",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"WardenLight\")",
+                "Color": "\"#FF2A20\""
+              }
+            },
+            {
+              "Id": "b129",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"StripLeft\")",
+                "Color": "\"#FF2A20\""
+              }
+            },
+            {
+              "Id": "b130",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"StripRight\")",
+                "Color": "\"#FF2A20\""
+              }
+            },
+            {
+              "Id": "b131",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"WardenRing\")",
+                "Color": "\"#FF2A20\""
+              }
+            }
+          ]
+        },
+        {
+          "Id": "t143",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Freeze.Over"
+          },
+          "Blocks": [
+            {
+              "Id": "b133",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL1\")",
+                "Color": "\"#FFD23F\""
+              }
+            },
+            {
+              "Id": "b134",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR1\")",
+                "Color": "\"#FFD23F\""
+              }
+            },
+            {
+              "Id": "b135",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL2\")",
+                "Color": "\"#FFD23F\""
+              }
+            },
+            {
+              "Id": "b136",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR2\")",
+                "Color": "\"#FFD23F\""
+              }
+            },
+            {
+              "Id": "b137",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL3\")",
+                "Color": "\"#FFD23F\""
+              }
+            },
+            {
+              "Id": "b138",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR3\")",
+                "Color": "\"#FFD23F\""
+              }
+            },
+            {
+              "Id": "b139",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"WardenLight\")",
+                "Color": "\"#FFD23F\""
+              }
+            },
+            {
+              "Id": "b140",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"StripLeft\")",
+                "Color": "\"#FFD23F\""
+              }
+            },
+            {
+              "Id": "b141",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"StripRight\")",
+                "Color": "\"#FFD23F\""
+              }
+            },
+            {
+              "Id": "b142",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"WardenRing\")",
+                "Color": "\"#FFD23F\""
+              }
+            }
+          ]
+        },
+        {
+          "Id": "t154",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Freeze.Teardown"
+          },
+          "Blocks": [
+            {
+              "Id": "b144",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL1\")",
+                "Color": "\"#FFFFFF\""
+              }
+            },
+            {
+              "Id": "b145",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR1\")",
+                "Color": "\"#FFFFFF\""
+              }
+            },
+            {
+              "Id": "b146",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL2\")",
+                "Color": "\"#FFFFFF\""
+              }
+            },
+            {
+              "Id": "b147",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR2\")",
+                "Color": "\"#FFFFFF\""
+              }
+            },
+            {
+              "Id": "b148",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightL3\")",
+                "Color": "\"#FFFFFF\""
+              }
+            },
+            {
+              "Id": "b149",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"LightR3\")",
+                "Color": "\"#FFFFFF\""
+              }
+            },
+            {
+              "Id": "b150",
+              "Type": "object.light",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"WardenLight\")",
+                "Color": "\"#FFFFFF\""
+              }
+            },
+            {
+              "Id": "b151",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"StripLeft\")",
+                "Color": "\"#FFFFFF\""
+              }
+            },
+            {
+              "Id": "b152",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"StripRight\")",
+                "Color": "\"#FFFFFF\""
+              }
+            },
+            {
+              "Id": "b153",
+              "Type": "object.paint",
+              "Args": {
+                "Target": "childOf(schematic(\"FreezeArena\"), \"WardenRing\")",
+                "Color": "\"#FFFFFF\""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s159",
+      "Name": "Start line",
+      "Triggers": [
+        {
+          "Id": "t158",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "Freeze.ToStart"
+          },
+          "Blocks": [
+            {
+              "Id": "b156",
+              "Type": "player.teleportpoint",
+              "Args": {
+                "Players": "player",
+                "Point": "start"
+              }
+            },
+            {
+              "Id": "b157",
+              "Type": "player.teleport",
+              "Args": {
+                "Players": "player",
+                "Position": "point(\"start\") + vec(random(-5, 5), 0, 0)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s162",
+      "Name": "Finish line",
+      "Triggers": [
+        {
+          "Id": "t161",
+          "Event": "Zone.Entered",
+          "Args": {
+            "Zone": "finish"
+          },
+          "Blocks": [
+            {
+              "Id": "b160",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "Freeze.Finish",
+                "Player": "player"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

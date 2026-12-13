@@ -41,32 +41,19 @@ ZAMERT의 `Examples/Mods`에 있는 모드들은 완성품입니다. 폴더 하�
 - **Lucky Coin**(행운의 동전): 3번 쓸 수 있습니다. **아이템 사용함** 이벤트 > **무작위로 하나 고르기** 블록: 구급상자, 잠깐 동안의 속도 증가, 저위험 격리 구역의 무작위 방, 섬광 중 하나입니다.
 - **라운드 시작됨** 이벤트 > 모든 D계급에게 동전을 주고, 과학자 한 명(`scientists.Random`)에게 권총을 줍니다.
 
-## Scrap Shift
+## Freeze!
 
-`Examples/Mods/ScrapShift`: 작은 협동 게임입니다. 팀은 지상 위 높이 떠 있는 배에서 기다리다가 경비 격리 구역으로 내려가 고철을 모으고, 배가 떠나기 전에 팝니다. 아래에는 다른 무언가도 돌아다닙니다. 라운드를 시작한 뒤 Remote Admin이나 서버 콘솔에 `shift start`를 입력하세요. `shift stop`은 게임을 끝냅니다. 플레이어는 `.scrap`으로 할당량과 시간을 봅니다.
-
-하루는 이렇게 진행됩니다:
-
-1. 빨간 레버에서 **E**를 길게 누릅니다. 팀이 시설 안의 신호기로 보내지고 시간이 흐릅니다.
-2. 고철을 줍고, 신호기에서 **E**를 길게 눌러 배로 돌아옵니다.
-3. 고철을 손에 든 채 판매구를 사용합니다.
-4. 할당량을 채우면 레버를 다시 당기거나 시간이 끝나기를 기다립니다. 다음 날은 더 많이 요구합니다. 시간이 끝났는데 할당량이 모자라면 팀은 해고됩니다. 배가 떠날 때 아래에 남은 사람은 버려집니다.
-
-만든 방법:
+`Examples/Mods/Freeze`: 지상 높이의 트랙에서 벌이는 생존 달리기입니다. 끝에는 거대한 감시자가 서 있습니다. 감시자가 등을 돌린 동안 달리고, 돌아볼 때 움직이면 폭발합니다. 라운드를 시작한 뒤 Remote Admin이나 서버 콘솔에 `freeze start`를 입력하세요. `freeze stop`은 게임을 끝냅니다. 혼자서도 할 수 있습니다.
 
 | 부분 | 볼 곳 |
 |---|---|
-| 규칙 | `packages/scrapshift.json`: 함수 `StartShift`, `StartDay`, `EndDay`, `GameOver` |
-| 게임 상태 | 서버 변수 `shiftState` (`off`, `starting`, `ship`, `departing`, `day`, `ending`), `shiftDay`, `shiftQuota`, `shiftSold`, `shiftTime` |
-| 배와 신호기 | `mod.json`이 배치하는 schematic 두 개. 스크립트는 **신호 보내기**로 플레이어가 한 일만 알리고, 결과는 패키지가 정합니다 |
-| 고철 | 가격이 다른 커스텀 아이템 네 개와 함수 `TakeScrap` |
-| 고철이 놓이는 곳 | 패키지의 **지점**(`scrap1`부터). 각 지점은 방을 기준으로 잽니다. Studio에서 옮기거나 더할 수 있습니다. 지점을 더하면 변수 `spotCount`도 올리세요 |
-| The Hollow | **NPC 만들기**, 그리고 초당 두 번 추격과 배회 중 하나를 고르는 스크립트 `The Hollow` |
-| 플레이어가 보는 것 | 배 화면의 **오브젝트의 글자 바꾸기**, **HUD 글자** 두 개, 서버 기록용 **저장되는** 변수 `bestDay` |
+| 게임 | `packages/freeze.json`: 함수 `Start`, `Run`, `Results`, `Stop` |
+| 누가 움직였나 | 스크립트 `Watch`: 빨간불 동안 초당 열 번, 각 주자를 감시자가 돌아본 순간의 위치와 비교합니다 |
+| 경기장 | schematic 하나. 스크립트가 감시자를 만들고(**NPC 만들기**, **크기 바꾸기**), **NPC가 어딘가 보게 하기**로 돌리고 조명 색을 바꿉니다 |
+| 결승선 | schematic의 **구역**이 패키지에 신호를 보냅니다 |
+| 기록 | **저장되는** 변수 `best` |
 
-숫자는 패키지의 설정입니다: `DayLength`, `QuotaPerPlayer`, `QuotaGrowth`, `ScrapRichness`, `HollowDamage`, `ChaseRange`. 서버가 `LabAPI/configs/ZAMERT/Settings/`에 쓰는 파일에서 바꾸세요.
-
-근무가 진행되는 동안 증원 웨이브, 라운드 종료, 오염 제거가 멈추고 Overwatch 플레이어는 제외됩니다. Remote Admin 권한이 있으면 누구나 시작할 수 있습니다. 제한하려면 Studio에서 `shift` 명령에 권한을 지정하세요.
+`GreenMin`, `GreenMax`, `Reaction`, `TimeLimit`은 `LabAPI/configs/ZAMERT/Settings/`의 설정입니다.
 
 ## 더 많은 만들기 예시
 

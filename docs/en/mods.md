@@ -10,7 +10,7 @@ Examples of what a mod can be:
 - a **robot** that walks around the facility, greets whoever presses **E** on it and follows them,
 - **new weapons**, such as a pistol that heals, or a coin that does surprising things,
 - a **lobby room** that replaces the "waiting for players" screen with your own place,
-- a small **co-op game** in which a crew collects scrap and sells it before the ship leaves.
+- a **game** in which you run while a giant Warden looks away, and freeze when it turns.
 
 All five ship with ZAMERT, in `Examples/Mods`. The [cookbook](cookbook.md) explains how each one is built.
 

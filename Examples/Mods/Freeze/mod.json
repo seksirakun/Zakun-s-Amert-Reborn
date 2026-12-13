@@ -1,0 +1,20 @@
+{
+  "Format": 1,
+  "Id": "freeze",
+  "Name": "Freeze!",
+  "Version": "1.0.0",
+  "Author": "ZAMERT",
+  "Description": "Run for the green line while the giant Warden looks away. Move while it watches and you are out. Start with: freeze start",
+  "ZamertVersion": "3.0.0",
+  "Spawns": [
+    {
+      "Schematic": "FreezeArena",
+      "Room": "Outside",
+      "Position": {
+        "X": 0,
+        "Y": 100,
+        "Z": 0
+      }
+    }
+  ]
+}

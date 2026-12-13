@@ -1,0 +1,710 @@
+{
+  "RootObjectId": 1,
+  "Blocks": [
+    {
+      "Name": "Floor",
+      "ObjectId": 2,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": -0.25,
+        "z": 1
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 14,
+        "y": 0.5,
+        "z": 46
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#2F333CFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallLeft",
+      "ObjectId": 3,
+      "ParentId": 1,
+      "Position": {
+        "x": -7.25,
+        "y": 1.5,
+        "z": 1
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.5,
+        "y": 3.5,
+        "z": 46
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#23262EFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallRight",
+      "ObjectId": 4,
+      "ParentId": 1,
+      "Position": {
+        "x": 7.25,
+        "y": 1.5,
+        "z": 1
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.5,
+        "y": 3.5,
+        "z": 46
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#23262EFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallStart",
+      "ObjectId": 5,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 1.5,
+        "z": -22.25
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 15,
+        "y": 3.5,
+        "z": 0.5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#23262EFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WallEnd",
+      "ObjectId": 6,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 1.5,
+        "z": 24.25
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 15,
+        "y": 3.5,
+        "z": 0.5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#23262EFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "StartLine",
+      "ObjectId": 7,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.01,
+        "z": -16
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 14,
+        "y": 0.02,
+        "z": 0.35
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#E8E8E8FF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "FinishLine",
+      "ObjectId": 8,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.02,
+        "z": 13
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 14,
+        "y": 0.04,
+        "z": 0.8
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#3CFF6BFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "PostLeft",
+      "ObjectId": 9,
+      "ParentId": 1,
+      "Position": {
+        "x": -6.6,
+        "y": 1.5,
+        "z": 13
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.5,
+        "y": 3,
+        "z": 0.5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#3CFF6BFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "PostRight",
+      "ObjectId": 10,
+      "ParentId": 1,
+      "Position": {
+        "x": 6.6,
+        "y": 1.5,
+        "z": 13
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.5,
+        "y": 3,
+        "z": 0.5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#3CFF6BFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "StripLeft",
+      "ObjectId": 11,
+      "ParentId": 1,
+      "Position": {
+        "x": -6.98,
+        "y": 1.1,
+        "z": 1
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.05,
+        "y": 0.25,
+        "z": 45
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#E8E8E8FF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "StripRight",
+      "ObjectId": 12,
+      "ParentId": 1,
+      "Position": {
+        "x": 6.98,
+        "y": 1.1,
+        "z": 1
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 0.05,
+        "y": 0.25,
+        "z": 45
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#E8E8E8FF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "Pedestal",
+      "ObjectId": 13,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.3,
+        "z": 19
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 4.5,
+        "y": 0.3,
+        "z": 4.5
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#14161AFF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "WardenRing",
+      "ObjectId": 14,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.62,
+        "z": 19
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 4.8,
+        "y": 0.02,
+        "z": 4.8
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 2,
+        "Color": "#E8E8E8FF",
+        "PrimitiveFlags": 3
+      }
+    },
+    {
+      "Name": "Lane1",
+      "ObjectId": 15,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.005,
+        "z": -13
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 14,
+        "y": 0.01,
+        "z": 0.08
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#4A505CFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "Lane2",
+      "ObjectId": 16,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.005,
+        "z": -8
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 14,
+        "y": 0.01,
+        "z": 0.08
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#4A505CFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "Lane3",
+      "ObjectId": 17,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.005,
+        "z": -3
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 14,
+        "y": 0.01,
+        "z": 0.08
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#4A505CFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "Lane4",
+      "ObjectId": 18,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.005,
+        "z": 2
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 14,
+        "y": 0.01,
+        "z": 0.08
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#4A505CFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "Lane5",
+      "ObjectId": 19,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.005,
+        "z": 7
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 14,
+        "y": 0.01,
+        "z": 0.08
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#4A505CFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "Lane6",
+      "ObjectId": 20,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 0.005,
+        "z": 12
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 14,
+        "y": 0.01,
+        "z": 0.08
+      },
+      "BlockType": 1,
+      "Properties": {
+        "PrimitiveType": 3,
+        "Color": "#4A505CFF",
+        "PrimitiveFlags": 2
+      }
+    },
+    {
+      "Name": "LightL1",
+      "ObjectId": 21,
+      "ParentId": 1,
+      "Position": {
+        "x": -5.5,
+        "y": 4,
+        "z": -14
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFFFFFFF",
+        "Intensity": 1.2,
+        "Range": 14,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "LightR1",
+      "ObjectId": 22,
+      "ParentId": 1,
+      "Position": {
+        "x": 5.5,
+        "y": 4,
+        "z": -14
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFFFFFFF",
+        "Intensity": 1.2,
+        "Range": 14,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "LightL2",
+      "ObjectId": 23,
+      "ParentId": 1,
+      "Position": {
+        "x": -5.5,
+        "y": 4,
+        "z": -1
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFFFFFFF",
+        "Intensity": 1.2,
+        "Range": 14,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "LightR2",
+      "ObjectId": 24,
+      "ParentId": 1,
+      "Position": {
+        "x": 5.5,
+        "y": 4,
+        "z": -1
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFFFFFFF",
+        "Intensity": 1.2,
+        "Range": 14,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "LightL3",
+      "ObjectId": 25,
+      "ParentId": 1,
+      "Position": {
+        "x": -5.5,
+        "y": 4,
+        "z": 12
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFFFFFFF",
+        "Intensity": 1.2,
+        "Range": 14,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "LightR3",
+      "ObjectId": 26,
+      "ParentId": 1,
+      "Position": {
+        "x": 5.5,
+        "y": 4,
+        "z": 12
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFFFFFFF",
+        "Intensity": 1.2,
+        "Range": 14,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "WardenLight",
+      "ObjectId": 27,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 7,
+        "z": 16
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "BlockType": 2,
+      "Properties": {
+        "Color": "#FFFFFFFF",
+        "Intensity": 2.0,
+        "Range": 16,
+        "Shadows": false
+      }
+    },
+    {
+      "Name": "Waypoint",
+      "ObjectId": 28,
+      "ParentId": 1,
+      "Position": {
+        "x": 0,
+        "y": 3,
+        "z": 1
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Scale": {
+        "x": 30,
+        "y": 14,
+        "z": 60
+      },
+      "BlockType": 10,
+      "Properties": {}
+    }
+  ]
+}
