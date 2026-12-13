@@ -24,6 +24,7 @@ namespace ZAMERT
         private string _currentClip;
         private float _baseVolume;
         private bool _playing;
+        private int _generation;
         private readonly Dictionary<AudioZoneDef, Vector3> _frozenZoneCenters = new Dictionary<AudioZoneDef, Vector3>();
 
         private static readonly HashSet<LoopSpeaker> ActiveLoops = new HashSet<LoopSpeaker>();
@@ -114,6 +115,7 @@ namespace ZAMERT
             if (string.IsNullOrEmpty(clip)) return;
 
             StopAndDestroy();
+            _generation++;
             if (!EnsureClipLoaded(clip))
                 return;
 
@@ -198,11 +200,13 @@ namespace ZAMERT
         {
             try
             {
-                _globalPlayer = SpawnPlayer("LoopSpeaker-" + gameObject.GetHashCode());
+                _globalPlayer = SpawnPlayer("LoopSpeaker-" + GetInstanceID() + "-g" + _generation);
                 if (_globalPlayer == null)
                     return;
 
                 _globalPlayer.Condition = HasAnyZone() ? (System.Func<ReferenceHub, bool>)IsAudibleForHub : null;
+                if (!HasAnyZone())
+                    _globalPlayer.SendSoundGlobally = true;
                 _globalClip = _globalPlayer.AddClip(_currentClip, ZamertAudio.Scale(_baseVolume), true, false);
             }
             catch (System.Exception ex)
@@ -251,7 +255,7 @@ namespace ZAMERT
         {
             try
             {
-                AudioPlayer player = SpawnPlayer("LoopSpeaker-" + gameObject.GetHashCode() + "-L" + level);
+                AudioPlayer player = SpawnPlayer("LoopSpeaker-" + GetInstanceID() + "-g" + _generation + "-L" + level);
                 if (player == null)
                     return default;
 

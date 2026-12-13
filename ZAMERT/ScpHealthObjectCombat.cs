@@ -10,6 +10,8 @@ using PlayerRoles.PlayableScps.Scp049.Zombies;
 using PlayerRoles.PlayableScps.Scp096;
 using PlayerRoles.PlayableScps.Scp173;
 using PlayerRoles.PlayableScps.Scp939;
+using PlayerRoles.Subroutines;
+using RelativePositioning;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -361,6 +363,25 @@ namespace ZAMERT
             return true;
         }
 
+        private static bool IsReadyAttackCommand(NetworkReader reader, TolerantAbilityCooldown cooldown)
+        {
+            if (reader == null || cooldown == null)
+                return false;
+
+            int position = reader.Position;
+            RelativePosition origin;
+            try
+            {
+                origin = reader.ReadRelativePosition();
+            }
+            finally
+            {
+                reader.Position = position;
+            }
+
+            return origin.WaypointId != 0 && cooldown.TolerantIsReady;
+        }
+
         private static void runwithoutcrashes(string context, Action action)
         {
             try
@@ -380,7 +401,7 @@ namespace ZAMERT
                 runwithoutcrashes("Scp939ClawAbility", () =>
                 {
                     Scp939ClawAbility ability = __instance as Scp939ClawAbility;
-                    if (!IsScp939ClawReady(ability))
+                    if (!IsScp939ClawReady(ability) || !IsReadyAttackCommand(reader, ability.Cooldown))
                         return;
 
                     Player attacker = Player.Get(ability.Owner);
@@ -440,12 +461,12 @@ namespace ZAMERT
 
         private static class ZombieAttackAbilityPatch
         {
-            private static void Prefix(object __instance)
+            private static void Prefix(object __instance, NetworkReader reader)
             {
                 runwithoutcrashes("ZombieAttackAbility", () =>
                 {
                     ZombieAttackAbility ability = __instance as ZombieAttackAbility;
-                    if (ability == null || !GetBool(ZombieCanTriggerAbilityProperty, ability))
+                    if (ability == null || !GetBool(ZombieCanTriggerAbilityProperty, ability) || !IsReadyAttackCommand(reader, ability.Cooldown))
                         return;
 
                     Player attacker = Player.Get(ability.Owner);

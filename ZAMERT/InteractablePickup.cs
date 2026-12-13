@@ -27,7 +27,7 @@ namespace ZAMERT
                 {
                     if (!(vs[0] is Player p)) return "0 0 0";
                     Vector3 pos = p.Position;
-                    return pos.x + " " + pos.y + " " + pos.z;
+                    return pos.FormatPosition();
                 }
             },
             { "{p_room}", vs => vs[0] is Player p && p.Room != null ? p.Room.Name.ToString() : "None" },
@@ -41,7 +41,7 @@ namespace ZAMERT
                         return "0 0 0";
 
                     Vector3 pos = pk.Transform.position;
-                    return pos.x + " " + pos.y + " " + pos.z;
+                    return pos.FormatPosition();
                 }
             },
             { "{o_room}", vs => vs[1] is Pickup pk && pk.Room != null ? pk.Room.Name.ToString() : "None" },
@@ -172,6 +172,9 @@ namespace ZAMERT
             if (FBase.DenyActionType.HasFlag(IPActionType.ControlItemSpawner)) FItemSpawnerControlModule.Execute(FBase.DenyItemSpawnerModules, denyArgs);
             if (FBase.DenyActionType.HasFlag(IPActionType.PlayerLink)) PlayerLinkModule.Execute(FBase.DenyPlayerLinkModules, new ModuleGeneralArguments { Player = player, Schematic = OSchematic, Transform = transform, TargetCalculated = false });
         }
+
+        public bool CanProcess(Player player, Pickup pickup)
+            => MatchesPickup(pickup) && Active && player != null && pickup != null && !IsIgnoredRole(player);
 
         public virtual void RunProcess(Player player, Pickup pickup, out bool remove, string eventName = null)
         {

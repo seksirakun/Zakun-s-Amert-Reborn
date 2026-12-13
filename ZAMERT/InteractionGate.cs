@@ -16,8 +16,6 @@ namespace ZAMERT
 
             if (LastInteractionByKey.TryGetValue(key, out float last))
             {
-                // Components on the same object fire as one group within a single
-                // frame (multi-component fan-out), so a same-frame pass is free.
                 if (now == last)
                     return true;
 

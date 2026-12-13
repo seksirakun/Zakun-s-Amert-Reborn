@@ -2,8 +2,10 @@ using InventorySystem.Items.Pickups;
 using LabApi.Features.Wrappers;
 using MapGeneration;
 using PlayerRoles;
+using ProjectMER.Features.Objects;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using UnityEngine;
 using ZAMERT;
@@ -63,7 +65,7 @@ public class String : Value
         for (int i = 0; i < StringInterpolations.Count; i++)
         {
             object interpolated = StringInterpolations[i] != null ? StringInterpolations[i].GetValue(args) : null;
-            str = str.Replace("{" + i.ToString() + "}", interpolated != null ? interpolated.ToString() : string.Empty);
+            str = str.Replace("{" + i.ToString() + "}", interpolated != null ? Convert.ToString(interpolated, CultureInfo.InvariantCulture) : string.Empty);
         }
         return str;
     }
@@ -219,7 +221,9 @@ public class Variable : Value
             case 1:
                 return args.Function.ScriptVariables.TryGetValue(str, out value) ? value : null;
             case 2:
-                return ZAMERT.AdvancedMERTools.Singleton.SchematicVariables[args.Function.OSchematic].TryGetValue(str, out value) ? value : null;
+                return args.Function.OSchematic != null
+                    && ZAMERT.AdvancedMERTools.Singleton.SchematicVariables.TryGetValue(args.Function.OSchematic, out Dictionary<string, object> schematicVariables)
+                    && schematicVariables.TryGetValue(str, out value) ? value : null;
             case 3:
                 return ZAMERT.AdvancedMERTools.Singleton.RoundVariable.TryGetValue(str, out value) ? value : null;
         }
@@ -256,8 +260,9 @@ public class VFunction : Value
 
     public override object GetValue(FunctionArgument args)
     {
-        if (ZAMERT.AdvancedMERTools.Singleton.FunctionExecutors[args.Function.OSchematic].TryGetValue(FunctionName.GetValue(args, ""), out FunctionExecutor function))
-            return function.Data.Execute(new FunctionArgument { Arguments = this.Arguments.Select(x => x.GetValue(args)).ToList(), Player = args.Player }).Value;
+        SchematicObject schematic = args.Schematic ?? args.Function?.OSchematic;
+        if (schematic != null && ZAMERT.AdvancedMERTools.Singleton.FunctionExecutors.TryGetValue(schematic, out var executors) && executors.TryGetValue(FunctionName.GetValue(args, ""), out FunctionExecutor function))
+            return function.Data.Execute(new FunctionArgument { Arguments = this.Arguments.Select(x => x.GetValue(args)).ToList(), Player = args.Player, Schematic = schematic, Transform = args.Transform }).Value;
         return null;
     }
 }
@@ -351,7 +356,7 @@ public class NumUnaryOp : Value
                 case NumUnaryOpType.Inverse:
                     return -V;
                 case NumUnaryOpType.IsPrimeNumber:
-                    if (Mathf.Round(V) != V)
+                    if (V < 2 || Mathf.Round(V) != V)
                         return false;
                     for (int i = 2; i * i <= V; i++)
                         if (V % i == 0)
@@ -434,7 +439,7 @@ public class NumBinomialOp : Value
                 case NumBiOpType.GCD:
                     return CalcHelper.GCD(i, j);
                 case NumBiOpType.LCM:
-                    return (int)Mathf.Abs(i * j) / CalcHelper.GCD(i, j);
+                    return i == 0 || j == 0 ? 0 : (int)Mathf.Abs(i * j) / CalcHelper.GCD(i, j);
                 case NumBiOpType.Log:
                     return Mathf.Log(j, i);
                 case NumBiOpType.Max:
@@ -479,8 +484,10 @@ public static class CalcHelper
     {
         int A = Mathf.RoundToInt(a);
         int B = Mathf.RoundToInt(b);
+        A = Math.Abs(A);
+        B = Math.Abs(B);
         if (B == 0)
-            return 0;
+            return A;
         if (A % B == 0)
             return B;
         return GCD(B, A % B);
@@ -518,7 +525,7 @@ public class ArrUnaryOp : Value
             switch (Operator)
             {
                 case ArrUnaryOpType.GetRandomValue:
-                    return val.RandomItem();
+                    return val.Length == 0 ? null : val.RandomItem();
                 case ArrUnaryOpType.Length:
                     return val.Length;
                 case ArrUnaryOpType.RemovedNull:
@@ -620,6 +627,8 @@ public class ArrBinomialOp : Value
                             return a;
                         return a.Union(s as object[]).Except(a.Intersect(s as object[])).ToArray();
                     case ArrBiOpType.ElementAt:
+                        if (a.Length == 0)
+                            return null;
                         if (s is int || s is float)
                         {
                             int index = Mathf.RoundToInt(Convert.ToSingle(s));
@@ -670,7 +679,8 @@ public class ArrBinomialOp : Value
                         args.Levels[args.Levels.Count - 1] = (a[i], i);
                     evaluated[i] = EvaluationRule.GetValue(args);
                 }
-                args.Levels.RemoveAt(args.Levels.Count - 1);
+                if (a.Length > 0)
+                    args.Levels.RemoveAt(args.Levels.Count - 1);
                 switch (Operator)
                 {
                     case ArrBiOpType.Count:
@@ -695,7 +705,7 @@ public class ArrBinomialOp : Value
                                 }
                             }
                         }
-                        return a[index];
+                        return a.Length == 0 ? null : a[index];
                     case ArrBiOpType.Min:
                         index = 0;
                         Max = float.MaxValue;
@@ -712,7 +722,7 @@ public class ArrBinomialOp : Value
                                 }
                             }
                         }
-                        return a[index];
+                        return a.Length == 0 ? null : a[index];
                     case ArrBiOpType.Product:
                         float prod = 1;
                         for (int i = 0; i < a.Length; i++)
@@ -858,7 +868,7 @@ public class VecBinomialOp : Value
                     return v1 - v2;
             }
         }
-        else if ((var1 is int || var2 is float) && var2 is Vector3)
+        else if ((var1 is int || var1 is float) && var2 is Vector3)
         {
             Vector3 v1 = (Vector3)var2;
             float val = Convert.ToSingle(var1);
@@ -919,19 +929,19 @@ public class StrUnaryOp : Value
             case StrUnaryOpType.Length:
                 return str.Length;
             case StrUnaryOpType.Lower:
-                return str.ToLower();
+                return str.ToLowerInvariant();
             case StrUnaryOpType.Strip:
                 return str.Replace(" ", "");
             case StrUnaryOpType.ToCharArray:
-                return str.ToCharArray();
+                return str.Select(c => (object)c.ToString()).ToArray();
             case StrUnaryOpType.ToInteger:
-                return int.TryParse(str, out int Vi) ? Vi : 0;
+                return int.TryParse(str, NumberStyles.Integer, CultureInfo.InvariantCulture, out int Vi) ? Vi : 0;
             case StrUnaryOpType.ToReal:
-                return float.TryParse(str, out float Vf) ? Vf : 0f;
+                return float.TryParse(str, NumberStyles.Float, CultureInfo.InvariantCulture, out float Vf) ? Vf : 0f;
             case StrUnaryOpType.Trim:
                 return str.Trim();
             case StrUnaryOpType.Upper:
-                return str.ToUpper();
+                return str.ToUpperInvariant();
             case StrUnaryOpType.UpperLowerSwitch:
                 char[] vs = str.ToCharArray();
                 for (int i = 0; i < vs.Length; i++)
@@ -1503,7 +1513,7 @@ public class PlayerUnaryOp : Value
             case PlayerUnaryOpType.CurrentItem:
                 return p.CurrentItem;
             case PlayerUnaryOpType.CurrentSpectatingPlayers:
-                return LabApi.Features.Wrappers.Player.List.Where(x => x.Role == RoleTypeId.Spectator).ToArray();
+                return p.CurrentSpectators.ToArray();
             case PlayerUnaryOpType.CustomInfo:
                 return p.CustomInfo;
             case PlayerUnaryOpType.CustomName:
@@ -1537,7 +1547,7 @@ public class PlayerUnaryOp : Value
             case PlayerUnaryOpType.IsHuman:
                 return p.IsHuman;
             case PlayerUnaryOpType.IsInPocketDimension:
-                return p.Room.Name == RoomName.Pocket;
+                return p.Room != null && p.Room.Name == RoomName.Pocket;
             case PlayerUnaryOpType.IsInventoryEmpty:
                 return p.IsWithoutItems;
             case PlayerUnaryOpType.IsInventoryFull:
@@ -1611,6 +1621,8 @@ public class EntityUnaryOp : Value
     public override object GetValue(FunctionArgument args)
     {
         GameObject game = Entity.GetValue<GameObject>(args, null);
+        if (game == null)
+            return null;
         switch (Operator)
         {
             case EntityUnaryOpType.ChildCount:
@@ -1620,7 +1632,7 @@ public class EntityUnaryOp : Value
             case EntityUnaryOpType.Name:
                 return game.name;
             case EntityUnaryOpType.Parent:
-                return game.transform.parent;
+                return game.transform.parent != null ? game.transform.parent.gameObject : null;
             case EntityUnaryOpType.Position:
                 return game.transform.position;
             case EntityUnaryOpType.Rotation:
@@ -1628,7 +1640,8 @@ public class EntityUnaryOp : Value
             case EntityUnaryOpType.Scale:
                 return game.transform.localScale;
             case EntityUnaryOpType.ToItemPickup:
-                return game.GetComponent<Pickup>();
+                ItemPickupBase pickupBase = game.GetComponent<ItemPickupBase>();
+                return pickupBase != null ? Pickup.Get(pickupBase) : null;
             case EntityUnaryOpType.ToPlayer:
                 return Player.Get(game);
         }
@@ -1666,7 +1679,7 @@ public class EntityBinomialOp : Value
         {
             case EntityBinomialOpType.GetChildAt:
                 int T = Value.GetValue(args, 0);
-                return game.transform.GetChild(T);
+                return T >= 0 && T < game.transform.childCount ? game.transform.GetChild(T).gameObject : null;
             case EntityBinomialOpType.LocalToWorld:
                 Vector3 vec = Value.GetValue(args, Vector3.zero);
                 return game.transform.TransformPoint(vec);

@@ -15,6 +15,7 @@ using Respawning;
 using MapGeneration;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEngine;
@@ -64,12 +65,21 @@ public class ZAMERTInteractable : NetworkBehaviour
         LuaScriptService.ClearState(this);
 
         if (ZAMERTPlugin.Singleton == null || Base == null) return;
-        if (ZAMERTPlugin.Singleton.CodeClassPair.TryGetValue(OSchematic, out var codeDict))
+        if (OSchematic == null) return;
+        if (ZAMERTPlugin.Singleton.CodeClassPair.TryGetValue(OSchematic, out var codeDict)
+            && codeDict.TryGetValue(Base.Code, out var current) && current == this)
             codeDict.Remove(Base.Code);
         if (!string.IsNullOrEmpty(Base.ScriptGroup)
             && ZAMERTPlugin.Singleton.ZAMERTGroup.TryGetValue(OSchematic, out var groupDict)
             && groupDict.TryGetValue(Base.ScriptGroup, out var groupList))
             groupList.Remove(this);
+    }
+
+    internal static void MakeNonStatic(AdminToyBase toy)
+    {
+        toy.enabled = true;
+        toy.NetworkIsStatic = false;
+        toy.NetworkMovementSmoothing = 60;
     }
 
     public static void AlphaWarhead(WarheadActionType type)
@@ -193,8 +203,6 @@ public class FMDTO : ZAMERTDTO
 [Serializable]
 public class HODTO : MDTO
 {
-    // Older tool versions exported the warhead action as "warheadAction";
-    // accept both names when reading schematic JSON.
     public WarheadActionType warheadAction { set { warheadActionType = value; } }
 
     public float Health { get; set; }
@@ -728,7 +736,7 @@ public class CGNModule : RandomExecutionModule
             }
 
             if (!matchedId && !matchedGroup)
-                Log.Debug("CallGroovieNoise found no target in '" + args.Schematic?.Name + "' (id=" + GroovieNoiseId + ", group='" + (GroovieNoiseGroup ?? "") + "'). Check the GroovyNoise id/group name.");
+                Log.Warn("CallGroovieNoise found no target in '" + args.Schematic?.Name + "' (id=" + GroovieNoiseId + ", group='" + (GroovieNoiseGroup ?? "") + "'). Check the GroovyNoise id/group name.");
         };
 
         if (ActionDelay <= 0f)
@@ -916,6 +924,11 @@ public class EffectGivingModule : RandomExecutionModule
     public byte Inensity { get; set; }
     public float Duration { get; set; }
 
+    internal static string GetEffectName(EffectType type)
+    {
+        return type == EffectType.Blinded ? "Blindness" : type.ToString();
+    }
+
     public override void Execute(ModuleGeneralArguments args)
     {
         MEC.Timing.CallDelayed(ActionDelay, () =>
@@ -925,7 +938,7 @@ public class EffectGivingModule : RandomExecutionModule
                 args.Targets = GetTargets(GivingTo, args);
             }
 
-            string effectName = effectType.ToString();
+            string effectName = GetEffectName(effectType);
             Log.Debug($"Giving effect: {effectName} (intensity={Inensity}, duration={Duration}, effectFlag={EffectFlag})");
             foreach (Player player in args.Targets)
             {
@@ -969,7 +982,7 @@ public class FEffectGivingModule : FRandomExecutionModule
         {
             EffectFlagE effectFlag = EffectFlag.GetValue<EffectFlagE>(args, 0);
             EffectType effectValue = effectType.GetValue<EffectType>(args, 0);
-            string effectName = effectValue.ToString();
+            string effectName = EffectGivingModule.GetEffectName(effectValue);
             byte intensity = (byte)Inensity.GetValue(args, 0);
             float duration = Duration.GetValue(args, 0);
             Log.Debug($"Giving effect: {effectName} (intensity={intensity}, duration={duration}, effectFlag={effectFlag})");
@@ -983,11 +996,12 @@ public class FEffectGivingModule : FRandomExecutionModule
                     }
                     else if (effectFlag.HasFlag(EffectFlagE.Enable))
                     {
+                        byte playerIntensity = intensity;
                         if (effectFlag.HasFlag(EffectFlagE.ModifyIntensity))
                         {
-                            intensity += effect.Intensity;
+                            playerIntensity += effect.Intensity;
                         }
-                        player.EnableEffect(effect, intensity, duration, addDuration: effectFlag.HasFlag(EffectFlagE.ModifyDuration));
+                        player.EnableEffect(effect, playerIntensity, duration, addDuration: effectFlag.HasFlag(EffectFlagE.ModifyDuration));
                     }
                 }
                 else
@@ -1111,7 +1125,8 @@ public class AudioModule : RandomExecutionModule
                     AudioPlayer.transform.parent = speaker.transform.parent = args.Transform;
                     AudioPlayer.transform.localPosition = speaker.transform.localPosition = localPosition;
                 }
-                AudioPlayer.AddClip(AudioName, vol, true, false);
+                if (!AudioPlayer.ClipsById.Values.Any(c => c.Loop && c.Clip == AudioName))
+                    AudioPlayer.AddClip(AudioName, vol, true, false);
             }
             catch (Exception ex)
             {
@@ -1176,7 +1191,8 @@ public class FAudioModule : FRandomExecutionModule
                     speaker.transform.localPosition = vector;
                     speaker.Volume = vol;
                 }
-                AudioPlayer.AddClip(audioName, vol, true, false);
+                if (!AudioPlayer.ClipsById.Values.Any(c => c.Loop && c.Clip == audioName))
+                    AudioPlayer.AddClip(audioName, vol, true, false);
             }
             catch (Exception ex)
             {
@@ -1341,10 +1357,16 @@ public class AnimationDTO : RandomExecutionModule
                         Animator.SetBool(ParameterName, ParameterValue == "1");
                         break;
                     case ParameterTypeE.Float:
-                        Animator.SetFloat(ParameterName, float.Parse(ParameterValue));
+                        if (float.TryParse(ParameterValue, NumberStyles.Float, CultureInfo.InvariantCulture, out float floatValue))
+                            Animator.SetFloat(ParameterName, floatValue);
+                        else
+                            Log.Warn("[AnimationDTO] Parameter '" + ParameterName + "' has an invalid float value '" + (ParameterValue ?? "null") + "'.");
                         break;
                     case ParameterTypeE.Integer:
-                        Animator.SetInteger(ParameterName, int.Parse(ParameterValue));
+                        if (int.TryParse(ParameterValue, NumberStyles.Integer, CultureInfo.InvariantCulture, out int intValue))
+                            Animator.SetInteger(ParameterName, intValue);
+                        else
+                            Log.Warn("[AnimationDTO] Parameter '" + ParameterName + "' has an invalid integer value '" + (ParameterValue ?? "null") + "'.");
                         break;
                     case ParameterTypeE.Trigger:
                         Animator.SetTrigger(ParameterName);
@@ -1620,7 +1642,7 @@ public class CFEModule : RandomExecutionModule
     {
         MEC.Timing.CallDelayed(ActionDelay, () =>
         {
-            if (ZAMERTPlugin.Singleton.FunctionExecutors[args.Schematic].TryGetValue(FunctionName, out FunctionExecutor function))
+            if (FunctionExecutor.TryFind(args.Schematic, FunctionName, out FunctionExecutor function))
             {
                 function.Data.Execute(new FunctionArgument
                 {
@@ -1643,7 +1665,7 @@ public class FCFEModule : FRandomExecutionModule
     {
         MEC.Timing.CallDelayed(ActionDelay.GetValue(args, 0f), () =>
         {
-            if (ZAMERTPlugin.Singleton.FunctionExecutors[args.Schematic].TryGetValue(FunctionName.GetValue(args, ""), out FunctionExecutor function))
+            if (FunctionExecutor.TryFind(args.Schematic, FunctionName.GetValue(args, ""), out FunctionExecutor function))
             {
                 List<object> values = FunctionArguments != null
                     ? FunctionArguments.Select(x => x != null ? x.GetValue(args) : null).ToList()
@@ -1756,7 +1778,10 @@ public class PrimitiveModifyModule : RandomExecutionModule
         if (ModifyType.HasFlag(PrimitiveModifyType.Color) && TargetColor != null)
             wrapper.Color = TargetColor;
         if (ModifyType.HasFlag(PrimitiveModifyType.Scale) && TargetScale != null)
+        {
+            ZAMERTInteractable.MakeNonStatic(wrapper.Base);
             t.localScale = TargetScale;
+        }
         if (ModifyType.HasFlag(PrimitiveModifyType.Visibility))
         {
             AdminToys.PrimitiveFlags flags = wrapper.Flags;
@@ -1772,6 +1797,8 @@ public class PrimitiveModifyModule : RandomExecutionModule
     {
         Color startColor = wrapper.Color;
         Vector3 startScale = t.localScale;
+        if (ModifyType.HasFlag(PrimitiveModifyType.Scale))
+            ZAMERTInteractable.MakeNonStatic(wrapper.Base);
         float elapsed = 0f;
         while (elapsed < LerpDuration)
         {
@@ -1845,7 +1872,10 @@ public class FPrimitiveModifyModule : FRandomExecutionModule
         if (ModifyType.HasFlag(PrimitiveModifyType.Color))
             wrapper.Color = TargetColor.GetValue(args, wrapper.Color);
         if (ModifyType.HasFlag(PrimitiveModifyType.Scale))
+        {
+            ZAMERTInteractable.MakeNonStatic(wrapper.Base);
             t.localScale = TargetScale.GetValue(args, t.localScale);
+        }
         if (ModifyType.HasFlag(PrimitiveModifyType.Visibility))
         {
             AdminToys.PrimitiveFlags flags = wrapper.Flags;
@@ -1861,6 +1891,8 @@ public class FPrimitiveModifyModule : FRandomExecutionModule
     {
         Color startColor = wrapper.Color;
         Vector3 startScale = t.localScale;
+        if (ModifyType.HasFlag(PrimitiveModifyType.Scale))
+            ZAMERTInteractable.MakeNonStatic(wrapper.Base);
         float elapsed = 0f;
         while (elapsed < dur)
         {

@@ -80,7 +80,7 @@ namespace ZAMERT
             if (originalDefinition == null) return;
 
             int key = (int)originalDefinition.SuggestedKey;
-            if (!originalDefinition.Label.StartsWith(ServerSettings.IOLabelPreamble)) return;
+            if (!originalDefinition.Label.StartsWith(ServerSettings.IOLabelPreamble, StringComparison.Ordinal)) return;
 
             bool hasInteractable = ZAMERTPlugin.Singleton.IOkeys.ContainsKey(key);
             bool hasLua = LuaModule.HasKey(key);
@@ -122,8 +122,6 @@ namespace ZAMERT
                 if (TryProcessInteractablesOnCollider(player, key, hit.collider, hit.distance))
                     return true;
 
-                // Trigger colliders (damage zones, audio zones, ...) must not
-                // block the interaction ray; the first solid surface does.
                 if (!hit.collider.isTrigger)
                     return false;
             }
@@ -306,6 +304,24 @@ namespace ZAMERT
             return false;
         }
 
+        public void OnSchematicDestroyed(SchematicDestroyedEventArgs ev)
+        {
+            ZAMERTPlugin plugin = ZAMERTPlugin.Singleton;
+            if (plugin == null || ev == null || ReferenceEquals(ev.Schematic, null))
+                return;
+
+            ZamertNext.ZNextgen.OnSchematicDestroyed(ev.Schematic);
+            plugin.SchematicVariables?.Remove(ev.Schematic);
+            plugin.ZAMERTGroup?.Remove(ev.Schematic);
+            plugin.CodeClassPair?.Remove(ev.Schematic);
+            plugin.FunctionExecutors?.Remove(ev.Schematic);
+        }
+
+        public override void OnPlayerLeft(PlayerLeftEventArgs ev)
+        {
+            ServerSettings.RemovePlayerVolume(ev.Player?.ReferenceHub);
+        }
+
         public void OnSchematicSpawned(SchematicSpawnedEventArgs ev)
         {
             _loadedCount = 0;
@@ -389,6 +405,8 @@ namespace ZAMERT
 
             if (Config.LogSchematicSummary && (_loadedCount > 0 || _skippedCount > 0))
                 Log.Info("Schematic '" + ev.Schematic.Name + "': " + _loadedCount + " ZAMERT objects loaded, " + _skippedCount + " skipped.");
+
+            ZamertNext.ZNextgen.OnSchematicSpawned(ev.Schematic);
         }
 
         public override void OnServerRoundStarted()
@@ -398,6 +416,7 @@ namespace ZAMERT
         public override void OnServerMapGenerating(MapGeneratingEventArgs ev)
         {
             RegistryMaintenance.Prune();
+            ServerSettings.PrunePlayerVolume();
             if (ZAMERTPlugin.Singleton != null && ZAMERTPlugin.Singleton.RoundVariable != null)
                 ZAMERTPlugin.Singleton.RoundVariable.Clear();
         }
@@ -407,8 +426,6 @@ namespace ZAMERT
             ServerSettings.CleanupSettings();
             ServerSettings.EnsureAudioVolumeSetting();
 
-            // Keybinds are registered while schematics spawn. Cleanup runs after that,
-            // so put the surviving keybinds back without dropping the live objects.
             RegistryMaintenance.Prune();
             RegistryMaintenance.ReregisterKeybinds();
             InteractionGate.Clear();
@@ -436,14 +453,15 @@ namespace ZAMERT
                 if (!interactable.Base.InvokeType.HasFlag(InvokeType.Searching)) continue;
                 Log.Debug("Player " + ev.Player.Nickname + " searching InteractablePickup " + interactable.OSchematic.Name);
                 interactable.RunProcess(ev.Player, ev.Pickup, out bool remove, LuaEventType.Searching.ToString().ToLowerInvariant());
-                if (interactable.Base.CancelActionWhenActive) ev.IsAllowed = false;
+                if (interactable.Base.CancelActionWhenActive && interactable.CanProcess(ev.Player, ev.Pickup)) ev.IsAllowed = false;
                 if (remove && !removeList.Contains(interactable.Pickup)) removeList.Add(interactable.Pickup);
             }
             foreach (FInteractablePickup interactable in list.FindAll(x => x is FInteractablePickup).ConvertAll(x => (FInteractablePickup)x))
             {
                 if (!interactable.Base.InvokeType.HasFlag(InvokeType.Searching)) continue;
                 interactable.RunProcess(ev.Player, ev.Pickup, out bool remove, LuaEventType.Searching.ToString().ToLowerInvariant());
-                if (interactable.Base.CancelActionWhenActive.GetValue(new FunctionArgument(interactable, ev.Player), true))
+                if (interactable.CanProcess(ev.Player, ev.Pickup)
+                    && interactable.Base.CancelActionWhenActive.GetValue(new FunctionArgument(interactable, ev.Player), true))
                     ev.IsAllowed = false;
                 if (remove && !removeList.Contains(interactable.Pickup)) removeList.Add(interactable.Pickup);
             }
@@ -471,27 +489,6 @@ namespace ZAMERT
                 if (remove && !removeList.Contains(interactable.Pickup)) removeList.Add(interactable.Pickup);
             }
             removeList.ForEach(x => x.Destroy());
-        }
-
-        public override void OnPlayerSpawned(PlayerSpawnedEventArgs ev)
-        {
-
-            if (!Config.CustomSpawnPointEnable) return;
-            if (MapUtils.LoadedMaps.IsEmpty()) return;
-
-            RoleTypeId playerRoleId = ev.Player.Role;
-            List<SerializablePlayerSpawnpoint> list = new List<SerializablePlayerSpawnpoint>();
-            foreach (var item in MapUtils.LoadedMaps)
-            {
-                List<SerializablePlayerSpawnpoint> roleSpawns = item.Value.PlayerSpawnpoints.Values
-                    .Where(sp => sp.Roles.Contains(playerRoleId)).ToList();
-                list.AddRange(roleSpawns);
-            }
-            if (list.Count > 0)
-            {
-                SerializablePlayerSpawnpoint serializable = list.RandomItem();
-                ev.Player.Position = serializable.Position + Vector3.up;
-            }
         }
 
         public void DataLoad<Tdto, Tclass>(string name, SchematicSpawnedEventArgs ev)
@@ -586,7 +583,7 @@ namespace ZAMERT
                 return null;
 
             Transform target;
-            if (TryFindObjectWithNamePath(root, dto.ObjectNamePath, out target))
+            if (TryFindObjectWithNamePath(root, dto.ObjectNamePath, !string.IsNullOrWhiteSpace(dto.ObjectId), out target))
                 return target;
 
             if (TryFindObjectWithPath(root, dto.ObjectId, out target))
@@ -601,7 +598,7 @@ namespace ZAMERT
 
             if (string.IsNullOrWhiteSpace(dto.ObjectId) && string.IsNullOrWhiteSpace(dto.ObjectNamePath))
             {
-                Log.Warn("DTO in " + dataName + " for schematic " + schematicName + " has no ObjectId/ObjectNamePath, using schematic root fallback.");
+                Log.Debug("DTO in " + dataName + " for schematic " + schematicName + " has no ObjectId/ObjectNamePath, using schematic root fallback.");
                 return root;
             }
 
@@ -638,6 +635,9 @@ namespace ZAMERT
         }
 
         public static bool TryFindObjectWithNamePath(Transform root, string namePath, out Transform target)
+            => TryFindObjectWithNamePath(root, namePath, false, out target);
+
+        public static bool TryFindObjectWithNamePath(Transform root, string namePath, bool failOnAmbiguous, out Transform target)
         {
             target = root;
             if (root == null || string.IsNullOrWhiteSpace(namePath))
@@ -659,8 +659,15 @@ namespace ZAMERT
                     Transform child = target.GetChild(c);
                     if (string.Equals(child.name, segment, StringComparison.Ordinal))
                     {
+                        if (next != null)
+                        {
+                            target = null;
+                            return false;
+                        }
+
                         next = child;
-                        break;
+                        if (!failOnAmbiguous)
+                            break;
                     }
                 }
 
@@ -676,9 +683,6 @@ namespace ZAMERT
             return target != null;
         }
 
-        /// <summary>
-        /// Splits an ObjectNamePath. A slash inside a name is stored as \/.
-        /// </summary>
         public static string[] SplitEscapedNamePath(string namePath)
         {
             if (string.IsNullOrEmpty(namePath))

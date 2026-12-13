@@ -33,7 +33,7 @@ public class CustomCollider : ZAMERTInteractable
             {
                 if (!(vs[0] is Player p)) return "0 0 0";
                 Vector3 pos = p.Position;
-                return pos.x + " " + pos.y + " " + pos.z;
+                return pos.FormatPosition();
             }
         },
         { "{p_room}", vs => vs[0] is Player p && p.Room != null ? p.Room.Name.ToString() : "None" },
@@ -45,7 +45,7 @@ public class CustomCollider : ZAMERTInteractable
             {
                 if (!(vs[1] is GameObject go)) return "0 0 0";
                 Vector3 pos = go.transform.position;
-                return pos.x + " " + pos.y + " " + pos.z;
+                return pos.FormatPosition();
             }
         },
         { "{o_room}", vs => vs[1] is GameObject go && Room.GetRoomAtPosition(go.transform.position) != null ? Room.GetRoomAtPosition(go.transform.position).Name.ToString() : "None" },
@@ -144,11 +144,11 @@ public class CustomCollider : ZAMERTInteractable
 
         foreach (Player player in Player.List)
         {
-            if (player == null || !player.IsAlive || player.ReferenceHub == null)
+            if (player == null || player.ReferenceHub == null)
                 continue;
 
             ReferenceHub hub = player.ReferenceHub;
-            bool inside = ZoneUtils.IsInside(ZoneCollider, player.Position);
+            bool inside = player.IsAlive && ZoneUtils.IsInside(ZoneCollider, player.Position);
             bool was = _playersInside.Contains(hub);
 
             if (inside && !was)
@@ -170,7 +170,7 @@ public class CustomCollider : ZAMERTInteractable
             }
         }
 
-        _playersInside.RemoveWhere(h => h == null || Player.Get(h) == null || !Player.Get(h).IsAlive);
+        _playersInside.RemoveWhere(h => h == null || Player.Get(h) == null);
     }
 
     private void EnsureTriggerRigidbody()

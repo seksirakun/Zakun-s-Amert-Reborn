@@ -118,6 +118,10 @@ namespace ZAMERT
             return LoadScriptFile(fullPath);
         }
 
+        private const int MaxEventDepth = 16;
+        [ThreadStatic]
+        private static int _eventDepth;
+
         internal static LuaExecutionContext ExecuteEvent(ZAMERTInteractable interactable, string eventName, LuaExecutionContext context = null)
         {
             if (interactable == null || interactable.Base == null || string.IsNullOrWhiteSpace(eventName))
@@ -143,50 +147,64 @@ namespace ZAMERT
             if (bindings.Count == 0)
                 return context;
 
-            foreach (LuaEventBinding binding in bindings)
+            if (_eventDepth >= MaxEventDepth)
             {
-                if (context.StopPropagation)
-                    break;
+                ZAMERTLogger.Warn("Lua event nesting is too deep on " + interactable.gameObject.name + " [" + context.EventName + "]. Skipped.");
+                return context;
+            }
 
-                if (context.Cancelled && !binding.RunWhenCancelled)
-                    continue;
-
-                if (!CanExecute(binding))
-                    continue;
-
-                string resolvedPath;
-                string scriptText = ResolveScriptText(interactable, binding, out resolvedPath);
-                if (string.IsNullOrWhiteSpace(scriptText))
-                    continue;
-
-                try
+            _eventDepth++;
+            try
+            {
+                foreach (LuaEventBinding binding in bindings)
                 {
-                    context.SourcePath = resolvedPath;
-                    Script script = new Script(CoreModules.Preset_SoftSandbox);
-                    script.Options.DebugPrint = msg => ZAMERTLogger.Info("[Lua] " + msg);
+                    if (context.StopPropagation)
+                        break;
 
-                    Table contextTable = BuildContextTable(script, context);
-                    Table apiTable = BuildApiTable(script, context, resolvedPath);
-                    script.Globals["ctx"] = contextTable;
-                    script.Globals["api"] = apiTable;
-                    script.Globals["player"] = contextTable.Get("player");
-                    script.Globals["object"] = contextTable.Get("object");
-                    script.Globals["schematic"] = contextTable.Get("schematic");
-                    script.Globals["values"] = contextTable.Get("values");
-                    script.Globals["event"] = context.EventName ?? string.Empty;
+                    if (context.Cancelled && !binding.RunWhenCancelled)
+                        continue;
 
-                    script.DoString(scriptText);
+                    if (!CanExecute(binding))
+                        continue;
 
-                    binding.LastExecutedAt = Time.time;
-                    binding.WasExecuted = true;
+                    string resolvedPath;
+                    string scriptText = ResolveScriptText(interactable, binding, out resolvedPath);
+                    if (string.IsNullOrWhiteSpace(scriptText))
+                        continue;
 
-                    if (binding.StopOnSuccess)
-                        context.StopPropagation = true;
+                    try
+                    {
+                        context.SourcePath = resolvedPath;
+                        Script script = new Script(CoreModules.Preset_SoftSandbox);
+                        script.Options.DebugPrint = msg => ZAMERTLogger.Info("[Lua] " + msg);
+
+                        Table contextTable = BuildContextTable(script, context);
+                        Table apiTable = BuildApiTable(script, context, resolvedPath);
+                        script.Globals["ctx"] = contextTable;
+                        script.Globals["api"] = apiTable;
+                        script.Globals["player"] = contextTable.Get("player");
+                        script.Globals["object"] = contextTable.Get("object");
+                        script.Globals["schematic"] = contextTable.Get("schematic");
+                        script.Globals["values"] = contextTable.Get("values");
+                        script.Globals["event"] = context.EventName ?? string.Empty;
+
+                        script.DoString(scriptText);
+
+                        binding.LastExecutedAt = Time.time;
+                        binding.WasExecuted = true;
+
+                        if (binding.StopOnSuccess)
+                            context.StopPropagation = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        ZAMERTLogger.Error("Lua event failed on " + interactable.gameObject.name + " [" + context.EventName + "]: " + ex.Message);
+                    }
                 }
-                catch (Exception ex)
-                {
-                    ZAMERTLogger.Error("Lua event failed on " + interactable.gameObject.name + " [" + context.EventName + "]: " + ex.Message);
-                }
+            }
+            finally
+            {
+                _eventDepth--;
             }
 
             return context;
@@ -828,7 +846,7 @@ namespace ZAMERT
                 if (light == null)
                     return DynValue.NewBoolean(false);
                 if (args.Count > 1)
-                    light.SetEnabled(ToFloat(args[1]) != 0f);
+                    light.SetEnabled(ToBool(args[1]));
                 if (args.Count > 2)
                     light.SetIntensity(ToFloat(args[2]));
                 return DynValue.NewBoolean(true);
@@ -892,7 +910,7 @@ namespace ZAMERT
                 Door door = NearestContextDoor(context, args.Count > 1 ? ToFloat(args[1]) : 6f);
                 if (door == null)
                     return DynValue.NewBoolean(false);
-                door.IsOpened = args.Count == 0 || ToFloat(args[0]) != 0f;
+                door.IsOpened = args.Count == 0 || ToBool(args[0]);
                 return DynValue.NewBoolean(true);
             });
             api["door_lock"] = NewApiCallback("door_lock", args =>
@@ -900,7 +918,7 @@ namespace ZAMERT
                 Door door = NearestContextDoor(context, args.Count > 1 ? ToFloat(args[1]) : 6f);
                 if (door == null)
                     return DynValue.NewBoolean(false);
-                door.IsLocked = args.Count == 0 || ToFloat(args[0]) != 0f;
+                door.IsLocked = args.Count == 0 || ToBool(args[0]);
                 return DynValue.NewBoolean(true);
             });
             api["give_item"] = NewApiCallback("give_item", args =>
@@ -916,7 +934,7 @@ namespace ZAMERT
             {
                 Player player = args.Count > 1 ? FindPlayer(args[0]) : context.Player;
                 string roleName = args.Count > 1 ? ToString(args[1]) : args.Count > 0 ? ToString(args[0]) : string.Empty;
-                bool useSpawn = args.Count > 2 && ToFloat(args[2]) != 0f;
+                bool useSpawn = args.Count > 2 && ToBool(args[2]);
                 RoleTypeId role;
                 if (player == null || !Enum.TryParse(roleName, true, out role))
                     return DynValue.NewBoolean(false);
@@ -1043,12 +1061,18 @@ namespace ZAMERT
             for (int i = 0; i < count; i++)
             {
                 yield return Timing.WaitForSeconds(interval);
+                if (context.Interactable == null)
+                    yield break;
+
                 SafeCall(script, callback, context, i + 1);
             }
         }
 
         private static void SafeCall(Script script, DynValue callback, LuaExecutionContext context, int tick = 0)
         {
+            if (context.Interactable == null)
+                return;
+
             try
             {
                 Table ctxTable = BuildContextTable(script, context);
@@ -1623,7 +1647,12 @@ namespace ZAMERT
                 case DataType.Boolean:
                     return value.Boolean;
                 case DataType.Number:
-                    return value.Number;
+                {
+                    double d = value.Number;
+                    if (d == Math.Floor(d) && d >= int.MinValue && d <= int.MaxValue)
+                        return (int)d;
+                    return (float)d;
+                }
                 case DataType.String:
                     return value.String;
                 case DataType.Table:
@@ -1638,6 +1667,27 @@ namespace ZAMERT
 
         private static object ToDictionary(Table table)
         {
+            int length = table.Length;
+            if (length > 0 && table.Pairs.Count() == length)
+            {
+                object[] array = new object[length];
+                bool sequence = true;
+                for (int i = 1; i <= length; i++)
+                {
+                    DynValue item = table.Get(i);
+                    if (item == null || item.IsNil())
+                    {
+                        sequence = false;
+                        break;
+                    }
+
+                    array[i - 1] = ToObject(item);
+                }
+
+                if (sequence)
+                    return array;
+            }
+
             Dictionary<string, object> dict = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
             foreach (TablePair pair in table.Pairs)
             {

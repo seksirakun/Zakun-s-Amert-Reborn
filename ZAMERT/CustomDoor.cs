@@ -1,6 +1,8 @@
+using Interactables.Interobjects.DoorUtils;
 using LabApi.Features.Wrappers;
 using LabApi.Events.Handlers;
 using LabApi.Events.Arguments.PlayerEvents;
+using LabApi.Events.Arguments.ServerEvents;
 using MapGeneration;
 using ProjectMER.Features.Serializable;
 using System.Linq;
@@ -39,19 +41,24 @@ public class CustomDoor : ZAMERTInteractable
             RequireAll = Base.RequireAllPermissions,
             IsLocked = Base.IsLocked,
             IsOpen = Base.IsOpen,
-            Room = Room.Get(FacilityZone.Surface).ToList().FirstOrDefault().Name.ToString(),
             Position = transform.TransformPoint(Base.DoorInstallPos),
             Rotation = (transform.rotation * Quaternion.Euler(Base.DoorInstallRot)).eulerAngles,
             Scale = Base.DoorInstallScl,
         };
 
-        Room doorRoom = Room.GetRoomAtPosition(serializableDoor.Position);
-        GameObject doorGameObject = serializableDoor.SpawnOrUpdateObject(doorRoom);
-        Door = doorGameObject.GetComponent<Door>();
+        GameObject doorGameObject = serializableDoor.SpawnOrUpdateObject(null);
+        Door = Door.Get(doorGameObject.GetComponent<DoorVariant>());
         Door.Transform.parent = transform;
 
+        if (Door is BreakableDoor breakableDoor && Base.DoorHealth > 0f)
+        {
+            breakableDoor.MaxHealth = Base.DoorHealth;
+            breakableDoor.Health = Base.DoorHealth;
+        }
+
         PlayerEvents.InteractingDoor += OnInteractingDoor;
-        PlayerEvents.DamagingShootingTarget += OnDamagingDoor;
+        ServerEvents.DoorDamaged += OnDoorDamaged;
+        ServerEvents.DoorLockChanged += OnDoorLockChanged;
     }
 
     protected override void OnDestroy()
@@ -59,7 +66,8 @@ public class CustomDoor : ZAMERTInteractable
         base.OnDestroy();
         ZAMERTPlugin.Singleton?.CustomDoors?.Remove(this);
         PlayerEvents.InteractingDoor -= OnInteractingDoor;
-        PlayerEvents.DamagingShootingTarget -= OnDamagingDoor;
+        ServerEvents.DoorDamaged -= OnDoorDamaged;
+        ServerEvents.DoorLockChanged -= OnDoorLockChanged;
     }
 
     public void OnInteractingDoor(PlayerInteractingDoorEventArgs ev)
@@ -71,21 +79,25 @@ public class CustomDoor : ZAMERTInteractable
         Animator.Play(Door.IsOpened ? Base.CloseAnimation : Base.OpenAnimation);
     }
 
-    public void OnDamagingDoor(PlayerDamagingShootingTargetEventArgs ev)
+    public void OnDoorDamaged(DoorDamagedEventArgs ev)
     {
-        if (!ev.IsAllowed || !ev.ShootingTarget.GameObject.Equals(Door.GameObject))
+        if (Door == null || ev.Door != Door)
         {
             return;
         }
-        if (ev.ShootingTarget.IsDestroyed)
+        if (Door is BreakableDoor breakableDoor && breakableDoor.Health <= 0f)
         {
             Animator.Play(Base.BrokenAnimation);
         }
     }
 
-    public void OnLockChange(ushort value)
+    public void OnDoorLockChanged(DoorLockChangedEventArgs ev)
     {
-        if (value == 0)
+        if (Door == null || ev.Door != Door)
+        {
+            return;
+        }
+        if (ev.LockReason == DoorLockReason.None)
         {
             Animator.Play(Base.UnlockAnimation);
         }

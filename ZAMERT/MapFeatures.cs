@@ -25,6 +25,9 @@ namespace ZAMERT
         {
             Base = base.Base as RTDTO;
             _speed = Base != null ? (Vector3)Base.AngularSpeed : Vector3.zero;
+            AdminToys.AdminToyBase toy = GetComponent<AdminToys.AdminToyBase>();
+            if (toy != null && toy.IsStatic)
+                MakeNonStatic(toy);
             LuaScriptService.ExecuteEvent(this, LuaEventType.Spawned.ToString().ToLowerInvariant());
         }
 
@@ -65,6 +68,9 @@ namespace ZAMERT
         {
             Base = base.Base as MVDTO;
             _origin = transform.localPosition;
+            AdminToys.AdminToyBase toy = GetComponent<AdminToys.AdminToyBase>();
+            if (toy != null && toy.IsStatic)
+                MakeNonStatic(toy);
             _running = Base == null || Base.AutoStart;
             LuaScriptService.ExecuteEvent(this, LuaEventType.Spawned.ToString().ToLowerInvariant());
         }
@@ -325,7 +331,9 @@ namespace ZAMERT
     public class SchematicAnchor : ZAMERTInteractable
     {
         public new SADTO Base { get; set; }
-        private static int _depth;
+        private const int MaxDepth = 4;
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<SchematicObject, System.Runtime.CompilerServices.StrongBox<int>> Depths =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<SchematicObject, System.Runtime.CompilerServices.StrongBox<int>>();
 
         protected void Start()
         {
@@ -355,7 +363,14 @@ namespace ZAMERT
         {
             if (string.IsNullOrWhiteSpace(schematicName) || origin == null)
                 return false;
-            if (_depth >= 4)
+
+            SchematicObject parent = origin.GetComponentInParent<SchematicObject>();
+            int depth = 1;
+            System.Runtime.CompilerServices.StrongBox<int> parentDepth;
+            if (parent != null && Depths.TryGetValue(parent, out parentDepth))
+                depth = parentDepth.Value + 1;
+
+            if (depth >= MaxDepth)
             {
                 ZAMERTLogger.Warn("Schematic spawn depth limit reached at '" + schematicName + "'.");
                 return false;
@@ -368,20 +383,17 @@ namespace ZAMERT
                 return false;
             }
 
-            _depth++;
             try
             {
                 SchematicObject spawned = ObjectSpawner.SpawnSchematic(schematicName, origin.position, origin.rotation, scale);
+                if (spawned != null)
+                    Depths.Add(spawned, new System.Runtime.CompilerServices.StrongBox<int>(depth));
                 return spawned != null;
             }
             catch (Exception ex)
             {
                 ZAMERTLogger.Error("Failed to spawn schematic '" + schematicName + "': " + ex.Message);
                 return false;
-            }
-            finally
-            {
-                _depth--;
             }
         }
     }

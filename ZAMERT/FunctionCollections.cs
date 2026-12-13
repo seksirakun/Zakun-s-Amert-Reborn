@@ -4,6 +4,7 @@ using LabApi.Features.Wrappers;
 using PlayerRoles;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace ZAMERT
@@ -78,24 +79,7 @@ public class While : ActionsFunctioner
 
     public override FunctionReturn Execute(FunctionArgument args)
     {
-        int _loopLimit = 10000;
-        while (_loopLimit-- > 0)
-        {
-            if (!ConditionCheck(args, Condition))
-            {
-                return new FunctionReturn();
-            }
-            FunctionReturn result = ExecuteActions(args);
-            switch (result.Result)
-            {
-                case FunctionResult.Break:
-                    return new FunctionReturn();
-                case FunctionResult.Return:
-                case FunctionResult.Wait:
-                    return result;
-            }
-        }
-        return new FunctionReturn();
+        return ExecuteLoop(args, 0, 10000, i => ConditionCheck(args, Condition));
     }
 }
 
@@ -113,19 +97,7 @@ public class For : ActionsFunctioner
     public override FunctionReturn Execute(FunctionArgument args)
     {
         int n = RepeatCount.GetValue(args, 1);
-        for (int i = 0; i < n; i++)
-        {
-            FunctionReturn result = ExecuteActions(args);
-            switch (result.Result)
-            {
-                case FunctionResult.Break:
-                    return new FunctionReturn();
-                case FunctionResult.Return:
-                case FunctionResult.Wait:
-                    return result;
-            }
-        }
-        return new FunctionReturn();
+        return ExecuteLoop(args, 0, n, i => true);
     }
 }
 
@@ -150,20 +122,11 @@ public class ForEach : ActionsFunctioner
         }
 
         object[] arr = (object[])obj;
-        for (int i = 0; i < arr.Length; i++)
+        return ExecuteLoop(args, 0, arr.Length, i =>
         {
             args.FunctionVariables[ControlVariable] = arr[i];
-            FunctionReturn result = ExecuteActions(args);
-            switch (result.Result)
-            {
-                case FunctionResult.Break:
-                    return new FunctionReturn();
-                case FunctionResult.Return:
-                case FunctionResult.Wait:
-                    return result;
-            }
-        }
-        return new FunctionReturn();
+            return true;
+        });
     }
 }
 
@@ -200,7 +163,14 @@ public class SetVariable : Function
                     args.Function.ScriptVariables[str] = v;
                     break;
                 case 2:
-                    ZAMERTPlugin.Singleton.SchematicVariables[args.Function.OSchematic][str] = v;
+                    if (args.Function.OSchematic == null)
+                        break;
+                    if (!ZAMERTPlugin.Singleton.SchematicVariables.TryGetValue(args.Function.OSchematic, out var schematicVariables))
+                    {
+                        schematicVariables = new Dictionary<string, object>();
+                        ZAMERTPlugin.Singleton.SchematicVariables[args.Function.OSchematic] = schematicVariables;
+                    }
+                    schematicVariables[str] = v;
                     break;
                 case 3:
                     ZAMERTPlugin.Singleton.RoundVariable[str] = v;
@@ -483,7 +453,7 @@ public class ChangePlayerValue : Function
                 p.Role = roleType;
                 break;
             case PlayerUnaryOp.PlayerUnaryOpType.Scale:
-                p.GameObject.transform.localScale = vector;
+                p.Scale = vector;
                 break;
             case PlayerUnaryOp.PlayerUnaryOpType.Stamina:
                 p.StaminaRemaining = real;
@@ -539,7 +509,10 @@ public class PlayerAction : Function
         switch (ActionType)
         {
             case PlayerActionType.DropItem:
-                p.DropItem(item);
+                if (item == null && it != ItemType.None)
+                    item = p.Items.FirstOrDefault(x => x.Type == it);
+                if (item != null)
+                    p.DropItem(item);
                 break;
             case PlayerActionType.GiveItem:
                 if (item != null)
@@ -556,7 +529,10 @@ public class PlayerAction : Function
                 }
                 break;
             case PlayerActionType.RemoveItem:
-                p.RemoveItem(item);
+                if (item == null && it != ItemType.None)
+                    item = p.Items.FirstOrDefault(x => x.Type == it);
+                if (item != null)
+                    p.RemoveItem(item);
                 break;
         }
         return new FunctionReturn();

@@ -195,6 +195,9 @@ namespace ZAMERT
 
         internal void Fire(string functionName, Player player)
         {
+            if (!Active)
+                return;
+
             LuaRuntime.Call(this, functionName, player);
         }
 

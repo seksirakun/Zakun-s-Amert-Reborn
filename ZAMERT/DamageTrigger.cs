@@ -39,12 +39,11 @@ namespace ZAMERT
 
         private void OnTriggerEnter(Collider other)
         {
-            if (!Active) return;
             ReferenceHub hub = other.GetComponentInParent<ReferenceHub>();
             if (hub != null)
             {
                 _hubs.Add(hub);
-                if (Base.TriggerMode.HasFlag(DamageTriggerMode.OnEnter))
+                if (Active && Base.TriggerMode.HasFlag(DamageTriggerMode.OnEnter))
                     ApplyToHub(hub, LuaEventType.Entered.ToString().ToLowerInvariant());
             }
         }

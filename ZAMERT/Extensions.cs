@@ -1,11 +1,16 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using UnityEngine;
 
 namespace ZAMERT
 {
     public static class Extensions
     {
+        public static string FormatPosition(this Vector3 v)
+            => string.Format(CultureInfo.InvariantCulture, "{0} {1} {2}", v.x, v.y, v.z);
+
         public static IEnumerable<Enum> GetFlags(this Enum value)
             => Enum.GetValues(value.GetType()).Cast<Enum>().ToArray();
 

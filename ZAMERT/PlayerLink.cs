@@ -32,6 +32,7 @@ namespace ZAMERT
         private float _endDelay;
         private bool _isEnding;
         private bool _dummyAlive;
+        private bool _finished;
 
         private void OnEnable()
         {
@@ -43,6 +44,11 @@ namespace ZAMERT
         {
             PlayerEvents.Death -= OnPlayerDeath;
             PlayerEvents.Left -= OnPlayerLeft;
+        }
+
+        private void OnDestroy()
+        {
+            _finished = true;
         }
 
         public void Init(Player player, Transform target, bool lockRotation, float duration, bool flashOnStart, bool flashOnEnd, bool createDummy)
@@ -160,6 +166,7 @@ namespace ZAMERT
 
         private void FinalizeLink()
         {
+            _finished = true;
             if (_player != null)
             {
                 _player.IsGodModeEnabled = _wasGodMode;
@@ -206,6 +213,12 @@ namespace ZAMERT
 
             Timing.CallDelayed(0.2f, () =>
             {
+                if (_finished)
+                {
+                    CleanupDummy();
+                    return;
+                }
+
                 _dummy = Player.Get(_dummyHub);
                 if (_dummy == null || _player == null)
                     return;
@@ -215,6 +228,12 @@ namespace ZAMERT
 
                 Timing.CallDelayed(0.3f, () =>
                 {
+                    if (_finished)
+                    {
+                        CleanupDummy();
+                        return;
+                    }
+
                     if (_dummy == null || _player == null)
                         return;
 
@@ -243,8 +262,8 @@ namespace ZAMERT
 
         private void CleanupDummy()
         {
-            if (_dummy != null && _dummy.GameObject != null)
-                NetworkServer.Destroy(_dummy.GameObject);
+            if (_dummyHub != null)
+                NetworkServer.Destroy(_dummyHub.gameObject);
         }
 
         private void OnPlayerLeft(PlayerLeftEventArgs ev)
@@ -252,8 +271,19 @@ namespace ZAMERT
             if (ev.Player != _player)
                 return;
 
+            _finished = true;
             if (_dummy != null)
                 _dummy.Kill();
+
+            if (_dummyHub != null)
+            {
+                GameObject dummyObject = _dummyHub.gameObject;
+                Timing.CallDelayed(5f, () =>
+                {
+                    if (dummyObject != null)
+                        NetworkServer.Destroy(dummyObject);
+                });
+            }
         }
 
         private void OnPlayerDeath(PlayerDeathEventArgs ev)

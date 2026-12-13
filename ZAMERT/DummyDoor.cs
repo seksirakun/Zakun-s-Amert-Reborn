@@ -164,26 +164,28 @@ public class DummyGate : MonoBehaviour, IDoorPermissionRequester
 
     public void OnSearchingPickup(PlayerSearchingPickupEventArgs ev)
     {
+        if (!Pickups.Contains(ev.Pickup))
+        {
+            return;
+        }
+
+        ev.IsAllowed = false;
         if (Cooldown > 0)
         {
             return;
         }
 
         bool toggleOpen = false;
-        if (Pickups.Contains(ev.Pickup))
+        if (GateSerializable != null)
         {
-            ev.IsAllowed = false;
-            if (GateSerializable != null)
-            {
-                if (!GateSerializable.IsLocked && CheckPermission(ev.Player, GateSerializable.DoorPermissions))
-                {
-                    toggleOpen = true;
-                }
-            }
-            else
+            if (!GateSerializable.IsLocked && CheckPermission(ev.Player, GateSerializable.DoorPermissions))
             {
                 toggleOpen = true;
             }
+        }
+        else
+        {
+            toggleOpen = true;
         }
         if (toggleOpen)
         {

@@ -1,6 +1,7 @@
 using ProjectMER.Features;
 using ProjectMER.Features.Objects;
 using System;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using UnityEngine;
@@ -36,8 +37,6 @@ namespace ZAMERT
             Log.Info("offsets");
 
             PrintMethod("PMER MapUtils.LoadMap",               typeof(MapUtils),         "LoadMap");
-            PrintMethod("PMER SchematicObject.Awake",          typeof(SchematicObject),   "Awake");
-            PrintMethod("PMER SchematicObject.Start",          typeof(SchematicObject),   "Start");
             PrintMethod("PMER SchematicObject.Init",           typeof(SchematicObject),   "Init");
             PrintMethod("PMER SchematicObject.Destroy",        typeof(SchematicObject),   "Destroy");
 
@@ -70,9 +69,9 @@ namespace ZAMERT
         {
             try
             {
-                MethodInfo mi = type.GetMethod(
-                    methodName,
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
+                MethodInfo mi = type.GetMethods(
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance)
+                    .FirstOrDefault(m => m.Name == methodName);
 
                 if (mi == null)
                 {
@@ -100,7 +99,17 @@ namespace ZAMERT
 
                 if (fi == null)
                 {
-                    Log.Warn("  [" + label + "]: NOT FOUND");
+                    PropertyInfo pi = type.GetProperty(
+                        fieldName,
+                        BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
+
+                    if (pi == null)
+                    {
+                        Log.Warn("  [" + label + "]: NOT FOUND");
+                        return;
+                    }
+
+                    Log.Info(string.Format("  [{0}]  Token=0x{1:X8}", label, pi.MetadataToken));
                     return;
                 }
 

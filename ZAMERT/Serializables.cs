@@ -30,8 +30,6 @@ namespace ZAMERT
 
     public static class Scp914Helper
     {
-        // Maps the Scp914Mode flag bits (authored in the Unity tools) to
-        // Scp914.Scp914KnobSetting indices (Rough=0 .. VeryFine=4).
         public static List<int> GetKnobSettings(Scp914Mode mode)
         {
             List<int> knobs = new List<int>();

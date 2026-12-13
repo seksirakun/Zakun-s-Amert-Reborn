@@ -54,11 +54,11 @@ namespace ZAMERT
         {
             foreach (Player player in Player.List)
             {
-                if (player == null || !player.IsAlive || player.ReferenceHub == null)
+                if (player == null || player.ReferenceHub == null)
                     continue;
 
                 ReferenceHub hub = player.ReferenceHub;
-                bool inside = ZoneUtils.IsInside(_zoneCollider, player.Position);
+                bool inside = player.IsAlive && ZoneUtils.IsInside(_zoneCollider, player.Position);
 
                 if (inside)
                 {
@@ -72,7 +72,17 @@ namespace ZAMERT
                 }
             }
 
-            _hubs.RemoveWhere(h => h == null || Player.Get(h) == null || !Player.Get(h).IsAlive);
+            if (_hubs.RemoveWhere(h => h == null || Player.Get(h) == null) > 0)
+            {
+                ReferenceHub remaining = _hubs.FirstOrDefault(h => h != null && Player.Get(h) != null);
+                if (remaining == null)
+                    remaining = Player.List.Where(p => p != null && p.ReferenceHub != null).Select(p => p.ReferenceHub).FirstOrDefault();
+
+                if (remaining != null)
+                    CheckThreshold(remaining);
+                else
+                    _lastCount = _hubs.Count;
+            }
         }
 
         protected Collider PrepareTriggerCollider()

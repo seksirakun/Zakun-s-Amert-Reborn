@@ -45,7 +45,7 @@ namespace ZAMERT
         [Description("How keybind InteractableObjects are detected. RaycastOnly = direct aim required. RaycastWithAssist = direct aim, falling back to an aim-cone search (useful for non-collidable primitives). ProximityOnly = nearest in-range interactable fires regardless of aim.")]
         public InteractableDetectionMode InteractableObjectDetectionMode { get; set; } = InteractableDetectionMode.RaycastWithAssist;
 
-        [Description("Aim assist sphere radius used by InteractableObject RaycastWithAssist mode.")]
+        [Description("Reserved, currently unused. Aim assist sphere radius for InteractableObject RaycastWithAssist mode; only the angle setting below is applied.")]
         public float InteractableObjectAssistSphereRadius { get; set; } = 0.35f;
 
         [Description("Maximum aim angle used by InteractableObject RaycastWithAssist mode.")]
@@ -74,7 +74,7 @@ namespace ZAMERT
             { "ExampleMapName", new List<GateSerializable> { new GateSerializable(), new GateSerializable() } },
         };
 
-        [Description("If turned on, it will autowork with every MER's door spawning event.")]
+        [Description("Reserved, currently unused. Intended to autowork with every MER door spawning event.")]
         public bool AutoRun { get; set; } = false;
 
         [Description("When a GroovyNoise is enabled (its Active is switched on by another module), fire it once. Needed by schematics that rely on the old 'enable a GroovyNoise to run it' behaviour, such as multi-stage doors.")]
@@ -99,6 +99,9 @@ namespace ZAMERT
 
         [Description("How many waiting Lua scripts may resume during a single frame.")]
         public int LuaMaxProgramsPerFrame { get; set; } = 8;
+
+        [Description("ZAMERT Nextgen: packages and schematic logic made with the ZAMERT Nextgen window in Unity.")]
+        public ZamertNext.ZSettings Nextgen { get; set; } = new ZamertNext.ZSettings();
 
         [Serializable]
         public enum EventList

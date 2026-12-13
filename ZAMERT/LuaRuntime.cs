@@ -14,6 +14,7 @@ namespace ZAMERT
         public LuaCoroutine Coroutine;
         public float ResumeAt;
         public int BusySlices;
+        public Player Player;
         public bool Alive = true;
     }
 
@@ -53,7 +54,7 @@ namespace ZAMERT
             owner.Script = script;
             string wrapped = "return function()\n" + source + "\nend";
             DynValue main = script.DoString(wrapped, null, sourcePath ?? "lua-module");
-            StartCoroutine(owner, script.CreateCoroutine(main).Coroutine);
+            StartCoroutine(owner, script.CreateCoroutine(main).Coroutine, null);
             return script;
         }
 
@@ -68,15 +69,11 @@ namespace ZAMERT
                 return false;
             }
 
-            if (owner.Context != null)
-                owner.Context.Player = player;
-
-            owner.Script.Globals["player"] = LuaScriptService.ToLua(owner.Script, player);
             DynValue function = owner.Script.Globals.Get(functionName);
             if (function.Type != DataType.Function)
                 return false;
 
-            StartCoroutine(owner, owner.Script.CreateCoroutine(function).Coroutine);
+            StartCoroutine(owner, owner.Script.CreateCoroutine(function).Coroutine, player);
             return true;
         }
 
@@ -92,7 +89,7 @@ namespace ZAMERT
             return count;
         }
 
-        private static void StartCoroutine(LuaModule owner, LuaCoroutine coroutine)
+        private static void StartCoroutine(LuaModule owner, LuaCoroutine coroutine, Player player)
         {
             Config config = ZAMERTPlugin.Singleton != null ? ZAMERTPlugin.Singleton.Config : null;
             int slice = config != null ? config.LuaAutoYieldInstructions : 2500;
@@ -102,6 +99,7 @@ namespace ZAMERT
             {
                 Owner = owner,
                 Coroutine = coroutine,
+                Player = player,
                 ResumeAt = Time.time,
             };
             Tasks.Add(task);
@@ -157,6 +155,12 @@ namespace ZAMERT
 
             try
             {
+                if (task.Owner.Context != null && !ReferenceEquals(task.Owner.Context.Player, task.Player))
+                {
+                    task.Owner.Context.Player = task.Player;
+                    task.Owner.Script.Globals["player"] = LuaScriptService.ToLua(task.Owner.Script, task.Player);
+                }
+
                 DynValue result = task.Coroutine.Resume();
                 CoroutineState state = task.Coroutine.State;
                 if (state == CoroutineState.Dead)

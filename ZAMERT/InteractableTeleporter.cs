@@ -22,7 +22,7 @@ public class InteractableTeleporter : ZAMERTInteractable
             {
                 if (!(vs[0] is Player p)) return "0 0 0";
                 Vector3 pos = p.Position;
-                return string.Format("{0} {1} {2}", pos.x, pos.y, pos.z);
+                return pos.FormatPosition();
             }
         },
         { "{p_room}", vs => vs[0] is Player p && p.Room != null ? p.Room.Name.ToString() : "None" },
@@ -34,7 +34,7 @@ public class InteractableTeleporter : ZAMERTInteractable
             {
                 if (!(vs[1] is TeleportObject to)) return "0 0 0";
                 Vector3 pos = to.transform.position;
-                return string.Format("{0} {1} {2}", pos.x, pos.y, pos.z);
+                return pos.FormatPosition();
             }
         },
         { "{o_room}", vs => vs[1] is TeleportObject to && Room.GetRoomAtPosition(to.transform.position) != null ? Room.GetRoomAtPosition(to.transform.position).Name.ToString() : "None" },
@@ -67,8 +67,14 @@ public class InteractableTeleporter : ZAMERTInteractable
 
     protected override void OnDestroy()
     {
-        base.OnDestroy();
-        ZAMERTPlugin.Singleton?.InteractableTeleporters?.Remove(this);
+        try
+        {
+            base.OnDestroy();
+        }
+        finally
+        {
+            ZAMERTPlugin.Singleton?.InteractableTeleporters?.Remove(this);
+        }
     }
 
     public void OnTriggerEnter(Collider collider)

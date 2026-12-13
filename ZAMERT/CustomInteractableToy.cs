@@ -16,6 +16,9 @@ namespace ZAMERT
         private readonly List<KeyValuePair<InteractableToy, Action<Player>>> _boundToys =
             new List<KeyValuePair<InteractableToy, Action<Player>>>();
 
+        protected virtual bool IncludeRoot => Base != null && Base.IncludeRootPrimitive;
+        protected virtual bool IncludeChildren => Base != null && Base.IncludeChildPrimitives;
+
         protected virtual void Start()
         {
             Base = base.Base as CITDTO;
@@ -29,10 +32,10 @@ namespace ZAMERT
                 ZAMERTPlugin.Singleton.CustomInteractableToys.Add(this);
 
             AdminToys.InvisibleInteractableToy rootBase = GetComponent<AdminToys.InvisibleInteractableToy>();
-            if (rootBase != null && Base.IncludeRootPrimitive)
+            if (rootBase != null && IncludeRoot)
                 BindToy(InteractableToy.Get(rootBase));
 
-            if (!Base.IncludeChildPrimitives)
+            if (!IncludeChildren)
                 return;
 
             foreach (AdminToys.InvisibleInteractableToy child in GetComponentsInChildren<AdminToys.InvisibleInteractableToy>())
@@ -65,7 +68,13 @@ namespace ZAMERT
                 return;
 
             string toyId = toy.Base != null ? toy.Base.name : string.Empty;
-            Action<Player> handler = player => RunToyInteractionGroup(player, toyId);
+            Action<Player> handler = player =>
+            {
+                if (GetComponents<CustomInteractableToy>()[0] != this)
+                    return;
+
+                RunToyInteractionGroup(player, toyId);
+            };
             toy.OnInteracted += handler;
             _boundToys.Add(new KeyValuePair<InteractableToy, Action<Player>>(toy, handler));
         }
@@ -207,6 +216,9 @@ namespace ZAMERT
     public class FCustomInteractableToy : CustomInteractableToy
     {
         public new FCITDTO Base { get; set; }
+
+        protected override bool IncludeRoot => Base != null && Base.IncludeRootPrimitive;
+        protected override bool IncludeChildren => Base != null && Base.IncludeChildPrimitives;
 
         protected override void Start()
         {

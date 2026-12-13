@@ -42,6 +42,8 @@ namespace ZAMERT
             ZAMERTPlugin.Singleton.GroovyNoises.Add(this);
         }
 
+        public override void Fire() => FireF(new FunctionArgument(this));
+
         public void FireF(FunctionArgument args)
         {
             if (Base == null || Base.Settings == null) return;

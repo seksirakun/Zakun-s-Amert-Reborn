@@ -82,7 +82,7 @@ namespace ZAMERT
             if (manual.sqrMagnitude > 0.0001f)
             {
                 SchematicSize = manual;
-                ZAMERTLogger.Info("[CT] using ManualSize=" + manual + " pivotOffset=" + SchematicPivotOffset);
+                ZAMERTLogger.Info(string.Format(System.Globalization.CultureInfo.InvariantCulture, "[CT] using ManualSize=({0}, {1}, {2}) pivotOffset=({3}, {4}, {5})", manual.x, manual.y, manual.z, SchematicPivotOffset.x, SchematicPivotOffset.y, SchematicPivotOffset.z));
             }
             else
             {
@@ -106,7 +106,7 @@ namespace ZAMERT
                 Bounds bounds = ComputeBounds(probe.gameObject);
                 SchematicSize = bounds.size;
                 Vector3 detectedOffset = bounds.center - probePos;
-                ZAMERTLogger.Info("[CT] auto-measured size=" + SchematicSize + " detectedPivotOffset=" + detectedOffset + " (use this in Tools PivotOffset if textures are misaligned)");
+                ZAMERTLogger.Info(string.Format(System.Globalization.CultureInfo.InvariantCulture, "[CT] auto-measured size=({0}, {1}, {2}) detectedPivotOffset=({3}, {4}, {5}) (use this in Tools PivotOffset if textures are misaligned)", SchematicSize.x, SchematicSize.y, SchematicSize.z, detectedOffset.x, detectedOffset.y, detectedOffset.z));
                 probe.Destroy();
 
                 if (SchematicSize.x <= 0f || SchematicSize.y <= 0f)
@@ -273,7 +273,7 @@ namespace ZAMERT
             {
                 Bounds b = renderers[0].bounds;
                 for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);
-                return new Bounds(Vector3.zero, b.size);
+                return b;
             }
 
             Collider[] colliders = root.GetComponentsInChildren<Collider>();
@@ -281,7 +281,7 @@ namespace ZAMERT
             {
                 Bounds b = colliders[0].bounds;
                 for (int i = 1; i < colliders.Length; i++) b.Encapsulate(colliders[i].bounds);
-                return new Bounds(Vector3.zero, b.size);
+                return b;
             }
 
             return new Bounds(Vector3.zero, Vector3.one);

@@ -53,6 +53,16 @@ namespace ZAMERT
             return AudioClipStorage.AudioClips.ContainsKey(clip);
         }
 
+        public static void Reload(string clip)
+        {
+            if (AudioClipStorage.AudioClips == null || !AudioClipStorage.AudioClips.TryGetValue(clip, out var old))
+                return;
+
+            AudioClipStorage.AudioClips.Remove(clip);
+            if (!EnsureLoaded(clip))
+                AudioClipStorage.AudioClips[clip] = old;
+        }
+
         public static int ForgetCachedClips()
         {
             if (AudioClipStorage.AudioClips == null)

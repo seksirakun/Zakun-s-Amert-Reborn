@@ -1,3 +1,5 @@
+using Mirror;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,6 +10,8 @@ namespace ZAMERT
         public new PFADTO Base { get; set; }
 
         public GameObject SpawnedInstance { get; private set; }
+
+        private bool _anchorDestroyedAfterSpawn;
 
         protected void Start()
         {
@@ -29,6 +33,17 @@ namespace ZAMERT
         {
             base.OnDestroy();
             ZAMERTPlugin.Singleton?.PrefabAnchors?.Remove(this);
+
+            if (!_anchorDestroyedAfterSpawn && SpawnedInstance != null)
+            {
+                try
+                {
+                    NetworkServer.Destroy(SpawnedInstance);
+                }
+                catch (Exception)
+                {
+                }
+            }
         }
 
         public GameObject SpawnPrefabNow()
@@ -44,17 +59,20 @@ namespace ZAMERT
                 return null;
             }
 
+            if (Base.DisableAnchorRenderers)
+            {
+                foreach (AdminToys.PrimitiveObjectToy toy in GetComponentsInChildren<AdminToys.PrimitiveObjectToy>())
+                    toy.NetworkPrimitiveFlags &= ~AdminToys.PrimitiveFlags.Visible;
+            }
+
             if (Base.SpawnAsChild)
                 SpawnedInstance.transform.SetParent(transform, true);
 
-            if (Base.DisableAnchorRenderers)
-            {
-                foreach (Renderer renderer in GetComponentsInChildren<Renderer>())
-                    renderer.enabled = false;
-            }
-
             if (Base.DestroyAnchorAfterSpawn)
+            {
+                _anchorDestroyedAfterSpawn = true;
                 Destroy(gameObject, 0.1f);
+            }
 
             return SpawnedInstance;
         }

@@ -23,7 +23,7 @@ namespace ZAMERT
                 ZAMERTPlugin.Singleton.ItemSpawners.Add(this);
 
             if (Base.AutoStart)
-                Timing.CallDelayed(Base.SpawnDelay > 0f ? Base.SpawnDelay : 0.5f, () => SpawnItems());
+                Timing.CallDelayed(Base.SpawnDelay > 0f ? Base.SpawnDelay : 0.5f, () => { if (this != null) SpawnItems(); });
         }
 
         protected override void OnDestroy()

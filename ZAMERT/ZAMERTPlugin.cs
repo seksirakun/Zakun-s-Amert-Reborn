@@ -18,9 +18,9 @@ namespace ZAMERT
     public class ZAMERTPlugin : Plugin<Config>
     {
         public override string Name => "ZAMERT";
-        public override string Description => "ProjectMER schematic logic. Loads existing ZAMERT and AdvancedMERTools schematic files.";
+        public override string Description => "Build plugins in Unity without writing code. Also loads existing ZAMERT and AdvancedMERTools schematic files.";
         public override string Author => "seksirakun48";
-        public override Version Version => new Version(2, 1, 0);
+        public override Version Version => new Version(3, 0, 0);
         public override Version RequiredApiVersion => new Version(1, 1, 6);
 
         public static ZAMERTPlugin Singleton { get; private set; }
@@ -92,6 +92,7 @@ namespace ZAMERT
             CustomHandlersManager.RegisterEventsHandler(_eventsHandler);
             ServerSpecificSettingsSync.ServerOnSettingValueReceived += _eventsHandler.OnSSInput;
             ProjectMER.Events.Handlers.Schematic.SchematicSpawned += _eventsHandler.OnSchematicSpawned;
+            ProjectMER.Events.Handlers.Schematic.SchematicDestroyed += _eventsHandler.OnSchematicDestroyed;
             ScpHealthObjectCombat.Register();
 
             if (string.IsNullOrEmpty(Config.AudioFolderPath))
@@ -112,14 +113,17 @@ namespace ZAMERT
             if (Config.Debug)
                 ZMapper.Init(_harmony);
 
+            ZamertNext.ZNextgen.Enable(Config.Nextgen);
             VersionInfo.PrintInfo();
         }
 
         public override void Disable()
         {
+            ZamertNext.ZNextgen.Disable();
             CustomHandlersManager.UnregisterEventsHandler(_eventsHandler);
             ServerSpecificSettingsSync.ServerOnSettingValueReceived -= _eventsHandler.OnSSInput;
             ProjectMER.Events.Handlers.Schematic.SchematicSpawned -= _eventsHandler.OnSchematicSpawned;
+            ProjectMER.Events.Handlers.Schematic.SchematicDestroyed -= _eventsHandler.OnSchematicDestroyed;
             ScpHealthObjectCombat.Unregister();
             LuaRuntime.Stop();
 

@@ -32,7 +32,7 @@ namespace ZAMERT
                 {
                     if (!(vs[0] is Player p)) return "0 0 0";
                     Vector3 pos = p.Position;
-                    return pos.x + " " + pos.y + " " + pos.z;
+                    return pos.FormatPosition();
                 }
             },
             { "{p_room}", vs => vs[0] is Player p && p.Room != null ? p.Room.Name.ToString() : "None" },

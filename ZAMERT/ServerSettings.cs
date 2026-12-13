@@ -21,6 +21,18 @@ namespace ZAMERT
         public static SSKeybindSetting CreateIOSettingForKeycode(KeyCode keycode)
             => new SSKeybindSetting(null, IOLabelPreamble + " - " + keycode, keycode, allowSpectatorTrigger: false);
 
+        public static void RemovePlayerVolume(ReferenceHub hub)
+        {
+            if (hub != null)
+                _playerVolume.Remove(hub);
+        }
+
+        public static void PrunePlayerVolume()
+        {
+            foreach (ReferenceHub hub in _playerVolume.Keys.Where(x => x == null).ToList())
+                _playerVolume.Remove(hub);
+        }
+
         public static float GetPlayerVolume(ReferenceHub hub)
         {
             if (hub != null && _playerVolume.TryGetValue(hub, out float v))
@@ -156,7 +168,7 @@ namespace ZAMERT
         {
             if (setting is SSGroupHeader header && header.Label == HeaderLabel)
                 return true;
-            if (setting is SSKeybindSetting kb && kb.Label != null && kb.Label.StartsWith(IOLabelPreamble))
+            if (setting is SSKeybindSetting kb && kb.Label != null && kb.Label.StartsWith(IOLabelPreamble, System.StringComparison.Ordinal))
                 return true;
             if (setting is SSSliderSetting slider && slider.Label == AudioVolumeLabel)
                 return true;

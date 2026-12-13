@@ -6,6 +6,7 @@ using LabApi.Events.Arguments.ServerEvents;
 using Mirror;
 using PlayerStatsSystem;
 using System;
+using System.Globalization;
 using System.Reflection;
 using System.Collections.Generic;
 using System.Linq;
@@ -75,7 +76,7 @@ namespace ZAMERT
                         return "0 0 0";
 
                     Vector3 pos = p.Position;
-                    return pos.x + " " + pos.y + " " + pos.z;
+                    return pos.x.ToString(CultureInfo.InvariantCulture) + " " + pos.y.ToString(CultureInfo.InvariantCulture) + " " + pos.z.ToString(CultureInfo.InvariantCulture);
                 }
             },
             { "{p_room}", vs => vs[0] is Player p && p.Room != null ? p.Room.Name.ToString() : "None" },
@@ -89,12 +90,12 @@ namespace ZAMERT
                         return "0 0 0";
 
                     Vector3 pos = t.position;
-                    return pos.x + " " + pos.y + " " + pos.z;
+                    return pos.x.ToString(CultureInfo.InvariantCulture) + " " + pos.y.ToString(CultureInfo.InvariantCulture) + " " + pos.z.ToString(CultureInfo.InvariantCulture);
                 }
             },
             { "{o_room}", vs => vs[1] is Transform t && Room.GetRoomAtPosition(t.position) != null ? Room.GetRoomAtPosition(t.position).Name.ToString() : "None" },
             { "{o_zone}", vs => vs[1] is Transform t && Room.GetRoomAtPosition(t.position) != null ? Room.GetRoomAtPosition(t.position).Zone.ToString() : "None" },
-            { "{damage}", vs => vs.Length > 2 ? vs[2].ToString() : "0" },
+            { "{damage}", vs => vs.Length > 2 ? (vs[2] is IFormattable f ? f.ToString(null, CultureInfo.InvariantCulture) : vs[2].ToString()) : "0" },
         };
 
         private NetworkIdentity _cachedIdentity;
@@ -219,8 +220,8 @@ namespace ZAMERT
                     {
                         allowed = whitelistWeapons.Any(x =>
                         {
-                            if (Item.TryGet(attacker.CurrentItem.Base, out Item item))
-                                return item.Base.ItemId.SerialNumber == x.CustomItemId;
+                            if (x.CustomItemId != 0)
+                                return attacker.CurrentItem.Serial == x.CustomItemId;
 
                             return attacker.CurrentItem.Type == x.ItemType;
                         });
@@ -425,7 +426,7 @@ namespace ZAMERT
         {
             foreach (AdminToyBase adminToyBase in game.transform.GetComponentsInChildren<AdminToyBase>())
             {
-                adminToyBase.enabled = true;
+                MakeNonStatic(adminToyBase);
             }
         }
     }
@@ -490,8 +491,9 @@ namespace ZAMERT
                     {
                         allowed = whitelistWeapons.Any(x =>
                         {
-                            if (Item.TryGet(attacker.CurrentItem.Base, out Item item))
-                                return item.Base.ItemId.SerialNumber == x.CustomItemId.GetValue(args, 0);
+                            int customItemId = x.CustomItemId.GetValue(args, 0);
+                            if (customItemId != 0)
+                                return attacker.CurrentItem.Serial == customItemId;
 
                             return attacker.CurrentItem.Type == x.ItemType.GetValue(args, ItemType.None);
                         });
@@ -559,6 +561,21 @@ namespace ZAMERT
 
         public override void CheckDead(Player player, float damage)
         {
+            FunctionArgument eventArgs = new FunctionArgument(this, player);
+            HODTO clone = new HODTO()
+            {
+                Health = Base.Health.GetValue(eventArgs, 100f),
+                ArmorEfficient = Base.ArmorEfficient.GetValue(eventArgs, 0),
+                DeadType = Base.DeadType,
+                ObjectId = Base.ObjectId,
+            };
+
+            HealthObjectTakingDamageEventArgs damagingEventArgs = new HealthObjectTakingDamageEventArgs(clone, player);
+            HealthObjectEventHandlers.OnHealthObjectTakingDamage(damagingEventArgs);
+
+            if (!damagingEventArgs.IsAllowed)
+                return;
+
             LuaExecutionContext luaContext = LuaScriptService.ExecuteEvent(this, LuaEventType.Damaged.ToString().ToLowerInvariant(), new LuaExecutionContext
             {
                 Player = player,
@@ -579,6 +596,7 @@ namespace ZAMERT
                 IsAlive = false;
                 FunctionArgument args = new FunctionArgument(this, player);
                 ModuleGeneralArguments moduleArgs = new ModuleGeneralArguments { Player = player, Schematic = OSchematic, Transform = transform, TargetCalculated = false };
+                HealthObjectEventHandlers.OnHealthObjectDied(new HealthObjectDiedEventArgs(clone, player));
                 LuaScriptService.ExecuteEvent(this, LuaEventType.Died.ToString().ToLowerInvariant(), new LuaExecutionContext
                 {
                     Player = player,

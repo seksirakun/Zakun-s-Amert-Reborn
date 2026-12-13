@@ -21,6 +21,17 @@ namespace ZAMERT
             if (Data != null && Data.OSchematic == null)
                 Data.OSchematic = OSchematic;
         }
+
+        public static bool TryFind(SchematicObject schematic, string name, out FunctionExecutor function)
+        {
+            function = null;
+            return schematic != null
+                && !string.IsNullOrEmpty(name)
+                && ZAMERTPlugin.Singleton != null
+                && ZAMERTPlugin.Singleton.FunctionExecutors.TryGetValue(schematic, out Dictionary<string, FunctionExecutor> functions)
+                && functions.TryGetValue(name, out function)
+                && function != null;
+        }
     }
 
     public class FunctionArgument
@@ -49,6 +60,7 @@ namespace ZAMERT
     {
         public object Value { get; set; }
         public FunctionResult Result { get; set; }
+        public Action<FunctionReturn> Completed { get; set; }
 
         public static implicit operator FunctionReturn(Task<FunctionReturn> t) => t.GetAwaiter().GetResult();
     }
@@ -249,23 +261,41 @@ namespace ZAMERT
                     case FunctionResult.Return:
                         return v;
                     case FunctionResult.Wait:
-                        float seconds = 0f;
-                        try { seconds = Convert.ToSingle(v.Value); }
-                        catch { seconds = 0f; }
-                        if (seconds > 0f)
+                        if (Actions[i].ActionType == FunctionType.Wait)
                         {
-                            float cap = ZAMERTPlugin.Singleton != null ? ZAMERTPlugin.Singleton.Config.MaxFunctionWaitSeconds : 600f;
-                            if (cap > 0f && seconds > cap)
-                                seconds = cap;
-                            int next = i + 1;
-                            bool acted = ifActed;
-                            FunctionResult continueResult = result;
-                            Timing.CallDelayed(seconds, () =>
+                            float seconds = 0f;
+                            try { seconds = Convert.ToSingle(v.Value); }
+                            catch { seconds = 0f; }
+                            if (seconds > 0f)
                             {
-                                try { ExecuteActionsFrom(args, next, acted, continueResult); }
-                                catch (Exception ex) { ZAMERTLogger.Error("Function wait continuation failed: " + ex.Message); }
-                            });
-                            return v;
+                                float cap = ZAMERTPlugin.Singleton != null ? ZAMERTPlugin.Singleton.Config.MaxFunctionWaitSeconds : 600f;
+                                if (cap > 0f && seconds > cap)
+                                    seconds = cap;
+                                int next = i + 1;
+                                bool acted = ifActed;
+                                FunctionReturn pending = new FunctionReturn { Result = FunctionResult.Wait, Value = v.Value };
+                                Timing.CallDelayed(seconds, () => ResumeActions(args, next, acted, result, pending));
+                                return pending;
+                            }
+                        }
+                        else
+                        {
+                            int following = i + 1;
+                            bool taken = ifActed || Actions[i].ActionType == FunctionType.If || Actions[i].ActionType == FunctionType.ElseIf;
+                            FunctionReturn waiting = new FunctionReturn { Result = FunctionResult.Wait, Value = v.Value };
+                            v.Completed = r =>
+                            {
+                                switch (r.Result)
+                                {
+                                    case FunctionResult.Break:
+                                    case FunctionResult.Continue:
+                                    case FunctionResult.Return:
+                                        waiting.Completed?.Invoke(r);
+                                        return;
+                                }
+                                ResumeActions(args, following, taken, result, waiting);
+                            };
+                            return waiting;
                         }
                         break;
                 }
@@ -282,6 +312,67 @@ namespace ZAMERT
                 }
             }
             return new FunctionReturn { Result = result, Value = true };
+        }
+
+        private void ResumeActions(FunctionArgument args, int next, bool acted, FunctionResult result, FunctionReturn pending)
+        {
+            if (!ReferenceEquals(args.Schematic, null) && args.Schematic == null)
+                return;
+
+            try
+            {
+                FunctionReturn r = ExecuteActionsFrom(args, next, acted, result);
+                if (r.Result == FunctionResult.Wait)
+                    r.Completed = f => pending.Completed?.Invoke(f);
+                else
+                    pending.Completed?.Invoke(r);
+            }
+            catch (Exception ex) { ZAMERTLogger.Error("Function wait continuation failed: " + ex.Message); }
+        }
+
+        protected FunctionReturn ExecuteLoop(FunctionArgument args, int start, int max, Func<int, bool> begin)
+        {
+            for (int i = start; i < max; i++)
+            {
+                if (!begin(i))
+                    return new FunctionReturn();
+
+                FunctionReturn result = ExecuteActions(args);
+                switch (result.Result)
+                {
+                    case FunctionResult.Break:
+                        return new FunctionReturn();
+                    case FunctionResult.Return:
+                        return result;
+                    case FunctionResult.Wait:
+                        int following = i + 1;
+                        FunctionReturn pending = new FunctionReturn { Result = FunctionResult.Wait, Value = result.Value };
+                        result.Completed = r =>
+                        {
+                            switch (r.Result)
+                            {
+                                case FunctionResult.Break:
+                                    pending.Completed?.Invoke(new FunctionReturn());
+                                    return;
+                                case FunctionResult.Return:
+                                    pending.Completed?.Invoke(r);
+                                    return;
+                            }
+
+                            try
+                            {
+                                FunctionReturn rest = ExecuteLoop(args, following, max, begin);
+                                if (rest.Result == FunctionResult.Wait)
+                                    rest.Completed = f => pending.Completed?.Invoke(f);
+                                else
+                                    pending.Completed?.Invoke(rest);
+                            }
+                            catch (Exception ex) { ZAMERTLogger.Error("Function wait continuation failed: " + ex.Message); }
+                        };
+                        return pending;
+                }
+            }
+            return new FunctionReturn();
         }
     }
 
