@@ -4,15 +4,15 @@ Version 3.0.0. For map makers and server owners.
 
 **Start here:** [Install](install.md) · [Quickstart: your first mod](quickstart.md) · [Visual guide with pictures](wiki.md)
 
-**ZAMERT Nextgen** (blocks, no code): [Mods](mods.md) · [Cookbook](cookbook.md) · [Studio](studio.md) · [Values](values.md) · [Definitions](definitions.md) · [Packages](packages.md) · [All blocks](blocks.md) · [Commands and config](commands.md) · [For developers](developers.md)
+**ZAMERT Nextgen:** [Mods](mods.md) · [Cookbook](cookbook.md) · [Studio](studio.md) · [Values](values.md) · [Definitions](definitions.md) · [Packages](packages.md) · [All blocks](blocks.md) · [Commands and config](commands.md) · [For developers](developers.md)
 
 **Classic components:** [Unity](unity.md) · [Lua](lua.md) · [Components](components.md) · [Doors and prefabs](doors.md) · [Server config](server.md)
 
 [Türkçe](../tr/index.md) · [English](index.md) · [Русский](../ru/index.md) · [中文](../zh/index.md) · [한국어](../ko/index.md)
 
-ZAMERT lets you change the game without writing a plugin. In Unity you place blocks that say *when this happens, do that*: on objects of a ProjectMER schematic, or for the whole server. Custom items and roles, commands, menus, HUD texts, zones, characters that find their way, lobbies and game modes are all made this way.
+ZAMERT adds logic to SCP: SL maps. In Unity you build it from blocks such as *when this happens, do that*, on objects of a ProjectMER schematic or for the whole server. Custom items and roles, commands, menus, HUD text, zones, NPCs, lobbies and game modes are made the same way.
 
-A finished idea is shared as a [mod](mods.md): one file that a server owner drops into a folder. Its map appears by itself and its logic runs.
+A map and its logic can be shared as a [mod](mods.md): one file that a server owner copies into a folder.
 
 ![Compile path](../assets/pipeline.svg)
 

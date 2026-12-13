@@ -2,7 +2,7 @@
 
 [Kılavuz](index.md) · [Hızlı başlangıç](quickstart.md) · [Modlar](mods.md) · [Tarifler](cookbook.md) · [Stüdyo](studio.md) · [Komutlar ve config](commands.md)
 
-**Mod**, bir harita ile mantığının tek dosyada toplanmış halidir. Sunucu sahibi onu bir klasöre atar ve mod çalışır: yapıları her rauntta haritada kendiliğinden belirir, scriptleri de çalışır. Yönetici komutlarıyla bir şeyler yerleştirmek yok, eklenti yok, kod yok.
+**Mod**, bir harita ile mantığının tek dosyaya konmuş halidir. Sunucu sahibi onu mod klasörüne kopyalayınca yapıları her rauntta haritaya eklenir ve scriptleri çalışır.
 
 Bir mod neler olabilir, birkaç örnek:
 
@@ -16,7 +16,7 @@ Dördü de ZAMERT ile birlikte `Examples/Mods` klasöründe gelir. Her birinin n
 ## Mod kurmak
 
 1. `.zmod` dosyasını sunucudaki `LabAPI/configs/ZAMERT/Mods/` klasörüne kopyala. İçinde `mod.json` olan bir klasör de olur.
-2. Hepsi bu. Çalışan sunucu birkaç saniye içinde fark eder. Modun haritaları ve yapıları her raunt başında belirir.
+2. Açık olan sunucu birkaç saniye içinde yükler. Modun haritaları ve yapıları her raunt başında belirir.
 
 Dosyayı silersen mod da kaldırılır: schematic'leri, haritaları ve sesleri geri alınır. Dosyayı yenisiyle değiştirirsen mod güncellenir.
 

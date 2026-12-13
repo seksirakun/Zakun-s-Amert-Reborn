@@ -2,7 +2,7 @@
 
 English · [Türkçe](../tr/wiki.md) · [Русский](../ru/wiki.md) · [中文](../zh/wiki.md) · [한국어](../ko/wiki.md) · [Manual](index.md)
 
-ZAMERT Nextgen lets you build what used to need a plugin, with blocks, inside Unity. This page shows where everything is. The red numbers in each picture match the numbered list under it.
+This page shows the ZAMERT windows in Unity and what each part does. The red numbers in each picture match the numbered list under it.
 
 > The studio pictures show the editor in Turkish. The layout is the same in every language, so match by number and position. Unity's own menus are always English.
 

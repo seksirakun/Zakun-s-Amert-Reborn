@@ -2,7 +2,7 @@
 
 [English](../en/wiki.md) · Türkçe · [Русский](../ru/wiki.md) · [中文](../zh/wiki.md) · [한국어](../ko/wiki.md) · [Kılavuz](index.md)
 
-ZAMERT Nextgen ile eskiden eklenti isteyen şeyleri Unity içinde bloklarla yaparsın. Bu sayfa her şeyin nerede olduğunu gösterir. Resimlerdeki kırmızı numaralar, resmin altındaki listeyle aynıdır.
+Bu sayfa Unity'deki ZAMERT pencerelerini ve her bölümün ne işe yaradığını gösterir. Resimlerdeki kırmızı numaralar, resmin altındaki listeyle aynıdır.
 
 > Stüdyo görüntüleri Türkçe moddadır. Unity'nin kendi menüleri her dilde İngilizce kalır.
 

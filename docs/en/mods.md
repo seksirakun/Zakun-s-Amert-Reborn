@@ -2,7 +2,7 @@
 
 [Manual](index.md) · [Quickstart](quickstart.md) · [Mods](mods.md) · [Cookbook](cookbook.md) · [Studio](studio.md) · [Commands and config](commands.md)
 
-A **mod** is a map and its logic in one file. A server owner drops it into a folder and it works: its structures appear on the map by themselves, every round, and its scripts run. No placing things with admin commands, no plugin, no code.
+A **mod** is a map and its logic packed into one file. Once a server owner copies it into the mods folder, its structures appear on the map every round and its scripts run.
 
 Examples of what a mod can be:
 
@@ -16,7 +16,7 @@ All four ship with ZAMERT, in `Examples/Mods`. The [cookbook](cookbook.md) expla
 ## Installing a mod
 
 1. Copy the `.zmod` file into `LabAPI/configs/ZAMERT/Mods/` on the server. A folder with a `mod.json` inside works too.
-2. That is all. A running server notices it within a few seconds. Its maps and structures appear at the start of every round.
+2. A running server loads it within a few seconds. Its maps and structures appear at the start of every round.
 
 Removing the file removes the mod: its schematics, maps and sounds are taken away again. Replacing the file updates it.
 

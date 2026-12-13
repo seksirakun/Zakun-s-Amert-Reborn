@@ -480,7 +480,6 @@ namespace ZamertNext.Editor
         private void Welcome()
         {
             GUILayout.Label("ZAMERT Studio", EditorStyles.largeLabel);
-            GUILayout.Label(ZText.Pick("Build what used to need a plugin, with blocks.", "Eskiden plugin isteyen şeyleri bloklarla yap."), ZStyles.SmallWrap);
             GUILayout.Space(10f);
 
             Transform selected = Selection.activeTransform;

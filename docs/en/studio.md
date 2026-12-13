@@ -2,7 +2,7 @@
 
 [Manual](index.md) · [Studio](studio.md) · [Values](values.md) · [Definitions](definitions.md) · [Packages](packages.md) · [All blocks](blocks.md) · [For developers](developers.md)
 
-The studio is where you say what happens and when, without writing code. It opens with **F8** (menu **ZAMERT Nextgen > Open the studio**). **F7** sends everything to your server.
+The studio is where you set what happens and when. It opens with **F8** (menu **ZAMERT Nextgen > Open the studio**). **F7** sends everything to your server.
 
 ## First steps
 

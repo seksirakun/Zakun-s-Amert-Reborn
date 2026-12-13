@@ -2,7 +2,7 @@
 
 [Kılavuz](index.md) · [Stüdyo](studio.md) · [Değerler](values.md) · [Tanımlar](definitions.md) · [Paketler](packages.md) · [Bütün bloklar](blocks.md) · [Geliştiriciler](developers.md)
 
-Stüdyo, kod yazmadan neyin ne zaman olacağını söylediğin yerdir. **F8** ile açılır (menü: **ZAMERT Nextgen > Open the studio**). **F7** her şeyi sunucuna gönderir.
+Stüdyo, neyin ne zaman olacağını belirlediğin yerdir. **F8** ile açılır (menü: **ZAMERT Nextgen > Open the studio**). **F7** her şeyi sunucuna gönderir.
 
 ## İlk adımlar
 

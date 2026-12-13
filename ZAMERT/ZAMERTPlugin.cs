@@ -18,7 +18,7 @@ namespace ZAMERT
     public class ZAMERTPlugin : Plugin<Config>
     {
         public override string Name => "ZAMERT";
-        public override string Description => "Build plugins in Unity without writing code. Also loads existing ZAMERT and AdvancedMERTools schematic files.";
+        public override string Description => "Block logic for ProjectMER schematics. Also loads older ZAMERT and AdvancedMERTools schematic files.";
         public override string Author => "seksirakun48";
         public override Version Version => new Version(3, 0, 0);
         public override Version RequiredApiVersion => new Version(1, 1, 6);

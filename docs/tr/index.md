@@ -4,15 +4,15 @@ Sürüm 3.0.0. Harita yapanlar ve sunucu sahipleri için.
 
 **Buradan başla:** [Kurulum](install.md) · [Hızlı başlangıç: ilk modun](quickstart.md) · [Resimli anlatım](wiki.md)
 
-**ZAMERT Nextgen** (bloklar, kod yok): [Modlar](mods.md) · [Tarifler](cookbook.md) · [Stüdyo](studio.md) · [Değerler](values.md) · [Tanımlar](definitions.md) · [Paketler](packages.md) · [Bütün bloklar](blocks.md) · [Komutlar ve config](commands.md) · [Geliştiriciler için](developers.md)
+**ZAMERT Nextgen:** [Modlar](mods.md) · [Tarifler](cookbook.md) · [Stüdyo](studio.md) · [Değerler](values.md) · [Tanımlar](definitions.md) · [Paketler](packages.md) · [Bütün bloklar](blocks.md) · [Komutlar ve config](commands.md) · [Geliştiriciler için](developers.md)
 
 **Klasik bileşenler:** [Unity](unity.md) · [Lua](lua.md) · [Bileşenler](components.md) · [Kapılar ve prefab](doors.md) · [Sunucu config'i](server.md)
 
 [Türkçe](index.md) · [English](../en/index.md) · [Русский](../ru/index.md) · [中文](../zh/index.md) · [한국어](../ko/index.md)
 
-ZAMERT ile eklenti (plugin) yazmadan oyunu değiştirebilirsin. Unity'de *şu olunca bunu yap* diyen bloklar dizersin: ister bir ProjectMER schematic'indeki objelere, ister bütün sunucuya. Özel eşyalar ve roller, komutlar, menüler, HUD yazıları, bölgeler, yolunu kendi bulan karakterler, lobiler ve oyun modları hep böyle yapılır.
+ZAMERT, SCP: SL haritalarına mantık ekler. Unity'de *şu olunca bunu yap* türünden bloklar dizersin; ister bir ProjectMER schematic'indeki objelere, ister bütün sunucuya. Özel eşya ve roller, komutlar, menüler, HUD yazıları, bölgeler, NPC'ler, lobiler ve oyun modları da böyle yapılır.
 
-Bitirdiğin bir fikri [mod](mods.md) olarak paylaşırsın: sunucu sahibinin bir klasöre attığı tek bir dosya. Haritası kendiliğinden belirir ve mantığı çalışır.
+Haritayı mantığıyla birlikte [mod](mods.md) olarak paylaşabilirsin: sunucu sahibinin bir klasöre kopyaladığı tek bir dosya.
 
 ![Derleme yolu](../assets/pipeline.svg)
 

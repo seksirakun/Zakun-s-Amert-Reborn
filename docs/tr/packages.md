@@ -11,7 +11,7 @@ Mantık iki yerden birinde durur.
 | Dosya | `{Name}.json` dosyasının yanında `{Name}-Nextgen.json` | `LabAPI/configs/ZAMERT/Packages/{Name}.json` |
 | Neye uygun | kapılar, düğmeler, tuzaklar, arenalar | ekonomi, komutlar, özel roller, oyun modları, hoş geldin mesajları |
 
-İkisi de aynı şekilde yapılır. Paket, eskiden eklenti gerektiren işlerin karşılığıdır.
+İkisi de aynı şekilde yapılır.
 
 ## Paket paylaşmak
 
@@ -36,7 +36,7 @@ Hepsi `LabAPI/configs/ZAMERT/` altındadır.
 | Klasör | İçinde ne var |
 |---|---|
 | `Packages/` | Her paket için bir dosya. |
-| `Settings/` | Ayarı olan her proje için bir dosya. Bir değeri değiştir, kaydet, bitti. |
+| `Settings/` | Ayarı olan her proje için bir dosya. Değiştirip kaydedince uygulanır. |
 | `Data/` | Kayıtlı değişkenler. `{Project}.json`; bütün sunucunun paylaştığı değişkenler için de `_server.json`. Bir dosyanın önceki hali yanında `.bak` olarak durur. |
 | `zamert-catalog.json` | Bu sunucunun bildiği bütün bloklar, olaylar ve değerler. Unity araçları bunu okur. |
 

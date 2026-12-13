@@ -11,7 +11,7 @@ Logic lives in one of two places.
 | File | `{Name}-Nextgen.json` next to `{Name}.json` | `LabAPI/configs/ZAMERT/Packages/{Name}.json` |
 | Good for | doors, buttons, traps, arenas | economy, commands, custom roles, game modes, welcome messages |
 
-Both are made the same way. A package is what used to need a plugin.
+Both are made the same way.
 
 ## Sharing a package
 
@@ -36,7 +36,7 @@ Everything is below `LabAPI/configs/ZAMERT/`.
 | Folder | What is in it |
 |---|---|
 | `Packages/` | One file per package. |
-| `Settings/` | One file per project that has settings. Change a value, save, done. |
+| `Settings/` | One file per project that has settings. Edits apply when the file is saved. |
 | `Data/` | Saved variables. `{Project}.json`, and `_server.json` for variables shared by the whole server. The previous version of a file stays next to it as `.bak`. |
 | `zamert-catalog.json` | Every block, event and value this server knows. The Unity tools read it. |
 

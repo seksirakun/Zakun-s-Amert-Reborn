@@ -2,7 +2,7 @@
 
 [手册](index.md) · [工作室](studio.md) · [值](values.md) · [定义](definitions.md) · [扩展包](packages.md) · [全部积木](blocks.md) · [开发者](developers.md)
 
-在工作室（Studio）里，你不用写代码就能决定什么时候发生什么。按 **F8** 打开它（菜单 **ZAMERT Nextgen > Open the studio**）。按 **F7** 把所有内容发送到你的服务器。
+在工作室（Studio）里决定什么时候发生什么。按 **F8** 打开它（菜单 **ZAMERT Nextgen > Open the studio**）。按 **F7** 把所有内容发送到你的服务器。
 
 ## 第一次使用
 

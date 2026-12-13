@@ -1,14 +1,16 @@
 # ZAMERT
 
-ProjectMER schematic logic **and plugin-free game logic** for SCP: Secret Laboratory. LabAPI plugin plus the Unity authoring tools.
+A LabAPI plugin and Unity tools for SCP: Secret Laboratory that add game logic to ProjectMER schematics.
 
 Version 3.0.0. Author seksirakun48. Existing schematic JSON keeps the same file names and the same field names, including the old spellings (`GroovieNoise`, `AnimatorAdress`, `warheadActionType`, `dropItems`).
 
 ## ZAMERT Nextgen
 
-Map makers build what used to need a plugin, with blocks, in Unity: events, conditions, loops, variables that are saved, custom items and roles, commands, settings menus and keys, HUD texts, zones, characters that find their way, lobbies, SCP-914 recipes and server-wide logic. The studio checks while you type, and **F7** sends everything to the server, which loads it without a restart.
+Nextgen is an editor window inside Unity where you build logic from blocks. The logic sits on objects of a schematic, or in a package that runs on the whole server. Press **F7** to send it to the server, which loads it without a restart.
 
-**Mods.** A scene becomes one `.zmod` file. A server owner drops it into `LabAPI/configs/ZAMERT/Mods/` and it works: its structures appear by themselves every round and its logic runs. The examples in `Examples/Mods` add a surface garden, a friendly robot, new weapons and a lobby room of your own.
+There are blocks for custom items and roles, commands, settings menus and keys, HUD text, zones, NPCs, lobbies and SCP-914 recipes.
+
+**Mods.** A scene can be exported as one `.zmod` file. Copy it into `LabAPI/configs/ZAMERT/Mods/` and its schematics and scripts load every round. `Examples/Mods` has four: a surface garden, a robot, two custom items and a lobby room.
 
 **Languages.** English, Türkçe, Русский, 简体中文 and 한국어, for the server (`language` in the config) and for the studio.
 

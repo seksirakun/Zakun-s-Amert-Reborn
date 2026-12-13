@@ -2,7 +2,7 @@
 
 [설명서](index.md) · [스튜디오](studio.md) · [값](values.md) · [정의](definitions.md) · [패키지](packages.md) · [모든 블록](blocks.md) · [개발자용](developers.md)
 
-스튜디오는 코드를 쓰지 않고 언제 무슨 일이 일어날지 정하는 곳입니다. **F8** 키(메뉴 **ZAMERT Nextgen > Open the studio**)로 엽니다. **F7** 키를 누르면 모든 것이 서버로 보내집니다.
+스튜디오에서 언제 무슨 일이 일어날지 정합니다. **F8** 키(메뉴 **ZAMERT Nextgen > Open the studio**)로 엽니다. **F7** 키를 누르면 모든 것이 서버로 보내집니다.
 
 ## 첫걸음
 
