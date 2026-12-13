@@ -1,3 +1,4 @@
+using Interactables.Interobjects.DoorUtils;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -317,6 +318,7 @@ namespace ZamertNext.ServerTests
         public static IEnumerator<float> EveryBlockRuns(Test t)
         {
             int ran = 0;
+            var doors = Door.List.ToDictionary(x => x, x => new KeyValuePair<DoorLockReason, bool>(x.LockReason, x.IsOpened));
             foreach (ZActionDef action in ZRegistry.Catalog.Actions.ToList())
             {
                 if (action.Flow || NotHere.Contains(action.Id))
@@ -359,6 +361,15 @@ namespace ZamertNext.ServerTests
                 t.Clean();
                 if (Round.IsRoundEnded)
                     t.True(false, action.Id + " ended the round");
+            }
+
+            Warhead.Stop();
+            foreach (var door in doors.Where(x => !x.Key.IsDestroyed))
+            {
+                DoorLockReason added = door.Key.LockReason & ~door.Value.Key;
+                if (added != 0)
+                    door.Key.Lock(added, false);
+                door.Key.IsOpened = door.Value.Value;
             }
 
             ZLog.ClearProblems();

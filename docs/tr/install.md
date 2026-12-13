@@ -10,7 +10,7 @@
 
 ZAMERT'in yükleme önceliği `Lowest`. MER kalktıktan sonra bağlanır.
 
-Loop Speaker, etkileşim sesi ve `AudioModules` için sunucuda AudioPlayerApi gerekir. O yoksa bu bileşenler hata yazar, eklentinin geri kalanı yine yüklenir.
+Loop Speaker, etkileşim sesi ve `AudioModules` için sunucuda AudioPlayerApi, NVorbis ve SharpCompress gerekir. Onlar yoksa bu bileşenler hata yazar, eklentinin geri kalanı yine yüklenir.
 
 ## Derleme
 
@@ -25,7 +25,7 @@ dotnet build ZAMERT\ZAMERT.csproj -c Release
 | Dosya | Nereye |
 |---|---|
 | `ZAMERT.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\` |
-| `MoonSharp.Interpreter.dll`, `0Harmony.dll`, `Newtonsoft.Json.dll` | Sunucu logu bunları bulamadı diyorsa `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\` |
+| Sürüm zip'indeki `dependencies` klasöründeki bütün DLL'ler: `0Harmony.dll`, `MoonSharp.Interpreter.dll`, `Newtonsoft.Json.dll`, `AudioPlayerApi.dll`, `NVorbis.dll`, `SharpCompress.dll`, `System.ValueTuple.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\global\` |
 
 Sunucu port klasörlerine bölünmüşse porta özel klasöre (`plugins\7777\`) de konabilir. Bir kopya yeter.
 

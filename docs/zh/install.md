@@ -10,7 +10,7 @@
 
 ZAMERT 的加载优先级是 `Lowest`，所以它在 MER 之后挂上。
 
-Loop Speaker、交互音效和 `AudioModules` 需要服务器上有 AudioPlayerApi。没有的话，这些组件会打错误日志，插件其余部分照常加载。
+Loop Speaker、交互音效和 `AudioModules` 需要服务器上有 AudioPlayerApi、NVorbis 和 SharpCompress。没有的话，这些组件会打错误日志，插件其余部分照常加载。
 
 ## 编译
 
@@ -25,7 +25,7 @@ dotnet build ZAMERT\ZAMERT.csproj -c Release
 | 文件 | 放到 |
 |---|---|
 | `ZAMERT.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\` |
-| `MoonSharp.Interpreter.dll`, `0Harmony.dll`, `Newtonsoft.Json.dll` | 服务器日志说找不到它们时，放进 `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\` |
+| 发布 zip 包 `dependencies` 文件夹里的所有 DLL：`0Harmony.dll`, `MoonSharp.Interpreter.dll`, `Newtonsoft.Json.dll`, `AudioPlayerApi.dll`, `NVorbis.dll`, `SharpCompress.dll`, `System.ValueTuple.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\global\` |
 
 服务器按端口拆目录时（`plugins\7777\`），放进那个目录也行。一份就够。
 

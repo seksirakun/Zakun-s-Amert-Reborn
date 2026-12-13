@@ -10,7 +10,7 @@
 
 Приоритет загрузки ZAMERT - `Lowest`, поэтому он цепляется после MER.
 
-Loop Speaker, звуки взаимодействия и `AudioModules` требуют AudioPlayerApi на сервере. Без него эти компоненты пишут в лог ошибку, а остальной плагин всё равно загружается.
+Loop Speaker, звуки взаимодействия и `AudioModules` требуют на сервере AudioPlayerApi, NVorbis и SharpCompress. Без них эти компоненты пишут ошибку в лог, а остальной плагин всё равно загружается.
 
 ## Сборка
 
@@ -25,7 +25,7 @@ dotnet build ZAMERT\ZAMERT.csproj -c Release
 | Файл | Куда |
 |---|---|
 | `ZAMERT.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\` |
-| `MoonSharp.Interpreter.dll`, `0Harmony.dll`, `Newtonsoft.Json.dll` | В `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\`, если лог сервера говорит, что их нет |
+| Все DLL из папки `dependencies` в zip-архиве релиза: `0Harmony.dll`, `MoonSharp.Interpreter.dll`, `Newtonsoft.Json.dll`, `AudioPlayerApi.dll`, `NVorbis.dll`, `SharpCompress.dll`, `System.ValueTuple.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\global\` |
 
 Папка порта (`plugins\7777\`) тоже подходит, если сервер разложен так. Одной копии достаточно.
 

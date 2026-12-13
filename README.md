@@ -40,9 +40,9 @@ Copy `ZAMERT.dll` to:
 
 `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\`
 
-If the log says MoonSharp, 0Harmony, or Newtonsoft.Json is missing, copy those three from `ZAMERT/bin/Release/` into `LabAPI\dependencies\`. Do not replace the server's ProjectMER with the DLL under `ZAMERT/libs`.
+Put every DLL from the `dependencies` folder of the release zip in `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\global\`. Do not replace the server's ProjectMER with the DLL under `ZAMERT/libs`.
 
-Loop Speaker and one-shot audio need [AudioPlayerApi](https://github.com/Killers0992/AudioPlayerApi). Clips go in `LabAPI\audio\`.
+Sounds use [AudioPlayerApi](https://github.com/Killers0992/AudioPlayerApi), which is in that folder together with NVorbis and SharpCompress. Clips go in `LabAPI\audio\`.
 
 Remote Admin: `zamert help` lists everything, for example `zamert mods`, `zamert where` and `zamert errors`.
 

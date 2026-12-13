@@ -10,7 +10,7 @@
 
 ZAMERT's load priority is `Lowest`, so it attaches after MER.
 
-Loop Speaker, interaction sounds and `AudioModules` need AudioPlayerApi on the server. Without it those components log an error and the rest of the plugin still loads.
+Loop Speaker, interaction sounds and `AudioModules` need AudioPlayerApi, NVorbis and SharpCompress on the server. Without them those components log an error and the rest of the plugin still loads.
 
 ## Build
 
@@ -25,7 +25,7 @@ Output: `ZAMERT\bin\Release\`. ZAMERT 3 is a drop-in replacement: the DLL has th
 | File | Where it goes |
 |---|---|
 | `ZAMERT.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\` |
-| `MoonSharp.Interpreter.dll`, `0Harmony.dll`, `Newtonsoft.Json.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\` if the server log says they are missing |
+| Every DLL in the `dependencies` folder of the release zip: `0Harmony.dll`, `MoonSharp.Interpreter.dll`, `Newtonsoft.Json.dll`, `AudioPlayerApi.dll`, `NVorbis.dll`, `SharpCompress.dll`, `System.ValueTuple.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\global\` |
 
 A port-specific folder (`plugins\7777\`) also works if that is how the server is split. One copy is enough.
 

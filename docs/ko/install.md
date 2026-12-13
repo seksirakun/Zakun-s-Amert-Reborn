@@ -10,7 +10,7 @@
 
 ZAMERT의 로드 우선순위는 `Lowest`입니다. 그래서 MER가 올라온 뒤에 붙습니다.
 
-Loop Speaker, 상호작용 소리, `AudioModules`를 쓰려면 서버에 AudioPlayerApi가 있어야 합니다. 없으면 그 컴포넌트는 오류를 남기고, 플러그인의 나머지 부분은 그대로 로드됩니다.
+Loop Speaker, 상호작용 소리, `AudioModules`를 쓰려면 서버에 AudioPlayerApi, NVorbis, SharpCompress가 있어야 합니다. 없으면 그 컴포넌트는 오류를 남기고, 플러그인의 나머지는 그대로 로드됩니다.
 
 ## 빌드
 
@@ -25,7 +25,7 @@ dotnet build ZAMERT\ZAMERT.csproj -c Release
 | 파일 | 넣을 위치 |
 |---|---|
 | `ZAMERT.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\` |
-| `MoonSharp.Interpreter.dll`, `0Harmony.dll`, `Newtonsoft.Json.dll` | 서버 로그에 없다고 나오면 `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\` |
+| 릴리스 zip의 `dependencies` 폴더에 있는 모든 DLL: `0Harmony.dll`, `MoonSharp.Interpreter.dll`, `Newtonsoft.Json.dll`, `AudioPlayerApi.dll`, `NVorbis.dll`, `SharpCompress.dll`, `System.ValueTuple.dll` | `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\global\` |
 
 서버를 포트별 폴더로 나눠 쓴다면 해당 폴더(`plugins\7777\`)에 넣어도 됩니다. 한 벌이면 충분합니다.
 
