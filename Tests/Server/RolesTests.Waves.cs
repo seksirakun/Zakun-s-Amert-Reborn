@@ -37,9 +37,9 @@ namespace ZamertNext.ServerTests
             t.Equal(-1d, Test.Value(project, "unknown"), "unknown wave");
 
             t.Run(null, null,
-                t.B("waves.tokens", "Wave", "mtf", "Amount", "3", "Mode", "set"),
                 t.B("waves.influence", "Wave", "mtf", "Amount", "40", "Mode", "set"),
-                t.B("waves.influence", "Wave", "chaos", "Amount", "5", "Mode", "add"));
+                t.B("waves.influence", "Wave", "chaos", "Amount", "5", "Mode", "add"),
+                t.B("waves.tokens", "Wave", "mtf", "Amount", "3", "Mode", "set"));
             t.Equal(3, mtf.RespawnTokens, "tokens set");
             t.Near(40f, mtf.Influence, 0.1f, "influence set");
             t.Near(40f, RespawnWaves.MiniMtfWave.Influence, 0.1f, "a small wave shares the influence of its team");
