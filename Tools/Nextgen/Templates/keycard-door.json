@@ -1,0 +1,68 @@
+{
+  "Title": {
+    "En": "Keycard button: only with the right card",
+    "Tr": "Kartlı düğme: sadece doğru kartla"
+  },
+  "Help": {
+    "En": "Opens the nearest door only with a checkpoint keycard. Others see a message. Change the needed permission in the event.",
+    "Tr": "En yakın kapıyı sadece kontrol noktası kartıyla açar. Diğerleri bir mesaj görür. Gereken izni olayda değiştirebilirsin."
+  },
+  "Category": {
+    "En": "On an object",
+    "Tr": "Bir objeye"
+  },
+  "Order": 30,
+  "On": "object",
+  "Texts": {
+    "name": {
+      "En": "Keycard button",
+      "Tr": "Kartlı düğme"
+    },
+    "denied": {
+      "En": "You need a better keycard",
+      "Tr": "Daha yüksek bir karta ihtiyacın var"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "schematic",
+    "Scripts": [
+      {
+        "Id": "s14",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t11",
+            "Event": "Object.Used",
+            "Blocks": [
+              {
+                "Id": "b10",
+                "Type": "door.toggle",
+                "Args": {
+                  "Doors": "nearestDoor(this.Position, 10)"
+                }
+              }
+            ],
+            "Args": {
+              "Permission": "Checkpoints"
+            }
+          },
+          {
+            "Id": "t13",
+            "Event": "Object.Refused",
+            "Blocks": [
+              {
+                "Id": "b12",
+                "Type": "screen.hint",
+                "Args": {
+                  "Text": "%denied%",
+                  "Seconds": "2"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

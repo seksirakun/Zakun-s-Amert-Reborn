@@ -34,10 +34,10 @@ public class MDDTO : DTO
 {
     public override void OnValidate() { }
 
-    [Tooltip("Spawnlanacak kapının türü.")]
+    [Tooltip("Which kind of door to spawn.")]
     public MapDoorType DoorType = MapDoorType.EntranceDoor;
 
-    [Tooltip("Kapıyı açabilecek keycard izinleri.")]
+    [Tooltip("Keycard permissions that can open the door.")]
     public DoorPermissionFlags Permissions = DoorPermissionFlags.None;
 
     public bool IsOpen = false;

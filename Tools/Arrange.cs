@@ -9,7 +9,13 @@ public class Arrange : MonoBehaviour
 {
     private void OnDrawGizmos()
     {
-        if (Count <= 0 ) return;
+        if (Count <= 0)
+        {
+            Duplicated.ForEach(x => DestroyImmediate(x));
+            Duplicated.Clear();
+            return;
+        }
+        arranges.Clear();
         arranges.AddRange(this.GetComponentsInChildren<Arrange>());
         List<GameObject> Registed = new List<GameObject> { };
         for (int i = 0; i < this.transform.childCount; i++)
@@ -58,7 +64,7 @@ public class Arrange : MonoBehaviour
 
     public float CurveIntegrationAccuracity = 0.01f;
 
-    List<GameObject> Duplicated = new List<GameObject> { };
+    [SerializeField] List<GameObject> Duplicated = new List<GameObject> { };
     List<Arrange> arranges = new List<Arrange> { };
 }
 }

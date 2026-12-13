@@ -1,0 +1,57 @@
+{
+  "Title": {
+    "En": "Welcome message",
+    "Tr": "Karşılama mesajı"
+  },
+  "Help": {
+    "En": "Greets everyone who joins the server.",
+    "Tr": "Sunucuya giren herkesi karşılar."
+  },
+  "Category": {
+    "En": "Whole server",
+    "Tr": "Bütün sunucu"
+  },
+  "Order": 110,
+  "On": "project",
+  "Texts": {
+    "name": {
+      "En": "Welcome",
+      "Tr": "Karşılama"
+    },
+    "welcome": {
+      "En": "Welcome",
+      "Tr": "Hoş geldin"
+    },
+    "rules": {
+      "En": "Have fun and be fair",
+      "Tr": "İyi oyunlar, kurallara uy"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "package",
+    "Name": "Welcome",
+    "Scripts": [
+      {
+        "Id": "s25",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t24",
+            "Event": "Player.Joined",
+            "Blocks": [
+              {
+                "Id": "b23",
+                "Type": "screen.hint",
+                "Args": {
+                  "Text": "%welcome% {player.Nickname}. %rules%",
+                  "Seconds": "8"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

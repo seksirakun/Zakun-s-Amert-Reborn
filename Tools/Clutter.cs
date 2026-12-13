@@ -36,10 +36,10 @@ public class CLDTO : DTO
         if (SpawnChance > 100f) SpawnChance = 100f;
     }
 
-    [Tooltip("Spawnlanacak built-in SCP:SL clutter prefab türü.")]
+    [Tooltip("Which built-in SCP:SL clutter prefab to spawn.")]
     public ClutterPrefabType ClutterType = ClutterPrefabType.SimpleBoxes;
 
-    [Tooltip("0-100 arası spawn şansı.")]
+    [Tooltip("Chance to spawn, from 0 to 100.")]
     [Range(0f, 100f)]
     public float SpawnChance = 100f;
 }

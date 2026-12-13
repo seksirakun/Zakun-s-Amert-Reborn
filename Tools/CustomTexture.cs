@@ -44,35 +44,35 @@ public class CTDTO : DTO
         if (ZFightOffset < 0f) ZFightOffset = 0.005f;
     }
 
-    [Tooltip("Schematic adı (texture olarak kullanılacak).")]
+    [Tooltip("Name of the schematic used as the texture.")]
     public string SchematicName;
 
     public TextureMode Mode = TextureMode.Fill;
 
-    [Tooltip("X ekseninde stretch: açıksa boyutu uzatır, kapalıysa duplicate ile döşer.")]
+    [Tooltip("Stretch along X: on, the schematic is made longer; off, copies of it are tiled.")]
     public bool StretchX;
 
-    [Tooltip("Y ekseninde stretch: açıksa boyutu uzatır, kapalıysa duplicate ile döşer.")]
+    [Tooltip("Stretch along Y: on, the schematic is made longer; off, copies of it are tiled.")]
     public bool StretchY;
 
     [Header("Fill Mode")]
-    [Tooltip("Hangi yüzler doldurulacak (Fill mode'da geçerli).")]
+    [Tooltip("Which faces are covered (used by Fill mode).")]
     public TextureFace Faces = TextureFace.All;
 
     [Header("Advanced")]
-    [Tooltip("Yüzeyden ne kadar uzakta dursun (Z-fight engelleyici).")]
+    [Tooltip("Distance from the surface, so that the two do not flicker (z-fighting).")]
     public float ZFightOffset = 0.005f;
 
-    [Tooltip("Aşılırsa duplicate üretilmez, log basılır.")]
+    [Tooltip("When more copies than this would be needed, none are made and it is logged.")]
     public int MaxDuplicates = 256;
 
-    [Tooltip("Auto-measure başarısız olursa veya manuel kontrol istiyorsan: schematic'in dünya boyutu (X,Y,Z). 0 bırakılırsa runtime ölçer.")]
+    [Tooltip("World size of the schematic (X, Y, Z), when measuring it fails or you want to set it yourself. 0 lets the server measure it.")]
     public SVector3 ManualSize = new SVector3();
 
-    [Tooltip("Schematic'in görünür yüzü içe doğru bakıyorsa açar (180° flip).")]
+    [Tooltip("Turn on if the visible side of the schematic faces inwards (turns it by 180°).")]
     public bool FlipNormal = false;
 
-    [Tooltip("Schematic'in pivot'u merkezde değilse: spawn position - bounds.center offset'i. 0 bırakılırsa runtime probe'tan hesaplar.")]
+    [Tooltip("For a schematic whose pivot is not in its middle: spawn position minus the middle of its bounds. 0 lets the server work it out.")]
     public SVector3 PivotOffset = new SVector3();
 }
 
@@ -85,6 +85,9 @@ public class FCTDTO : DTO
         StretchY.OnValidate();
         ZFightOffset.OnValidate();
         MaxDuplicates.OnValidate();
+        ManualSize.OnValidate();
+        FlipNormal.OnValidate();
+        PivotOffset.OnValidate();
     }
 
     public string SchematicName;

@@ -10,10 +10,10 @@ using UnityEngine;
 
 public class InteractableTeleporter : FakeMono
 {
-    [Tooltip("Hedef PMER haritasının adı (örn. 'MyMap'). Compile sonrası bu isimle JSON dosyası üretilir.")]
+    [Tooltip("Name of the target PMER map, for example 'MyMap'. Compiling writes a JSON file with this name.")]
     public string TargetMapName = "";
 
-    [Tooltip("Haritadaki SerializableTeleport'un 1-tabanlı index'i (YAML'deki sırasıyla).")]
+    [Tooltip("Number of the teleport in the map, counted from 1 in the order of its YAML.")]
     public int TeleporterIndex = 1;
 
     public new ITDTO data = new ITDTO();

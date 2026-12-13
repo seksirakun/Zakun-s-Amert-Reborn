@@ -19,6 +19,7 @@ public class MirrorObject : MonoBehaviour
             ApplyMirror = false;
         }
         if (!x & !y & !z) return;
+        mirrors.Clear();
         mirrors.AddRange(this.GetComponentsInChildren<MirrorObject>());
         List<GameObject> Registed = new List<GameObject> { };
         for (int i = 0; i < this.transform.childCount; i++)

@@ -1,0 +1,71 @@
+{
+  "Title": {
+    "En": "Blackout every few minutes",
+    "Tr": "Birkaç dakikada bir elektrik kesintisi"
+  },
+  "Help": {
+    "En": "Every five minutes CASSIE warns everyone and the lights go out for fifteen seconds.",
+    "Tr": "Beş dakikada bir CASSIE herkesi uyarır ve ışıklar on beş saniye söner."
+  },
+  "Category": {
+    "En": "Whole server",
+    "Tr": "Bütün sunucu"
+  },
+  "Order": 140,
+  "On": "project",
+  "Texts": {
+    "name": {
+      "En": "Blackout",
+      "Tr": "Elektrik kesintisi"
+    },
+    "warn": {
+      "En": "Power failure",
+      "Tr": "Elektrik kesintisi"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "package",
+    "Name": "Blackout",
+    "Scripts": [
+      {
+        "Id": "s44",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t43",
+            "Event": "Timer.Every",
+            "Blocks": [
+              {
+                "Id": "b40",
+                "Type": "cassie.say",
+                "Args": {
+                  "Text": "warning . light system failure",
+                  "Subtitle": "%warn%"
+                }
+              },
+              {
+                "Id": "b41",
+                "Type": "flow.wait",
+                "Args": {
+                  "Seconds": "4"
+                }
+              },
+              {
+                "Id": "b42",
+                "Type": "room.lightsoff",
+                "Args": {
+                  "Rooms": "allRooms",
+                  "Seconds": "15"
+                }
+              }
+            ],
+            "Args": {
+              "Seconds": "300"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

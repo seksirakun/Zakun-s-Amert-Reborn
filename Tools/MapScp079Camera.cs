@@ -30,10 +30,10 @@ public class SCDTO : DTO
 {
     public override void OnValidate() { }
 
-    [Tooltip("Kameranın görsel/model türü (zone-themed).")]
+    [Tooltip("Look of the camera, matching a zone.")]
     public MapCameraType CameraType = MapCameraType.Lcz;
 
-    [Tooltip("SCP-079 ekranında bu kamera için gösterilecek isim.")]
+    [Tooltip("Name SCP-079 sees for this camera.")]
     public string Label = "Custom Camera";
 }
 

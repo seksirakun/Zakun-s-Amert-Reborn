@@ -63,6 +63,7 @@ public class CITDTO : DTO
     public List<PrimitiveModifyModule> DenyPrimitiveModifyModules;
     public List<LoopSpeakerControlModule> DenyLoopSpeakerModules;
     public List<ItemSpawnerControlModule> DenyItemSpawnerModules;
+    public List<PlayerLinkModule> PlayerLinkModules = new List<PlayerLinkModule>();
     public List<PlayerLinkModule> DenyPlayerLinkModules = new List<PlayerLinkModule>();
 }
 
@@ -139,6 +140,7 @@ public class FCITDTO : DTO
     public List<FPrimitiveModifyModule> DenyPrimitiveModifyModules;
     public List<FLoopSpeakerControlModule> DenyLoopSpeakerModules;
     public List<FItemSpawnerControlModule> DenyItemSpawnerModules;
+    public List<PlayerLinkModule> PlayerLinkModules = new List<PlayerLinkModule>();
     public List<PlayerLinkModule> DenyPlayerLinkModules = new List<PlayerLinkModule>();
 }
 

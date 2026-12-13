@@ -1,0 +1,41 @@
+{
+  "Title": {
+    "En": "Round time on the screen",
+    "Tr": "Ekranda raunt süresi"
+  },
+  "Help": {
+    "En": "A small line in the corner with the round time and how many players are alive.",
+    "Tr": "Köşede raunt süresi ve hayatta kaç oyuncu olduğu yazan küçük bir satır."
+  },
+  "Category": {
+    "En": "Whole server",
+    "Tr": "Bütün sunucu"
+  },
+  "Order": 120,
+  "On": "project",
+  "Texts": {
+    "round": {
+      "En": "Round",
+      "Tr": "Raunt"
+    },
+    "alive": {
+      "En": "alive",
+      "Tr": "hayatta"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "package",
+    "Name": "RoundInfo",
+    "Huds": [
+      {
+        "Id": "info",
+        "Text": "%round% {roundTime:mm:ss} · {count(alive)} %alive%",
+        "Height": 96,
+        "Align": "right",
+        "Size": 20,
+        "AlwaysOn": true
+      }
+    ]
+  }
+}

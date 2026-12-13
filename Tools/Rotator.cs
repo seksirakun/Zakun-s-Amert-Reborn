@@ -8,7 +8,13 @@ public class Rotator : MonoBehaviour
 {
     private void OnDrawGizmos()
     {
-        if (Count <= 1 || Angle == Vector3.zero) return;
+        if (Count <= 1 || Angle == Vector3.zero)
+        {
+            Duplicated.ForEach(x => DestroyImmediate(x));
+            Duplicated.Clear();
+            return;
+        }
+        rotators.Clear();
         rotators.AddRange(this.GetComponentsInChildren<Rotator>());
         List<GameObject> Registed = new List<GameObject> { };
         for (int i = 0; i < this.transform.childCount; i++)
@@ -38,7 +44,7 @@ public class Rotator : MonoBehaviour
     public Vector3 Angle;
     public int Count;
 
-    List<GameObject> Duplicated = new List<GameObject> { };
+    [SerializeField] List<GameObject> Duplicated = new List<GameObject> { };
     List<Rotator> rotators = new List<Rotator> { };
 }
 }

@@ -1,0 +1,59 @@
+{
+  "Title": {
+    "En": "Custom role: guard captain",
+    "Tr": "Özel rol: güvenlik amiri"
+  },
+  "Help": {
+    "En": "One facility guard at the start of each round gets more health, better gear and a title under the name.",
+    "Tr": "Her raunt başında bir güvenlik görevlisi daha çok can, daha iyi ekipman ve adının altında bir unvan alır."
+  },
+  "Category": {
+    "En": "Items, roles and characters",
+    "Tr": "Eşya, rol ve karakter"
+  },
+  "Order": 220,
+  "On": "project",
+  "Texts": {
+    "role": {
+      "En": "Guard captain",
+      "Tr": "Güvenlik amiri"
+    },
+    "info": {
+      "En": "Captain of the guards",
+      "Tr": "Güvenlik amiri"
+    },
+    "hint": {
+      "En": "You are the captain of the guards",
+      "Tr": "Güvenlik amirisin"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "package",
+    "Name": "GuardCaptain",
+    "Roles": [
+      {
+        "Id": "GuardCaptain",
+        "Name": "%role%",
+        "BaseRole": "FacilityGuard",
+        "Health": 150,
+        "Info": "%info%",
+        "Items": [
+          "KeycardMTFCaptain",
+          "GunE11SR",
+          "Medkit",
+          "ArmorCombat"
+        ],
+        "Ammo": [
+          {
+            "Ammo": "Ammo556x45",
+            "Amount": 120
+          }
+        ],
+        "AutoAssign": "roundStart",
+        "MaxAlive": 1,
+        "SpawnHint": "%hint%"
+      }
+    ]
+  }
+}

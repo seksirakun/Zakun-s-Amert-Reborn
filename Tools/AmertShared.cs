@@ -9,11 +9,6 @@ using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
-/// <summary>
-/// Writes UnityEngine.Vector3 as {x,y,z}. Serializing Vector3 with the default
-/// Json.NET contract explodes on the self-referencing 'normalized' property,
-/// so every AMERT serializer must go through this converter.
-/// </summary>
 public class Vector3JsonConverter : JsonConverter
 {
     public override bool CanConvert(Type objectType)
@@ -52,10 +47,6 @@ public class Vector3JsonConverter : JsonConverter
     }
 }
 
-/// <summary>
-/// Writes UnityEngine.Color as {r,g,b,a} (the shape the ZAMERT plugin's SColor
-/// expects). Same self-reference problem as Vector3 ('linear'/'gamma').
-/// </summary>
 public class ColorJsonConverter : JsonConverter
 {
     public override bool CanConvert(Type objectType)
@@ -97,11 +88,6 @@ public class ColorJsonConverter : JsonConverter
     }
 }
 
-/// <summary>
-/// Resolves $type names by short type name so files written for the plugin
-/// ("Type, AdvancedMERTools") can be decompiled back into the Unity project
-/// ("Type, Assembly-CSharp") and vice versa.
-/// </summary>
 public class AmertSerializationBinder : ISerializationBinder
 {
     private static Dictionary<string, Type> _types;
@@ -132,10 +118,6 @@ public class AmertSerializationBinder : ISerializationBinder
 
     public void BindToName(Type serializedType, out string assemblyName, out string typeName)
     {
-        // ScriptValue graphs are consumed by the ZAMERT plugin, whose types live
-        // in the "AdvancedMERTools" namespace/assembly. Emitting that name here
-        // (instead of the Unity editor assembly) keeps exported $type entries
-        // valid on the server no matter what this assembly is called.
         if (typeof(Value).IsAssignableFrom(serializedType) || typeof(Function).IsAssignableFrom(serializedType))
         {
             assemblyName = AmertJson.RuntimeAssemblyName;
@@ -160,9 +142,6 @@ public class AmertSerializationBinder : ISerializationBinder
     }
 }
 
-/// <summary>
-/// Central Json.NET configuration for every AMERT compile/decompile call.
-/// </summary>
 public static class AmertJson
 {
     public const string RuntimeAssemblyName = "AdvancedMERTools";
@@ -202,7 +181,6 @@ public static class AmertJson
         return JsonConvert.SerializeObject(value, Formatting.Indented, Plain());
     }
 
-    /// <summary>Serializes with $type info rewritten for the ZAMERT plugin assembly.</summary>
     public static string SerializeTyped(object value)
     {
         return JsonConvert.SerializeObject(value, Formatting.Indented, Typed())
@@ -217,15 +195,8 @@ public static class AmertJson
 }
 
 #if UNITY_EDITOR
-/// <summary>
-/// Shared helpers used by every "SchematicManager/Compile ..." menu command.
-/// </summary>
 public static class AmertCompile
 {
-    /// <summary>
-    /// Resolves (and creates) the compiled-schematic output directory,
-    /// or returns null with an error log when the root export dir is missing.
-    /// </summary>
     public static string GetSchematicDirectory(Schematic schematic)
     {
         string parentDirectoryPath = ResolveExportRoot();
@@ -249,7 +220,6 @@ public static class AmertCompile
         }
     }
 
-    /// <summary>Root export directory (used by teleporter compile, which writes per-map files).</summary>
     public static string GetExportRootDirectory()
     {
         string parentDirectoryPath = ResolveExportRoot();
@@ -268,9 +238,6 @@ public static class AmertCompile
             "MapEditorReborn_CompiledSchematics");
 
         Config config = SchematicManager.Config;
-        // SchematicManager.Config's own == / != operator overload throws when
-        // either side is null instead of handling it, so a plain "config != null"
-        // here would crash. ReferenceEquals bypasses that overload entirely.
         if (ReferenceEquals(config, null))
             return defaultPath;
 
@@ -288,15 +255,6 @@ public static class AmertCompile
         return Directory.Exists(exportPath) ? exportPath : defaultPath;
     }
 
-    /// <summary>
-    /// Stamps ObjectId / ObjectNamePath / Code / ScriptGroup / UseScriptValue on
-    /// both DTOs of a component, so exports never rely on stale inspector-time
-    /// values. Only the DTO variant actually being exported (matching
-    /// UseScriptValue) is validated: the other variant is normally never
-    /// touched in the inspector, so its ScriptValue/List fields are commonly
-    /// null, and running OnValidate() on it has nothing to do with what gets
-    /// written to disk.
-    /// </summary>
     public static void RefreshMeta(FakeMono mono)
     {
         if (mono == null)
@@ -345,7 +303,6 @@ public static class AmertCompile
         }
     }
 
-    /// <summary>Writes "&lt;Schematic&gt;-&lt;suffix&gt;.json" without $type info.</summary>
     public static void WritePlain(string schematicDirectory, Schematic schematic, string suffix, object payload)
     {
         string path = Path.Combine(schematicDirectory, schematic.gameObject.name + "-" + suffix + ".json");
@@ -359,7 +316,6 @@ public static class AmertCompile
         }
     }
 
-    /// <summary>Writes "&lt;Schematic&gt;-&lt;suffix&gt;.json" with $type info for ScriptValue graphs.</summary>
     public static void WriteTyped(string schematicDirectory, Schematic schematic, string suffix, object payload)
     {
         string path = Path.Combine(schematicDirectory, schematic.gameObject.name + "-" + suffix + ".json");
@@ -373,7 +329,6 @@ public static class AmertCompile
         }
     }
 
-    /// <summary>All (non-missing) components of a type under a schematic, including inactive objects.</summary>
     public static T[] Collect<T>(Schematic schematic) where T : Component
     {
         return schematic.transform.GetComponentsInChildren<T>(true)

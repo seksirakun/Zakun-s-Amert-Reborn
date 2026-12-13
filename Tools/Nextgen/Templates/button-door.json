@@ -1,0 +1,59 @@
+{
+  "Title": {
+    "En": "Button: open the nearest door",
+    "Tr": "Düğme: en yakın kapıyı aç"
+  },
+  "Help": {
+    "En": "Pressing the object opens or closes the closest door of the facility.",
+    "Tr": "Objeye basınca tesisin en yakın kapısı açılır ya da kapanır."
+  },
+  "Category": {
+    "En": "On an object",
+    "Tr": "Bir objeye"
+  },
+  "Order": 10,
+  "On": "object",
+  "Texts": {
+    "name": {
+      "En": "Door button",
+      "Tr": "Kapı düğmesi"
+    },
+    "hint": {
+      "En": "The door moves",
+      "Tr": "Kapı hareket ediyor"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "schematic",
+    "Scripts": [
+      {
+        "Id": "s4",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t3",
+            "Event": "Object.Used",
+            "Blocks": [
+              {
+                "Id": "b1",
+                "Type": "door.toggle",
+                "Args": {
+                  "Doors": "nearestDoor(this.Position, 10)"
+                }
+              },
+              {
+                "Id": "b2",
+                "Type": "screen.hint",
+                "Args": {
+                  "Text": "%hint%",
+                  "Seconds": "2"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

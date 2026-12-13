@@ -39,8 +39,6 @@ public class HODTO : DTO
     public ScpDamageType AllowedScpDamageTypes = ScpDamageType.All;
     public List<WhitelistWeapon> whitelistWeapons;
     public List<AnimationDTO> AnimationModules;
-    // Field names must match the plugin's HODTO contract exactly
-    // (the plugin reads "warheadActionType", not "warheadAction").
     [FormerlySerializedAs("warheadAction")]
     public WarheadActionType warheadActionType;
     public List<MessageModule> MessageModules;
@@ -82,6 +80,7 @@ public class FHODTO : DTO
         PrimitiveModifyModules.ForEach(x => x.OnValidate());
         LoopSpeakerModules.ForEach(x => x.OnValidate());
         ItemSpawnerModules.ForEach(x => x.OnValidate());
+        whitelistWeapons.ForEach(x => x.OnValidate());
     }
 
     public ScriptValue Health;

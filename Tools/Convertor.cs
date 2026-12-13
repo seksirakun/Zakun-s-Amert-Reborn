@@ -17,10 +17,20 @@ public class Convertor : MonoBehaviour
             tags.AddRange(InternalEditorUtility.tags);
             foreach (MeshFilter mesh in GetComponentsInChildren<MeshFilter>())
             {
+                if (mesh.sharedMesh == null)
+                {
+                    Debug.LogWarning("Convertor skipped " + mesh.name + ": the MeshFilter has no mesh.", mesh);
+                    continue;
+                }
                 if (!mesh.TryGetComponent<PrimitiveComponent>(out _) && mesh.CompareTag("Untagged") && tags.Contains(mesh.sharedMesh.name))
                 {
-                    mesh.gameObject.tag = mesh.sharedMesh.name;
                     MeshRenderer renderer = mesh.GetComponent<MeshRenderer>();
+                    if (renderer == null || renderer.sharedMaterial == null)
+                    {
+                        Debug.LogWarning("Convertor skipped " + mesh.name + ": no MeshRenderer or material.", mesh);
+                        continue;
+                    }
+                    mesh.gameObject.tag = mesh.sharedMesh.name;
                     Color color = renderer.sharedMaterial.color;
                     Color _color = new Color(color.r, color.g, color.b, color.a);
                     PrimitiveComponent primitive = mesh.gameObject.AddComponent<PrimitiveComponent>();

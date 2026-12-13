@@ -6,10 +6,6 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>
-/// Rebuilds AMERT components in the Unity scene from previously compiled
-/// "&lt;Schematic&gt;-*.json" files (the reverse of the Compile menu commands).
-/// </summary>
 public static class AmertImporter
 {
     [MenuItem("SchematicManager/Decompile All", priority = 1)]
@@ -82,7 +78,7 @@ public static class AmertImporter
                     continue;
 
                 component.data = data;
-                Transform animatorTransform = FindObjectWithPath(schematic.transform, data.Animator);
+                Transform animatorTransform = FindObjectWithPathStrict(schematic.transform, data.Animator);
                 data.AnimatorObject = animatorTransform != null ? animatorTransform.gameObject : null;
                 component.UseScriptValue = false;
             }
@@ -427,7 +423,7 @@ public static class AmertImporter
     {
         Transform target = PublicFunctions.FindByNamePath(schematic.transform, data.ObjectNamePath);
         if (target == null)
-            target = FindObjectWithPath(schematic.transform, data.ObjectId);
+            target = FindObjectWithPathStrict(schematic.transform, data.ObjectId);
         if (target == null)
         {
             Debug.LogWarning("AMERT Importer: could not resolve target for ObjectId '" + (data.ObjectId ?? "null") + "' / '" + (data.ObjectNamePath ?? "null") + "' in schematic '" + schematic.gameObject.name + "'.");
@@ -436,7 +432,31 @@ public static class AmertImporter
 
         T component = target.gameObject.AddComponent<T>();
         component.ScriptGroup = data.ScriptGroup;
+        importedComponents.Add(new KeyValuePair<int, FakeMono>(data.Code, component));
+        if (importedComponents.Count == 1)
+            EditorApplication.delayCall += RemapImportedIds;
         return component;
+    }
+
+    private static readonly List<KeyValuePair<int, FakeMono>> importedComponents = new List<KeyValuePair<int, FakeMono>>();
+
+    private static void RemapImportedIds()
+    {
+        Dictionary<int, int> map = new Dictionary<int, int>();
+        List<FakeMono> components = new List<FakeMono>();
+        foreach (KeyValuePair<int, FakeMono> pair in importedComponents)
+        {
+            if (pair.Value == null)
+                continue;
+            components.Add(pair.Value);
+            if (pair.Key != 0 && !map.ContainsKey(pair.Key))
+                map.Add(pair.Key, pair.Value.GetInstanceID());
+        }
+        importedComponents.Clear();
+
+        PublicFunctions.RemapIds(components, map);
+        foreach (FakeMono component in components)
+            EditorUtility.SetDirty(component);
     }
 
     private static void RestoreAnimationTargets(Transform schematicRoot, List<AnimationDTO> animationModules)
@@ -451,7 +471,7 @@ public static class AmertImporter
 
             Transform animatorTransform = PublicFunctions.FindByNamePath(schematicRoot, animation.AnimatorNamePath);
             if (animatorTransform == null)
-                animatorTransform = FindObjectWithPath(schematicRoot, animation.AnimatorAdress);
+                animatorTransform = FindObjectWithPathStrict(schematicRoot, animation.AnimatorAdress);
             animation.Animator = animatorTransform != null ? animatorTransform.gameObject : null;
         }
     }
@@ -468,7 +488,7 @@ public static class AmertImporter
 
             Transform animatorTransform = PublicFunctions.FindByNamePath(schematicRoot, animation.AnimatorNamePath);
             if (animatorTransform == null)
-                animatorTransform = FindObjectWithPath(schematicRoot, animation.AnimatorAdress);
+                animatorTransform = FindObjectWithPathStrict(schematicRoot, animation.AnimatorAdress);
             animation.Animator = animatorTransform != null ? animatorTransform.gameObject : null;
         }
     }
@@ -530,6 +550,22 @@ public static class AmertImporter
                 component.UseScriptValue = false;
             }
         }
+    }
+
+    public static Transform FindObjectWithPathStrict(Transform target, string pathO)
+    {
+        if (target == null || string.IsNullOrWhiteSpace(pathO))
+            return target;
+
+        string[] path = pathO.Trim().Split(' ');
+        for (int i = path.Length - 1; i >= 0; i--)
+        {
+            if (!int.TryParse(path[i], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int childIndex)
+                || childIndex < 0 || childIndex >= target.childCount)
+                return null;
+            target = target.GetChild(childIndex);
+        }
+        return target;
     }
 
     public static Transform FindObjectWithPath(Transform target, string pathO)

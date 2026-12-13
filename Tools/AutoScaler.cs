@@ -28,7 +28,11 @@ public class AutoScaler : MonoBehaviour
             Values values = pairs[x];
             x.position = values.pos;
             x.eulerAngles = values.rot;
-            x.localScale = values.scl;
+            Vector3 parentScale = x.parent == null ? Vector3.one : x.parent.lossyScale;
+            x.localScale = new Vector3(
+                parentScale.x == 0f ? values.scl.x : values.scl.x / parentScale.x,
+                parentScale.y == 0f ? values.scl.y : values.scl.y / parentScale.y,
+                parentScale.z == 0f ? values.scl.z : values.scl.z / parentScale.z);
 
         });
 

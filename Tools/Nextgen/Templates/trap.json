@@ -1,0 +1,48 @@
+{
+  "Title": {
+    "En": "Trap: it explodes when touched",
+    "Tr": "Tuzak: dokununca patlar"
+  },
+  "Help": {
+    "En": "Whoever walks into the object gets an explosion. It can happen again after ten seconds.",
+    "Tr": "Objenin içine giren bir patlamaya yakalanır. On saniye sonra tekrar olabilir."
+  },
+  "Category": {
+    "En": "On an object",
+    "Tr": "Bir objeye"
+  },
+  "Order": 40,
+  "On": "object",
+  "Texts": {
+    "name": {
+      "En": "Trap",
+      "Tr": "Tuzak"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "schematic",
+    "Scripts": [
+      {
+        "Id": "s17",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t16",
+            "Event": "Object.Touched",
+            "Blocks": [
+              {
+                "Id": "b15",
+                "Type": "combat.explosion",
+                "Args": {
+                  "Position": "this.Position"
+                }
+              }
+            ],
+            "Cooldown": 10
+          }
+        ]
+      }
+    ]
+  }
+}

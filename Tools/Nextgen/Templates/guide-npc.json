@@ -1,0 +1,70 @@
+{
+  "Title": {
+    "En": "A guide who talks",
+    "Tr": "Konuşan bir rehber"
+  },
+  "Help": {
+    "En": "A character that looks at players and greets them when they press E on it.",
+    "Tr": "Oyunculara bakan ve üzerinde E'ye basınca selam veren bir karakter."
+  },
+  "Category": {
+    "En": "Items, roles and characters",
+    "Tr": "Eşya, rol ve karakter"
+  },
+  "Order": 230,
+  "On": "project",
+  "Texts": {
+    "npc": {
+      "En": "Guide",
+      "Tr": "Rehber"
+    },
+    "name": {
+      "En": "Guide",
+      "Tr": "Rehber"
+    },
+    "greet": {
+      "En": "Hello",
+      "Tr": "Merhaba"
+    },
+    "line": {
+      "En": "Ask me anything",
+      "Tr": "Sana nasıl yardım edebilirim"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "schematic",
+    "Npcs": [
+      {
+        "Id": "guide",
+        "Name": "%npc%",
+        "Role": "Tutorial"
+      }
+    ],
+    "Scripts": [
+      {
+        "Id": "s56",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t55",
+            "Event": "Npc.Talked",
+            "Blocks": [
+              {
+                "Id": "b54",
+                "Type": "npc.say",
+                "Args": {
+                  "Npc": "npc",
+                  "Text": "%greet% {player.Nickname}. %line%"
+                }
+              }
+            ]
+          }
+        ],
+        "Owners": [
+          "npc:guide"
+        ]
+      }
+    ]
+  }
+}

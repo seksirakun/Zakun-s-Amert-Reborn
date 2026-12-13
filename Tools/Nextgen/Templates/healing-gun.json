@@ -1,0 +1,95 @@
+{
+  "Title": {
+    "En": "Custom item: a gun that heals",
+    "Tr": "Özel eşya: iyileştiren silah"
+  },
+  "Help": {
+    "En": "A glowing pistol in the Light Containment armory. Shooting a player heals them instead of hurting.",
+    "Tr": "Hafif Muhafaza Bölgesi cephaneliğinde parlayan bir tabanca. Bir oyuncuya ateş edince hasar vermek yerine iyileştirir."
+  },
+  "Category": {
+    "En": "Items, roles and characters",
+    "Tr": "Eşya, rol ve karakter"
+  },
+  "Order": 210,
+  "On": "project",
+  "Texts": {
+    "gun": {
+      "En": "Healing gun",
+      "Tr": "İyileştiren silah"
+    },
+    "desc": {
+      "En": "Shoot your friends to heal them",
+      "Tr": "Arkadaşlarını iyileştirmek için onlara ateş et"
+    },
+    "name": {
+      "En": "Healing gun",
+      "Tr": "İyileştiren silah"
+    },
+    "healed": {
+      "En": "You were healed",
+      "Tr": "İyileştirildin"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "package",
+    "Name": "HealingGun",
+    "Items": [
+      {
+        "Id": "HealGun",
+        "Name": "%gun%",
+        "Description": "%desc%",
+        "BaseItem": "GunCOM15",
+        "GlowColor": "#33FF77",
+        "Spawns": [
+          {
+            "Where": "room",
+            "Target": "LczArmory"
+          }
+        ]
+      }
+    ],
+    "Scripts": [
+      {
+        "Id": "s53",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t52",
+            "Event": "Item.Hitting",
+            "Blocks": [
+              {
+                "Id": "b49",
+                "Type": "event.cancel"
+              },
+              {
+                "Id": "b50",
+                "Type": "player.heal",
+                "Args": {
+                  "Players": "target",
+                  "Amount": "20"
+                }
+              },
+              {
+                "Id": "b51",
+                "Type": "screen.hint",
+                "Args": {
+                  "Players": "target",
+                  "Text": "%healed%",
+                  "Seconds": "2"
+                }
+              }
+            ],
+            "Conditions": [
+              "target != null"
+            ]
+          }
+        ],
+        "Owners": [
+          "item:HealGun"
+        ]
+      }
+    ]
+  }
+}

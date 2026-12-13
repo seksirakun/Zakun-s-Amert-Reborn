@@ -21,13 +21,24 @@ public class FakeMono : MonoBehaviour
 	public DTO ScriptValueData;
 	public virtual DTO _data { get => data; }
 	public virtual DTO _ScriptValueData { get => ScriptValueData; }
+	private bool IsIdUsedByOther(int id)
+	{
+		foreach (FakeMono other in PublicFunctions.AMERTs)
+		{
+			if (other != null && other != this && other.ScriptId == id)
+				return true;
+		}
+		return false;
+	}
+
 	private void OnValidate()
 	{
 		PublicFunctions.AMERTs.Add(this);
 		int t = GetInstanceID();
 		if (ScriptId != t)
 		{
-			PublicFunctions.OnIDChange(ScriptId, t);
+			if (ScriptId != 0 && !IsIdUsedByOther(ScriptId))
+				PublicFunctions.OnIDChange(ScriptId, t);
 			ScriptId = t;
 		}
 		if (_data != null && _ScriptValueData != null)
@@ -409,6 +420,7 @@ public class FCommanding : FRandomExecutionModule
 
     public override void OnValidate()
     {
+        base.OnValidate();
 		CommandContext.OnValidate();
     }
 }
@@ -428,6 +440,7 @@ public class FLoopSpeakerControlModule : FRandomExecutionModule
 {
     public override void OnValidate()
     {
+        base.OnValidate();
         TargetSpeakerCode.OnValidate();
         TargetSpeakerGroup.OnValidate();
         NewAudioName.OnValidate();
@@ -460,6 +473,7 @@ public class FPrimitiveModifyModule : FRandomExecutionModule
 {
     public override void OnValidate()
     {
+        base.OnValidate();
         TargetName.OnValidate();
         TargetColor.OnValidate();
         TargetScale.OnValidate();
@@ -490,6 +504,7 @@ public class FItemSpawnerControlModule : FRandomExecutionModule
 {
     public override void OnValidate()
     {
+        base.OnValidate();
         TargetSpawnerCode.OnValidate();
         TargetSpawnerGroup.OnValidate();
     }

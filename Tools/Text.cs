@@ -17,7 +17,7 @@ public class Text : MonoBehaviour
     [Tooltip("Insert 26 letters to this. Ensure that the object name matches the character. For example, 'A' should match the GameObject named 'A'.")]
     public List<GameObject> chars = new List<GameObject>();
 
-    private List<GameObject> duplicatedChars = new List<GameObject>();
+    [SerializeField] private List<GameObject> duplicatedChars = new List<GameObject>();
 
     private string previousInput;
     private Vector3 previousDistanceBetweenChars;
@@ -75,7 +75,7 @@ public class Text : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        if (string.IsNullOrEmpty(input) || (input == previousInput && distanceBetweenChars == previousDistanceBetweenChars && spacebarLength == previousSpacebarLength))
+        if (input == previousInput && distanceBetweenChars == previousDistanceBetweenChars && spacebarLength == previousSpacebarLength)
         {
             return;
         }
@@ -86,11 +86,19 @@ public class Text : MonoBehaviour
         }
         duplicatedChars.Clear();
 
+        if (string.IsNullOrEmpty(input))
+        {
+            previousInput = input;
+            previousDistanceBetweenChars = distanceBetweenChars;
+            previousSpacebarLength = spacebarLength;
+            return;
+        }
+
         Vector3 currentPosition = Vector3.zero;
 
         foreach (char character in input)
         {
-            GameObject charPrefab = chars.Find(x => x.name.Equals(character.ToString(), System.StringComparison.OrdinalIgnoreCase));
+            GameObject charPrefab = chars.Find(x => x != null && x.name.Equals(character.ToString(), System.StringComparison.OrdinalIgnoreCase));
 
             if (charPrefab == null)
             {

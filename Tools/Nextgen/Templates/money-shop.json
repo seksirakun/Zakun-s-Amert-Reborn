@@ -1,0 +1,209 @@
+{
+  "Title": {
+    "En": "Money and a shop",
+    "Tr": "Para ve market"
+  },
+  "Help": {
+    "En": "Players earn money for kills, see it with a command and buy a medkit with another. The amounts are settings the server owner can change.",
+    "Tr": "Oyuncular öldürme başına para kazanır, bir komutla bakar ve başka bir komutla ilk yardım kiti alır. Miktarlar sunucu sahibinin değiştirebileceği ayarlardır."
+  },
+  "Category": {
+    "En": "Whole server",
+    "Tr": "Bütün sunucu"
+  },
+  "Order": 130,
+  "On": "project",
+  "Texts": {
+    "killName": {
+      "En": "Money for kills",
+      "Tr": "Öldürme parası"
+    },
+    "balanceName": {
+      "En": "Balance",
+      "Tr": "Bakiye"
+    },
+    "shopName": {
+      "En": "Shop",
+      "Tr": "Market"
+    },
+    "cmdMoney": {
+      "En": "money",
+      "Tr": "para"
+    },
+    "cmdMoneyHelp": {
+      "En": "Shows your money",
+      "Tr": "Paranı gösterir"
+    },
+    "cmdBuy": {
+      "En": "buy",
+      "Tr": "satinal"
+    },
+    "cmdBuyHelp": {
+      "En": "Buys a medkit",
+      "Tr": "İlk yardım kiti satın alır"
+    },
+    "youHave": {
+      "En": "Your money:",
+      "Tr": "Paran:"
+    },
+    "bought": {
+      "En": "You bought a medkit",
+      "Tr": "İlk yardım kiti aldın"
+    },
+    "poor": {
+      "En": "Not enough money. A medkit costs",
+      "Tr": "Paran yetmiyor. Kit fiyatı:"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "package",
+    "Name": "Shop",
+    "Settings": [
+      {
+        "Name": "killReward",
+        "Type": "number",
+        "Default": "10"
+      },
+      {
+        "Name": "medkitPrice",
+        "Type": "number",
+        "Default": "20"
+      }
+    ],
+    "Variables": [
+      {
+        "Name": "money",
+        "Type": "number",
+        "Default": "0",
+        "PerPlayer": true,
+        "Saved": true
+      }
+    ],
+    "Commands": [
+      {
+        "Id": "money",
+        "Name": "%cmdMoney%",
+        "Description": "%cmdMoneyHelp%"
+      },
+      {
+        "Id": "buy",
+        "Name": "%cmdBuy%",
+        "Description": "%cmdBuyHelp%"
+      }
+    ],
+    "Scripts": [
+      {
+        "Id": "s29",
+        "Name": "%killName%",
+        "Triggers": [
+          {
+            "Id": "t28",
+            "Event": "Player.Death",
+            "Blocks": [
+              {
+                "Id": "b26",
+                "Type": "var.add",
+                "Args": {
+                  "Target": "money[attacker]",
+                  "Amount": "killReward"
+                }
+              },
+              {
+                "Id": "b27",
+                "Type": "screen.hint",
+                "Args": {
+                  "Players": "attacker",
+                  "Text": "+{killReward}",
+                  "Seconds": "2"
+                }
+              }
+            ],
+            "Conditions": [
+              "attacker != null",
+              "attacker != player"
+            ]
+          }
+        ]
+      },
+      {
+        "Id": "s32",
+        "Name": "%balanceName%",
+        "Triggers": [
+          {
+            "Id": "t31",
+            "Event": "Command.Used",
+            "Blocks": [
+              {
+                "Id": "b30",
+                "Type": "command.reply",
+                "Args": {
+                  "Text": "%youHave% {money}"
+                }
+              }
+            ]
+          }
+        ],
+        "Owners": [
+          "command:money"
+        ]
+      },
+      {
+        "Id": "s39",
+        "Name": "%shopName%",
+        "Triggers": [
+          {
+            "Id": "t38",
+            "Event": "Command.Used",
+            "Blocks": [
+              {
+                "Id": "b37",
+                "Type": "flow.if",
+                "Args": {
+                  "Condition": "money >= medkitPrice"
+                },
+                "Body": [
+                  {
+                    "Id": "b33",
+                    "Type": "var.add",
+                    "Args": {
+                      "Target": "money",
+                      "Amount": "-medkitPrice"
+                    }
+                  },
+                  {
+                    "Id": "b34",
+                    "Type": "inventory.give",
+                    "Args": {
+                      "Item": "Medkit"
+                    }
+                  },
+                  {
+                    "Id": "b35",
+                    "Type": "command.reply",
+                    "Args": {
+                      "Text": "%bought%"
+                    }
+                  }
+                ],
+                "Else": [
+                  {
+                    "Id": "b36",
+                    "Type": "command.reply",
+                    "Args": {
+                      "Text": "%poor% {medkitPrice}",
+                      "Success": "false"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "Owners": [
+          "command:buy"
+        ]
+      }
+    ]
+  }
+}

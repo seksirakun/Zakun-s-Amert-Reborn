@@ -1,0 +1,76 @@
+{
+  "Title": {
+    "En": "Healing zone",
+    "Tr": "İyileştirme bölgesi"
+  },
+  "Help": {
+    "En": "Players standing in the box get health every second. Move and size the zone in the scene.",
+    "Tr": "Kutunun içinde duran oyuncular her saniye can kazanır. Bölgeyi sahnede taşı ve boyutlandır."
+  },
+  "Category": {
+    "En": "On an object",
+    "Tr": "Bir objeye"
+  },
+  "Order": 60,
+  "On": "project",
+  "Texts": {
+    "name": {
+      "En": "Healing zone",
+      "Tr": "İyileştirme bölgesi"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "schematic",
+    "Zones": [
+      {
+        "Id": "heal",
+        "Center": {
+          "X": 0,
+          "Y": 1.5,
+          "Z": 0
+        },
+        "Size": {
+          "X": 4,
+          "Y": 3,
+          "Z": 4
+        }
+      }
+    ],
+    "Scripts": [
+      {
+        "Id": "s48",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t47",
+            "Event": "Zone.Inside",
+            "Blocks": [
+              {
+                "Id": "b45",
+                "Type": "player.heal",
+                "Args": {
+                  "Amount": "5"
+                }
+              },
+              {
+                "Id": "b46",
+                "Type": "screen.hint",
+                "Args": {
+                  "Text": "+5",
+                  "Seconds": "1"
+                }
+              }
+            ],
+            "Conditions": [
+              "player.Health < player.MaxHealth"
+            ]
+          }
+        ],
+        "Owners": [
+          "zone:heal"
+        ]
+      }
+    ]
+  }
+}

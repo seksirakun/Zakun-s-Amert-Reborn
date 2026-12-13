@@ -633,43 +633,103 @@ public class PublicFunctions
     {
 
 		AMERTs.RemoveWhere(x => x == null);
+		RemapIds(AMERTs, new Dictionary<int, int> { { original, New } });
+	}
 
-		foreach (FakeMono noise in AMERTs)
-        {
-			if (noise is GroovyNoise && (noise as GroovyNoise).data.Settings != null)
-            {
-				foreach (GMDTO id in (noise as GroovyNoise).data.Settings)
-				{
-					for (int i = 0; i < id.Targets.Count; i++)
-					{
-						if (id.Targets[i] == original)
-						{
-							id.Targets[i] = New;
-						}
-					}
-				}
+	public static void RemapIds(IEnumerable<FakeMono> monos, Dictionary<int, int> map)
+	{
+		if (monos == null || map == null || map.Count == 0)
+			return;
+
+		HashSet<object> visited = new HashSet<object>();
+		foreach (FakeMono mono in new List<FakeMono>(monos))
+		{
+			if (mono == null)
+				continue;
+			RemapIds(mono._data, map, visited);
+			RemapIds(mono._ScriptValueData, map, visited);
+		}
+	}
+
+	private static void RemapInt(ref int id, Dictionary<int, int> map)
+	{
+		if (map.TryGetValue(id, out int New))
+			id = New;
+	}
+
+	private static void RemapValue(ScriptValue scriptValue, Dictionary<int, int> map)
+	{
+		if (scriptValue == null || scriptValue.value == null || scriptValue.value is DValue)
+			return;
+
+		if (scriptValue.value is Integer integer)
+			RemapInt(ref integer.Value, map);
+		else if (scriptValue.value is Array array)
+		{
+			for (int i = 0; array.Values != null && i < array.Values.Length; i++)
+				RemapValue(array.Values[i], map);
+		}
+		else
+			Debug.LogWarning("ZAMERT: a script value of type " + scriptValue.ValueType + " references a Groovy Noise, Speaker or Spawner by id and cannot be remapped automatically.");
+	}
+
+	private static void RemapIds(object obj, Dictionary<int, int> map, HashSet<object> visited)
+	{
+		if (obj == null)
+			return;
+
+		Type type = obj.GetType();
+		if (type.IsPrimitive || type.IsEnum || obj is string || obj is UnityEngine.Object)
+			return;
+		if (!type.IsValueType && !visited.Add(obj))
+			return;
+
+		if (obj is IList list)
+		{
+			foreach (object item in list)
+				RemapIds(item, map, visited);
+			return;
+		}
+
+		if (obj is CGNModule cgn)
+			RemapInt(ref cgn.GroovieNoiseId, map);
+		else if (obj is FCGNModule fcgn)
+			RemapValue(fcgn.GroovieNoiseId, map);
+		else if (obj is GMDTO gm)
+		{
+			for (int i = 0; gm.Targets != null && i < gm.Targets.Count; i++)
+			{
+				int id = gm.Targets[i];
+				RemapInt(ref id, map);
+				gm.Targets[i] = id;
 			}
-			else
-            {
+		}
+		else if (obj is FGMDTO fgm)
+			RemapValue(fgm.Targets, map);
+		else if (obj is CNTDTO counter)
+			RemapInt(ref counter.GroovyNoiseId, map);
+		else if (obj is TMDTO timer)
+			RemapInt(ref timer.GroovyNoiseId, map);
+		else if (obj is LoopSpeakerControlModule speaker)
+			RemapInt(ref speaker.TargetSpeakerCode, map);
+		else if (obj is FLoopSpeakerControlModule fspeaker)
+			RemapValue(fspeaker.TargetSpeakerCode, map);
+		else if (obj is ItemSpawnerControlModule spawner)
+			RemapInt(ref spawner.TargetSpawnerCode, map);
+		else if (obj is FItemSpawnerControlModule fspawner)
+			RemapValue(fspawner.TargetSpawnerCode, map);
 
-                object arr;
-				object obj;
-				FieldInfo info = noise.GetType().GetField("data", BindingFlags.Instance | BindingFlags.Public);
-                if (info != null && (obj = info.GetValue(noise)) != null)
-                {
-					FieldInfo info1 = obj.GetType().GetField("GroovieNoiseToCall", BindingFlags.Instance | BindingFlags.Public);
-					if (info1 != null && (arr = info1.GetValue(obj)) != null)
-					{
-						foreach (CGNModule module in (List<CGNModule>)arr)
-						{
-							if (module.GroovieNoiseId == original)
-								module.GroovieNoiseId = New;
-						}
-					}
-                }
-            }
-        }
-    }
+		if (!(obj is DTO))
+			return;
+
+		foreach (FieldInfo field in type.GetFields(BindingFlags.Instance | BindingFlags.Public))
+		{
+			Type fieldType = field.FieldType;
+			if (fieldType.IsPrimitive || fieldType.IsEnum || fieldType == typeof(string) || fieldType == typeof(ScriptValue) || typeof(UnityEngine.Object).IsAssignableFrom(fieldType))
+				continue;
+			RemapIds(field.GetValue(obj), map, visited);
+		}
+	}
 
 	public static HashSet<FakeMono> AMERTs = new HashSet<FakeMono> { };
 

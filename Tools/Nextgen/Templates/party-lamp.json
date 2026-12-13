@@ -1,0 +1,63 @@
+{
+  "Title": {
+    "En": "Party lamp: colours that change",
+    "Tr": "Parti lambası: sürekli renk değiştirir"
+  },
+  "Help": {
+    "En": "Put it on a light, or on a group of lights. Their colour runs through the rainbow all the time.",
+    "Tr": "Bir ışığa ya da ışık grubuna koy. Renkleri sürekli gökkuşağında döner."
+  },
+  "Category": {
+    "En": "On an object",
+    "Tr": "Bir objeye"
+  },
+  "Order": 50,
+  "On": "object",
+  "Texts": {
+    "name": {
+      "En": "Party lamp",
+      "Tr": "Parti lambası"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "schematic",
+    "Scripts": [
+      {
+        "Id": "s22",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t21",
+            "Event": "Project.Started",
+            "Blocks": [
+              {
+                "Id": "b20",
+                "Type": "flow.while",
+                "Args": {
+                  "Condition": "true"
+                },
+                "Body": [
+                  {
+                    "Id": "b18",
+                    "Type": "object.light",
+                    "Args": {
+                      "Color": "hue(time * 60)"
+                    }
+                  },
+                  {
+                    "Id": "b19",
+                    "Type": "flow.wait",
+                    "Args": {
+                      "Seconds": "0.2"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
