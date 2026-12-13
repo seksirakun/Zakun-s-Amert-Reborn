@@ -151,7 +151,7 @@
   ],
   "Functions": [
     {
-      "Id": "f179",
+      "Id": "f180",
       "Name": "TakeScrap",
       "Description": "Takes a piece of scrap from the seller and gives its price. 0 means it is not scrap.",
       "Inputs": [
@@ -272,7 +272,7 @@
       ]
     },
     {
-      "Id": "f180",
+      "Id": "f181",
       "Name": "StartShift",
       "Description": "Turns everyone into the crew and takes them to the ship.",
       "Blocks": [
@@ -404,7 +404,7 @@
       ]
     },
     {
-      "Id": "f181",
+      "Id": "f182",
       "Name": "GatherCrew",
       "Description": "Gives every crew member who lacks it the scavenger role: the dead, late joiners and anyone a respawn wave took.",
       "Blocks": [
@@ -438,7 +438,7 @@
       ]
     },
     {
-      "Id": "f182",
+      "Id": "f183",
       "Name": "StartDay",
       "Description": "Scatters scrap, releases The Hollow and sends the crew down.",
       "Blocks": [
@@ -734,7 +734,7 @@
       ]
     },
     {
-      "Id": "f183",
+      "Id": "f184",
       "Name": "CleanUpDay",
       "Description": "Takes away the scrap, the dropped ship tools and The Hollow.",
       "Blocks": [
@@ -805,7 +805,7 @@
       ]
     },
     {
-      "Id": "f184",
+      "Id": "f185",
       "Name": "EndDay",
       "Description": "Leaves behind whoever is not on the ship and checks the quota.",
       "Blocks": [
@@ -976,7 +976,7 @@
       ]
     },
     {
-      "Id": "f185",
+      "Id": "f186",
       "Name": "GameOver",
       "Description": "Ends the shift and gives the server back.",
       "Blocks": [
@@ -1047,13 +1047,20 @@
         },
         {
           "Id": "b104",
-          "Type": "customrole.remove",
+          "Type": "inventory.takeall",
           "Args": {
             "Players": "crew"
           }
         },
         {
           "Id": "b105",
+          "Type": "customrole.remove",
+          "Args": {
+            "Players": "crew"
+          }
+        },
+        {
+          "Id": "b106",
           "Type": "player.setrole",
           "Args": {
             "Players": "crew",
@@ -1061,14 +1068,14 @@
           }
         },
         {
-          "Id": "b106",
+          "Id": "b107",
           "Type": "list.clear",
           "Args": {
             "List": "crew"
           }
         },
         {
-          "Id": "b107",
+          "Id": "b108",
           "Type": "waves.allow",
           "Args": {
             "Wave": "all",
@@ -1076,14 +1083,14 @@
           }
         },
         {
-          "Id": "b108",
+          "Id": "b109",
           "Type": "round.lock",
           "Args": {
             "Locked": "false"
           }
         },
         {
-          "Id": "b109",
+          "Id": "b110",
           "Type": "decontamination.allow",
           "Args": {}
         }
@@ -1451,39 +1458,39 @@
   ],
   "Scripts": [
     {
-      "Id": "s147",
+      "Id": "s148",
       "Name": "Commands",
       "Triggers": [
         {
-          "Id": "t144",
+          "Id": "t145",
           "Event": "Command.Used",
           "Args": {
             "Command": "shift"
           },
           "Blocks": [
             {
-              "Id": "b141",
+              "Id": "b142",
               "Type": "flow.switch",
               "Args": {
                 "Value": "action"
               },
               "Body": [
                 {
-                  "Id": "b135",
+                  "Id": "b136",
                   "Type": "flow.case",
                   "Args": {
                     "Value": "\"start\""
                   },
                   "Body": [
                     {
-                      "Id": "b127",
+                      "Id": "b128",
                       "Type": "flow.if",
                       "Args": {
                         "Condition": "inLobby"
                       },
                       "Body": [
                         {
-                          "Id": "b125",
+                          "Id": "b126",
                           "Type": "command.reply",
                           "Args": {
                             "Text": "Start the round first.",
@@ -1491,21 +1498,21 @@
                           }
                         },
                         {
-                          "Id": "b126",
+                          "Id": "b127",
                           "Type": "flow.stop",
                           "Args": {}
                         }
                       ]
                     },
                     {
-                      "Id": "b130",
+                      "Id": "b131",
                       "Type": "flow.if",
                       "Args": {
                         "Condition": "count(everyone) == 0"
                       },
                       "Body": [
                         {
-                          "Id": "b128",
+                          "Id": "b129",
                           "Type": "command.reply",
                           "Args": {
                             "Text": "There is nobody to send down.",
@@ -1513,28 +1520,28 @@
                           }
                         },
                         {
-                          "Id": "b129",
+                          "Id": "b130",
                           "Type": "flow.stop",
                           "Args": {}
                         }
                       ]
                     },
                     {
-                      "Id": "b134",
+                      "Id": "b135",
                       "Type": "flow.if",
                       "Args": {
                         "Condition": "shiftState == \"off\""
                       },
                       "Body": [
                         {
-                          "Id": "b131",
+                          "Id": "b132",
                           "Type": "command.reply",
                           "Args": {
                             "Text": "The shift is starting."
                           }
                         },
                         {
-                          "Id": "b132",
+                          "Id": "b133",
                           "Type": "flow.call",
                           "Args": {
                             "Function": "StartShift"
@@ -1543,7 +1550,7 @@
                       ],
                       "Else": [
                         {
-                          "Id": "b133",
+                          "Id": "b134",
                           "Type": "command.reply",
                           "Args": {
                             "Text": "A shift is already running.",
@@ -1555,28 +1562,28 @@
                   ]
                 },
                 {
-                  "Id": "b140",
+                  "Id": "b141",
                   "Type": "flow.case",
                   "Args": {
                     "Value": "\"stop\""
                   },
                   "Body": [
                     {
-                      "Id": "b139",
+                      "Id": "b140",
                       "Type": "flow.if",
                       "Args": {
                         "Condition": "shiftState != \"off\""
                       },
                       "Body": [
                         {
-                          "Id": "b136",
+                          "Id": "b137",
                           "Type": "command.reply",
                           "Args": {
                             "Text": "The shift is over."
                           }
                         },
                         {
-                          "Id": "b137",
+                          "Id": "b138",
                           "Type": "flow.call",
                           "Args": {
                             "Function": "GameOver"
@@ -1585,7 +1592,7 @@
                       ],
                       "Else": [
                         {
-                          "Id": "b138",
+                          "Id": "b139",
                           "Type": "command.reply",
                           "Args": {
                             "Text": "No shift is running.",
@@ -1599,14 +1606,14 @@
               ]
             },
             {
-              "Id": "b143",
+              "Id": "b144",
               "Type": "flow.if",
               "Args": {
                 "Condition": "action != \"start\" && action != \"stop\""
               },
               "Body": [
                 {
-                  "Id": "b142",
+                  "Id": "b143",
                   "Type": "command.reply",
                   "Args": {
                     "Text": "Use: shift start, shift stop. State: {shiftState}, day {shiftDay}, quota {shiftSold}/{shiftQuota}."
@@ -1617,14 +1624,14 @@
           ]
         },
         {
-          "Id": "t146",
+          "Id": "t147",
           "Event": "Command.Used",
           "Args": {
             "Command": "scrap"
           },
           "Blocks": [
             {
-              "Id": "b145",
+              "Id": "b146",
               "Type": "command.reply",
               "Args": {
                 "Text": "Day {shiftDay}, sold {shiftSold} of {shiftQuota}, {clock(shiftTime)} left. Server record: day {bestDay}."
@@ -1635,18 +1642,18 @@
       ]
     },
     {
-      "Id": "s159",
+      "Id": "s160",
       "Name": "Ship controls",
       "Triggers": [
         {
-          "Id": "t149",
+          "Id": "t150",
           "Event": "Signal.Received",
           "Args": {
             "Name": "Shift.StartDay"
           },
           "Blocks": [
             {
-              "Id": "b148",
+              "Id": "b149",
               "Type": "flow.call",
               "Args": {
                 "Function": "StartDay"
@@ -1655,14 +1662,14 @@
           ]
         },
         {
-          "Id": "t151",
+          "Id": "t152",
           "Event": "Signal.Received",
           "Args": {
             "Name": "Shift.EndDay"
           },
           "Blocks": [
             {
-              "Id": "b150",
+              "Id": "b151",
               "Type": "flow.call",
               "Args": {
                 "Function": "EndDay"
@@ -1671,14 +1678,14 @@
           ]
         },
         {
-          "Id": "t158",
+          "Id": "t159",
           "Event": "Signal.Received",
           "Args": {
             "Name": "Shift.Sell"
           },
           "Blocks": [
             {
-              "Id": "b152",
+              "Id": "b153",
               "Type": "var.set",
               "Args": {
                 "Target": "held",
@@ -1686,7 +1693,7 @@
               }
             },
             {
-              "Id": "b153",
+              "Id": "b154",
               "Type": "flow.call",
               "Args": {
                 "Function": "TakeScrap",
@@ -1696,14 +1703,14 @@
               "Store": "price"
             },
             {
-              "Id": "b157",
+              "Id": "b158",
               "Type": "flow.if",
               "Args": {
                 "Condition": "price > 0 && shiftState != \"off\""
               },
               "Body": [
                 {
-                  "Id": "b154",
+                  "Id": "b155",
                   "Type": "var.add",
                   "Args": {
                     "Target": "shiftSold",
@@ -1711,7 +1718,7 @@
                   }
                 },
                 {
-                  "Id": "b155",
+                  "Id": "b156",
                   "Type": "screen.broadcast",
                   "Args": {
                     "Players": "playersWithCustomRole(\"scavenger\")",
@@ -1722,7 +1729,7 @@
               ],
               "Else": [
                 {
-                  "Id": "b156",
+                  "Id": "b157",
                   "Type": "screen.hint",
                   "Args": {
                     "Players": "player",
@@ -1737,25 +1744,25 @@
       ]
     },
     {
-      "Id": "s169",
+      "Id": "s170",
       "Name": "Day clock",
       "Triggers": [
         {
-          "Id": "t168",
+          "Id": "t169",
           "Event": "Timer.Every",
           "Args": {
             "Seconds": "1"
           },
           "Blocks": [
             {
-              "Id": "b165",
+              "Id": "b166",
               "Type": "flow.if",
               "Args": {
                 "Condition": "shiftState == \"day\""
               },
               "Body": [
                 {
-                  "Id": "b160",
+                  "Id": "b161",
                   "Type": "var.add",
                   "Args": {
                     "Target": "shiftTime",
@@ -1763,14 +1770,14 @@
                   }
                 },
                 {
-                  "Id": "b162",
+                  "Id": "b163",
                   "Type": "flow.if",
                   "Args": {
                     "Condition": "shiftTime == 60"
                   },
                   "Body": [
                     {
-                      "Id": "b161",
+                      "Id": "b162",
                       "Type": "screen.broadcast",
                       "Args": {
                         "Players": "playersWithCustomRole(\"scavenger\")",
@@ -1781,14 +1788,14 @@
                   ]
                 },
                 {
-                  "Id": "b164",
+                  "Id": "b165",
                   "Type": "flow.if",
                   "Args": {
                     "Condition": "shiftTime <= 0 || count(playersWithCustomRole(\"scavenger\")) == 0"
                   },
                   "Body": [
                     {
-                      "Id": "b163",
+                      "Id": "b164",
                       "Type": "flow.call",
                       "Args": {
                         "Function": "EndDay"
@@ -1799,14 +1806,14 @@
               ]
             },
             {
-              "Id": "b167",
+              "Id": "b168",
               "Type": "flow.if",
               "Args": {
                 "Condition": "shiftState == \"ship\" && count(playersWithCustomRole(\"scavenger\")) == 0"
               },
               "Body": [
                 {
-                  "Id": "b166",
+                  "Id": "b167",
                   "Type": "flow.call",
                   "Args": {
                     "Function": "GameOver"
@@ -1819,25 +1826,25 @@
       ]
     },
     {
-      "Id": "s171",
+      "Id": "s172",
       "Name": "The Hollow",
       "Triggers": [
         {
-          "Id": "t170",
+          "Id": "t171",
           "Event": "Timer.Every",
           "Args": {
             "Seconds": "0.5"
           },
           "Blocks": [
             {
-              "Id": "b124",
+              "Id": "b125",
               "Type": "flow.if",
               "Args": {
                 "Condition": "shiftState == \"day\" && npc(\"hollow\") != nothing"
               },
               "Body": [
                 {
-                  "Id": "b110",
+                  "Id": "b111",
                   "Type": "var.set",
                   "Args": {
                     "Target": "prey",
@@ -1845,21 +1852,21 @@
                   }
                 },
                 {
-                  "Id": "b123",
+                  "Id": "b124",
                   "Type": "flow.if",
                   "Args": {
                     "Condition": "prey != nothing && distance(prey.Position, npc(\"hollow\").Position) <= ChaseRange"
                   },
                   "Body": [
                     {
-                      "Id": "b114",
+                      "Id": "b115",
                       "Type": "flow.if",
                       "Args": {
                         "Condition": "distance(prey.Position, npc(\"hollow\").Position) <= 1.8"
                       },
                       "Body": [
                         {
-                          "Id": "b113",
+                          "Id": "b114",
                           "Type": "flow.cooldown",
                           "Args": {
                             "Seconds": "2",
@@ -1867,7 +1874,7 @@
                           },
                           "Body": [
                             {
-                              "Id": "b111",
+                              "Id": "b112",
                               "Type": "player.damage",
                               "Args": {
                                 "Players": "prey",
@@ -1876,7 +1883,7 @@
                               }
                             },
                             {
-                              "Id": "b112",
+                              "Id": "b113",
                               "Type": "screen.hint",
                               "Args": {
                                 "Players": "prey",
@@ -1889,14 +1896,14 @@
                       ]
                     },
                     {
-                      "Id": "b116",
+                      "Id": "b117",
                       "Type": "flow.if",
                       "Args": {
                         "Condition": "hunting == false"
                       },
                       "Body": [
                         {
-                          "Id": "b115",
+                          "Id": "b116",
                           "Type": "screen.hint",
                           "Args": {
                             "Players": "prey",
@@ -1907,7 +1914,7 @@
                       ]
                     },
                     {
-                      "Id": "b117",
+                      "Id": "b118",
                       "Type": "var.set",
                       "Args": {
                         "Target": "hunting",
@@ -1915,7 +1922,7 @@
                       }
                     },
                     {
-                      "Id": "b118",
+                      "Id": "b119",
                       "Type": "npc.follow",
                       "Args": {
                         "Npc": "npc(\"hollow\")",
@@ -1926,14 +1933,14 @@
                   ],
                   "Else": [
                     {
-                      "Id": "b122",
+                      "Id": "b123",
                       "Type": "flow.if",
                       "Args": {
                         "Condition": "hunting"
                       },
                       "Body": [
                         {
-                          "Id": "b119",
+                          "Id": "b120",
                           "Type": "var.set",
                           "Args": {
                             "Target": "hunting",
@@ -1941,14 +1948,14 @@
                           }
                         },
                         {
-                          "Id": "b120",
+                          "Id": "b121",
                           "Type": "npc.stop",
                           "Args": {
                             "Npc": "npc(\"hollow\")"
                           }
                         },
                         {
-                          "Id": "b121",
+                          "Id": "b122",
                           "Type": "npc.wander",
                           "Args": {
                             "Npc": "npc(\"hollow\")",
@@ -1966,16 +1973,16 @@
       ]
     },
     {
-      "Id": "s178",
+      "Id": "s179",
       "Name": "Joining and leaving",
       "Triggers": [
         {
-          "Id": "t173",
+          "Id": "t174",
           "Event": "Player.Left",
           "Args": {},
           "Blocks": [
             {
-              "Id": "b172",
+              "Id": "b173",
               "Type": "list.remove",
               "Args": {
                 "List": "crew",
@@ -1985,19 +1992,19 @@
           ]
         },
         {
-          "Id": "t177",
+          "Id": "t178",
           "Event": "Player.Joined",
           "Args": {},
           "Blocks": [
             {
-              "Id": "b176",
+              "Id": "b177",
               "Type": "flow.if",
               "Args": {
                 "Condition": "shiftState != \"off\""
               },
               "Body": [
                 {
-                  "Id": "b174",
+                  "Id": "b175",
                   "Type": "list.add",
                   "Args": {
                     "List": "crew",
@@ -2006,7 +2013,7 @@
                   }
                 },
                 {
-                  "Id": "b175",
+                  "Id": "b176",
                   "Type": "screen.hint",
                   "Args": {
                     "Players": "player",

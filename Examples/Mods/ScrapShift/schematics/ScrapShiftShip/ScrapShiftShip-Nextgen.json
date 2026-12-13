@@ -57,18 +57,18 @@
   ],
   "Scripts": [
     {
-      "Id": "s188",
+      "Id": "s189",
       "Name": "Arrivals",
       "Triggers": [
         {
-          "Id": "t187",
+          "Id": "t188",
           "Event": "Signal.Received",
           "Args": {
             "Name": "Shift.ToShip"
           },
           "Blocks": [
             {
-              "Id": "b186",
+              "Id": "b187",
               "Type": "player.teleportpoint",
               "Args": {
                 "Players": "player",
@@ -80,35 +80,35 @@
       ]
     },
     {
-      "Id": "s199",
+      "Id": "s200",
       "Name": "Lever",
       "Object": {
         "Path": "Lever"
       },
       "Triggers": [
         {
-          "Id": "t198",
+          "Id": "t199",
           "Event": "Object.Used",
           "Args": {
             "HoldSeconds": "1.5"
           },
           "Blocks": [
             {
-              "Id": "b197",
+              "Id": "b198",
               "Type": "flow.switch",
               "Args": {
                 "Value": "shiftState"
               },
               "Body": [
                 {
-                  "Id": "b190",
+                  "Id": "b191",
                   "Type": "flow.case",
                   "Args": {
                     "Value": "\"ship\""
                   },
                   "Body": [
                     {
-                      "Id": "b189",
+                      "Id": "b190",
                       "Type": "signal.send",
                       "Args": {
                         "Name": "Shift.StartDay"
@@ -117,21 +117,21 @@
                   ]
                 },
                 {
-                  "Id": "b194",
+                  "Id": "b195",
                   "Type": "flow.case",
                   "Args": {
                     "Value": "\"day\""
                   },
                   "Body": [
                     {
-                      "Id": "b193",
+                      "Id": "b194",
                       "Type": "flow.if",
                       "Args": {
                         "Condition": "shiftSold >= shiftQuota"
                       },
                       "Body": [
                         {
-                          "Id": "b191",
+                          "Id": "b192",
                           "Type": "signal.send",
                           "Args": {
                             "Name": "Shift.EndDay"
@@ -140,7 +140,7 @@
                       ],
                       "Else": [
                         {
-                          "Id": "b192",
+                          "Id": "b193",
                           "Type": "screen.hint",
                           "Args": {
                             "Players": "player",
@@ -153,14 +153,14 @@
                   ]
                 },
                 {
-                  "Id": "b196",
+                  "Id": "b197",
                   "Type": "flow.case",
                   "Args": {
                     "Value": "\"off\""
                   },
                   "Body": [
                     {
-                      "Id": "b195",
+                      "Id": "b196",
                       "Type": "screen.hint",
                       "Args": {
                         "Players": "player",
@@ -177,19 +177,19 @@
       ]
     },
     {
-      "Id": "s202",
+      "Id": "s203",
       "Name": "Sell hatch",
       "Object": {
         "Path": "Hatch"
       },
       "Triggers": [
         {
-          "Id": "t201",
+          "Id": "t202",
           "Event": "Object.Used",
           "Args": {},
           "Blocks": [
             {
-              "Id": "b200",
+              "Id": "b201",
               "Type": "signal.send",
               "Args": {
                 "Name": "Shift.Sell",
@@ -201,14 +201,14 @@
       ]
     },
     {
-      "Id": "s211",
+      "Id": "s212",
       "Name": "Screen",
       "Object": {
         "Path": "Screen"
       },
       "Triggers": [
         {
-          "Id": "t210",
+          "Id": "t211",
           "Event": "Timer.Every",
           "Args": {
             "Seconds": "1",
@@ -216,21 +216,21 @@
           },
           "Blocks": [
             {
-              "Id": "b209",
+              "Id": "b210",
               "Type": "flow.switch",
               "Args": {
                 "Value": "shiftState"
               },
               "Body": [
                 {
-                  "Id": "b204",
+                  "Id": "b205",
                   "Type": "flow.case",
                   "Args": {
                     "Value": "\"off\""
                   },
                   "Body": [
                     {
-                      "Id": "b203",
+                      "Id": "b204",
                       "Type": "object.settext",
                       "Args": {
                         "Text": "<color=#FFB000><b>SCRAP SHIFT</b></color>\nWaiting for a shift"
@@ -239,14 +239,14 @@
                   ]
                 },
                 {
-                  "Id": "b206",
+                  "Id": "b207",
                   "Type": "flow.case",
                   "Args": {
                     "Value": "\"ship\""
                   },
                   "Body": [
                     {
-                      "Id": "b205",
+                      "Id": "b206",
                       "Type": "object.settext",
                       "Args": {
                         "Text": "<color=#FFB000><b>DAY {shiftDay}</b></color>\nQuota {shiftQuota}\nPull the lever"
@@ -255,14 +255,14 @@
                   ]
                 },
                 {
-                  "Id": "b208",
+                  "Id": "b209",
                   "Type": "flow.case",
                   "Args": {
                     "Value": "\"day\""
                   },
                   "Body": [
                     {
-                      "Id": "b207",
+                      "Id": "b208",
                       "Type": "object.settext",
                       "Args": {
                         "Text": "<color=#FFB000><b>DAY {shiftDay}</b></color>\nSold {shiftSold} / {shiftQuota}\nLeaving in {clock(shiftTime)}"

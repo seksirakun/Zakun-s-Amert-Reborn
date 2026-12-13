@@ -29,18 +29,18 @@
   ],
   "Scripts": [
     {
-      "Id": "s214",
+      "Id": "s215",
       "Name": "Arrivals",
       "Triggers": [
         {
-          "Id": "t213",
+          "Id": "t214",
           "Event": "Signal.Received",
           "Args": {
             "Name": "Shift.ToBeacon"
           },
           "Blocks": [
             {
-              "Id": "b212",
+              "Id": "b213",
               "Type": "player.teleportpoint",
               "Args": {
                 "Players": "player",
@@ -52,28 +52,28 @@
       ]
     },
     {
-      "Id": "s219",
+      "Id": "s220",
       "Name": "Beam up",
       "Object": {
         "Path": "Button"
       },
       "Triggers": [
         {
-          "Id": "t218",
+          "Id": "t219",
           "Event": "Object.Used",
           "Args": {
             "HoldSeconds": "1"
           },
           "Blocks": [
             {
-              "Id": "b217",
+              "Id": "b218",
               "Type": "flow.if",
               "Args": {
                 "Condition": "shiftState == \"day\""
               },
               "Body": [
                 {
-                  "Id": "b215",
+                  "Id": "b216",
                   "Type": "signal.send",
                   "Args": {
                     "Name": "Shift.ToShip",
@@ -83,7 +83,7 @@
               ],
               "Else": [
                 {
-                  "Id": "b216",
+                  "Id": "b217",
                   "Type": "screen.hint",
                   "Args": {
                     "Players": "player",
