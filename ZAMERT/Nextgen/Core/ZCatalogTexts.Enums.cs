@@ -108,11 +108,6 @@ namespace ZamertNext
                 "SpecialWeapon|Special weapons|Özel silahlar",
                 "Ammo|Ammo|Mermiler",
                 "Armor|Body armor|Zırhlar");
-            Labels("ItemTierFlags",
-                "Common|Common|Yaygın",
-                "MilitaryGrade|Military grade|Askeri sınıf",
-                "Rare|Rare|Nadir",
-                "ExtraRare|Extra rare|Çok nadir");
             Labels("ItemAddReason",
                 "Undefined|Unknown reason|Bilinmeyen sebep",
                 "PickedUp|Picked up from the ground|Yerden alındı",
@@ -167,11 +162,7 @@ namespace ZamertNext
                 "KilledPlayer|Killed a player|Bir oyuncuyu öldürdü",
                 "NewPlayerFullResync|Full update for a new player|Yeni oyuncu için tam güncelleme");
             Labels("RadioRangeLevel",
-                "RadioDisabled|Off|Kapalı",
-                "LowRange|Short range|Kısa menzil",
-                "MediumRange|Medium range|Orta menzil",
-                "HighRange|Long range|Uzun menzil",
-                "UltraRange|Ultra range|Ultra menzil");
+                "RadioDisabled|Off|Kapalı");
             Labels("MicroHidPhase",
                 "Standby|Waiting|Bekliyor",
                 "WindingUp|Winding up|Isınıyor",

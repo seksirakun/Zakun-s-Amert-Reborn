@@ -298,8 +298,8 @@ namespace ZamertNext.Features
         internal void CheckReachable(Vector3 position)
         {
             if (new RelativePosition(position).OutOfRange)
-                ZLog.Problem(Project, Place, ZText.Pick("This place is too far from the facility to show or walk a character there. Add a Waypoint (ProjectMER) to that area.",
-                    "Bu yer, bir karakteri orada gösterebilmek ya da yürütebilmek için tesise çok uzak. O bölgeye bir Waypoint (ProjectMER) ekle."));
+                ZLog.Problem(Project, Place, ZText.Pick("This place is too far from the facility to show or walk a character there. Add a Waypoint (MER) to that area.",
+                    "Bu yer, bir karakteri orada gösterebilmek ya da yürütebilmek için tesise çok uzak. O bölgeye bir Waypoint (MER) ekle."));
         }
 
         private void Cancel(bool arrived)

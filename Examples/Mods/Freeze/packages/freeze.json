@@ -417,7 +417,7 @@
               "Id": "b39",
               "Type": "combat.explosion",
               "Args": {
-                "Position": "roomNamed(\"Outside\").Position + vec(random(-6, 6), random(104, 107), random(6, 16))",
+                "Position": "roomNamed(\"SzExterior\").Position + vec(random(-6, 6), random(104, 107), random(6, 16))",
                 "Damage": "false"
               }
             },

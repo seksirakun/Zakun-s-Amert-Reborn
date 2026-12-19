@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using LabApi.Features.Wrappers;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using UnityEngine;
 
 namespace ZamertNext

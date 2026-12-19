@@ -2,7 +2,7 @@ using Interactables.Interobjects.DoorUtils;
 using Mirror;
 using System;
 using UnityEngine;
-using PMERDoorType = ProjectMER.Features.Enums.DoorType;
+using MERDoorType = MER.Features.Enums.DoorType;
 
 namespace ZAMERT
 {
@@ -29,7 +29,7 @@ namespace ZAMERT
 
             try
             {
-                PMERDoorType doorType;
+                MERDoorType doorType;
                 if (!WorldSpawn.TryFromAuthoredId(Base.DoorType, out doorType))
                     ZAMERTLogger.Warn("[MapDoor] DoorType " + Base.DoorType + " on " + gameObject.name + " is outside 0-8. Spawning an Entrance door.");
 

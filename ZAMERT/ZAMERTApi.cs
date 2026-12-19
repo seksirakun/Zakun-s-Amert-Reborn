@@ -1,7 +1,7 @@
 using LabApi.Events;
 using LabApi.Features.Wrappers;
 using InventorySystem.Items.Pickups;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,13 +19,31 @@ namespace ZAMERT
         public static event LabEventHandler<InteractableObjectInteractedEventArgs> InteractableObjectInteracted;
 
         internal static void OnHealthObjectTakingDamage(HealthObjectTakingDamageEventArgs ev)
-            => HealthObjectTakingDamage.InvokeEvent(ev);
+            => Raise(HealthObjectTakingDamage, ev);
 
         internal static void OnHealthObjectDied(HealthObjectDiedEventArgs ev)
-            => HealthObjectDied.InvokeEvent(ev);
+            => Raise(HealthObjectDied, ev);
 
         internal static void OnInteractableObjectInteracted(InteractableObjectInteractedEventArgs ev)
-            => InteractableObjectInteracted.InvokeEvent(ev);
+            => Raise(InteractableObjectInteracted, ev);
+
+        private static void Raise<T>(LabEventHandler<T> handlers, T ev) where T : EventArgs
+        {
+            if (handlers == null)
+                return;
+
+            foreach (Delegate handler in handlers.GetInvocationList())
+            {
+                try
+                {
+                    ((LabEventHandler<T>)handler)(ev);
+                }
+                catch (Exception error)
+                {
+                    ZAMERTLogger.Error(error.ToString());
+                }
+            }
+        }
 
         public static IReadOnlyCollection<HealthObject> GetHealthObjects()
             => ScpHealthObjectCombat.HealthObjects;

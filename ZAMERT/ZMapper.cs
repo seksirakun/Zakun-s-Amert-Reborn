@@ -1,5 +1,5 @@
 using HarmonyLib;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,7 +42,7 @@ namespace ZAMERT
 
             TryPatchByReflection(harmony, typeof(SchematicObject), new[] { "Init", "Spawn", "Awake", "Start" });
 
-            TryPatchFullName(harmony, "ProjectMER.Events.Handlers.Schematic", "add_SchematicSpawned");
+            TryPatchFullName(harmony, "MER.Events.Handlers.Schematic", "add_SchematicSpawned");
         }
 
         public static void Prefix(MethodBase __originalMethod)

@@ -10,7 +10,7 @@ using LabApi.Loader.Features.Plugins;
 using Mirror;
 using Newtonsoft.Json;
 using PlayerRoles;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using Respawning;
 using MapGeneration;
 using System;
@@ -1624,8 +1624,8 @@ public class FDropItem : FRandomExecutionModule
             Vector3 position = args.Transform.TransformPoint(DropLocalPosition != null ? DropLocalPosition.GetValue(args, Vector3.zero) : Vector3.zero);
             int serial = CustomItemId != null ? CustomItemId.GetValue(args, 0) : 0;
             int count = Count != null ? Count.GetValue(args, 1) : 1;
-            ItemType type = ItemType != null ? ItemType.GetValue(args, global::ItemType.KeycardJanitor) : global::ItemType.KeycardJanitor;
-            if (serial != 0 && Item.TryGet((ushort)serial, out Item customItem) && customItem != null && customItem.Type != global::ItemType.None)
+            ItemType type = ItemType != null ? ItemType.GetValue(args, InventorySystem.Items.ItemType.KeycardJanitor) : InventorySystem.Items.ItemType.KeycardJanitor;
+            if (serial != 0 && Item.TryGet((ushort)serial, out Item customItem) && customItem != null && customItem.Type != InventorySystem.Items.ItemType.None)
                 type = customItem.Type;
 
             DropItem.SpawnPickup(type, position, args.Transform.rotation, count);

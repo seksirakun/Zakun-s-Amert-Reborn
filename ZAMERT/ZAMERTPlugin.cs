@@ -4,7 +4,7 @@ using LabApi.Events.CustomHandlers;
 using LabApi.Loader.Features.Paths;
 using LabApi.Loader.Features.Plugins;
 using LabApi.Loader.Features.Plugins.Enums;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using RemoteAdmin;
 using System;
 using System.Collections.Generic;
@@ -18,10 +18,10 @@ namespace ZAMERT
     public class ZAMERTPlugin : Plugin<Config>
     {
         public override string Name => "ZAMERT";
-        public override string Description => "Block logic for ProjectMER schematics. Also loads older ZAMERT and AdvancedMERTools schematic files.";
+        public override string Description => "Block logic for MER schematics. Also loads older ZAMERT and AdvancedMERTools schematic files.";
         public override string Author => "seksirakun48";
-        public override Version Version => new Version(3, 0, 0);
-        public override Version RequiredApiVersion => new Version(1, 1, 6);
+        public override Version Version => new Version(4, 0, 0);
+        public override Version RequiredApiVersion => new System.Version(LabApi.Features.LabApiProperties.CompiledVersion);
 
         public static ZAMERTPlugin Singleton { get; private set; }
         public static Config Configs => Singleton.Config;
@@ -91,8 +91,8 @@ namespace ZAMERT
 
             CustomHandlersManager.RegisterEventsHandler(_eventsHandler);
             ServerSpecificSettingsSync.ServerOnSettingValueReceived += _eventsHandler.OnSSInput;
-            ProjectMER.Events.Handlers.Schematic.SchematicSpawned += _eventsHandler.OnSchematicSpawned;
-            ProjectMER.Events.Handlers.Schematic.SchematicDestroyed += _eventsHandler.OnSchematicDestroyed;
+            MER.Events.Handlers.Schematic.SchematicSpawned += _eventsHandler.OnSchematicSpawned;
+            MER.Events.Handlers.Schematic.SchematicDestroyed += _eventsHandler.OnSchematicDestroyed;
             ScpHealthObjectCombat.Register();
 
             if (string.IsNullOrEmpty(Config.AudioFolderPath))
@@ -122,8 +122,8 @@ namespace ZAMERT
             ZamertNext.ZNextgen.Disable();
             CustomHandlersManager.UnregisterEventsHandler(_eventsHandler);
             ServerSpecificSettingsSync.ServerOnSettingValueReceived -= _eventsHandler.OnSSInput;
-            ProjectMER.Events.Handlers.Schematic.SchematicSpawned -= _eventsHandler.OnSchematicSpawned;
-            ProjectMER.Events.Handlers.Schematic.SchematicDestroyed -= _eventsHandler.OnSchematicDestroyed;
+            MER.Events.Handlers.Schematic.SchematicSpawned -= _eventsHandler.OnSchematicSpawned;
+            MER.Events.Handlers.Schematic.SchematicDestroyed -= _eventsHandler.OnSchematicDestroyed;
             ScpHealthObjectCombat.Unregister();
             LuaRuntime.Stop();
 

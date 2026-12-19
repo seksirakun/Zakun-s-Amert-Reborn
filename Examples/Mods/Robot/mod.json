@@ -5,5 +5,5 @@
   "Version": "1.0.0",
   "Author": "ZAMERT",
   "Description": "A robot walks around Light Containment on its own. Press E on it: it greets you and follows you around.",
-  "ZamertVersion": "3.0.0"
+  "ZamertVersion": "4.0.0"
 }

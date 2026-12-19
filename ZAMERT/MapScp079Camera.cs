@@ -1,15 +1,15 @@
 using Mirror;
-using ProjectMER.Features.Serializable;
+using MER.Features.Serializable;
 using System;
 using UnityEngine;
-using PMERCameraType = ProjectMER.Features.Enums.CameraType;
+using MERCameraType = MER.Features.Enums.CameraType;
 
 namespace ZAMERT
 {
     [Serializable]
     public class SCDTO : ZAMERTDTO
     {
-        public int CameraType = (int)PMERCameraType.Lcz;
+        public int CameraType = (int)MERCameraType.Lcz;
         public string Label = "Custom Camera";
     }
 
@@ -28,7 +28,7 @@ namespace ZAMERT
             {
                 SerializableScp079Camera data = new SerializableScp079Camera
                 {
-                    CameraType = (PMERCameraType)Base.CameraType,
+                    CameraType = (MERCameraType)Base.CameraType,
                     Label = Base.Label ?? "Custom Camera",
                 };
 
@@ -46,7 +46,7 @@ namespace ZAMERT
 
                 if (OSchematic != null)
                 {
-                    System.Reflection.FieldInfo blocks = typeof(ProjectMER.Features.Objects.SchematicObject)
+                    System.Reflection.FieldInfo blocks = typeof(MER.Features.Objects.SchematicObject)
                         .GetField("_attachedBlocks", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
                     if (blocks != null && blocks.GetValue(OSchematic) is System.Collections.Generic.List<GameObject> list)
                         list.Add(_cameraObject);

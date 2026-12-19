@@ -85,23 +85,28 @@ namespace ZamertNext
 
     internal sealed class ZLabApiEvent : ZEventSource
     {
-        private readonly EventInfo _event;
+        private readonly FieldInfo _event;
+        private readonly MethodInfo _add;
+        private readonly MethodInfo _remove;
         private readonly Delegate _handler;
 
-        public ZLabApiEvent(ZEventDef definition, EventInfo info, Type arguments)
+        public ZLabApiEvent(ZEventDef definition, FieldInfo info, Type arguments)
         {
             Definition = definition;
             _event = info;
+            Type kind = arguments == null ? typeof(LabEventHandler) : typeof(LabEventHandler<>).MakeGenericType(arguments);
             _handler = arguments == null
                 ? (Delegate)new LabEventHandler(OnPlain)
-                : Delegate.CreateDelegate(info.EventHandlerType, this, typeof(ZLabApiEvent).GetMethod(nameof(OnEvent), BindingFlags.Instance | BindingFlags.NonPublic).MakeGenericMethod(arguments));
+                : Delegate.CreateDelegate(kind, this, typeof(ZLabApiEvent).GetMethod(nameof(OnEvent), BindingFlags.Instance | BindingFlags.NonPublic).MakeGenericMethod(arguments));
+            _add = info.FieldType.GetMethod("op_Addition", new[] { info.FieldType, kind });
+            _remove = info.FieldType.GetMethod("op_Subtraction", new[] { info.FieldType, kind });
         }
 
         public override ZEventDef Definition { get; }
 
-        protected override void Activate() => _event.AddEventHandler(null, _handler);
+        protected override void Activate() => _add.Invoke(null, new object[] { _event.GetValue(null), _handler });
 
-        protected override void Deactivate() => _event.RemoveEventHandler(null, _handler);
+        protected override void Deactivate() => _remove.Invoke(null, new object[] { _event.GetValue(null), _handler });
 
         private void OnPlain() => Dispatch(new ZEventInstance(Definition));
 

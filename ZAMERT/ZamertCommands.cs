@@ -352,7 +352,7 @@ namespace ZAMERT
             if (wanted != null && ZNames.Same(wanted, "all"))
             {
                 int count = ZRoomGuide.WriteAll();
-                call.Line(ZText.Pick(ZText.F("Wrote {0} room guides to {1}", count, ZRoomGuide.Folder), ZText.FTr("{0} oda rehberi yazıldı: {1}", count, ZRoomGuide.Folder)));
+                call.Line(ZText.Pick(ZText.F("Writing {0} room guides to {1}", count, ZRoomGuide.Folder), ZText.FTr("{0} oda rehberi yazılıyor: {1}", count, ZRoomGuide.Folder)));
                 return true;
             }
 

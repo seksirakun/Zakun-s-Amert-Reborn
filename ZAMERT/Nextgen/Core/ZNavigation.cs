@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using LabApi.Features.Wrappers;
 using MapGeneration;
+using MEC;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -25,9 +26,11 @@ namespace ZamertNext
             public NavMeshDataInstance Instance;
             public AsyncOperation Building;
             public int Version;
+            public bool Sampling;
+            public bool Dropped;
             private float _readySince = -1f;
 
-            public bool Ready => Building == null || Building.isDone;
+            public bool Ready => !Sampling && (Building == null || Building.isDone);
 
             public bool Fresh
             {
@@ -43,6 +46,9 @@ namespace ZamertNext
         }
 
         private const float SampleFrom = 2.5f;
+        private const float Cell = 0.5f;
+        private const float ClosedSize = 60f;
+        private const double SampleMilliseconds = 4d;
         private const float SampleTo = 3f;
         private const float MaxArea = 320f;
 
@@ -66,7 +72,8 @@ namespace ZamertNext
 
         private static void Remove(Area area)
         {
-            if (!area.Ready)
+            area.Dropped = true;
+            if (area.Building != null && !area.Building.isDone)
                 NavMeshBuilder.Cancel(area.Data);
             if (area.Instance.valid)
                 area.Instance.Remove();
@@ -177,14 +184,23 @@ namespace ZamertNext
                 {
                     float low = bounds.min.y - 40f;
                     float high = bounds.max.y + 40f;
-                    foreach (Collider collider in start.GameObject.GetComponentsInChildren<Collider>())
-                        if (!collider.isTrigger && (Skipped & 1 << collider.gameObject.layer) == 0 && collider.bounds.size.y < 40f)
-                            bounds.Encapsulate(collider.bounds);
+                    foreach (Room part in Room.List.Where(x => x != null && !x.IsDestroyed && x.Zone == FacilityZone.Surface))
+                        foreach (Collider collider in part.GameObject.GetComponentsInChildren<Collider>())
+                            if (!collider.isTrigger && (Skipped & 1 << collider.gameObject.layer) == 0 && collider.bounds.size.y < 40f)
+                                bounds.Encapsulate(collider.bounds);
+                    Vector3 middle = (from + to) * 0.5f;
+                    float half = MaxArea * 0.5f;
                     Vector3 min = bounds.min;
                     Vector3 max = bounds.max;
+                    min.x = Mathf.Max(min.x, middle.x - half);
+                    max.x = Mathf.Min(max.x, middle.x + half);
+                    min.z = Mathf.Max(min.z, middle.z - half);
+                    max.z = Mathf.Min(max.z, middle.z + half);
                     min.y = Mathf.Max(min.y, low);
                     max.y = Mathf.Min(max.y, high);
                     bounds.SetMinMax(min, max);
+                    bounds.Encapsulate(from);
+                    bounds.Encapsulate(to);
                 }
 
                 return bounds;
@@ -199,11 +215,13 @@ namespace ZamertNext
         private static Area Build(Bounds bounds)
         {
             List<NavMeshBuildSource> sources = new List<NavMeshBuildSource>();
+            bool closed = false;
             foreach (Collider collider in Physics.OverlapBox(bounds.center, bounds.extents, Quaternion.identity, ~Skipped, QueryTriggerInteraction.Ignore))
             {
                 if (collider == null || !collider.enabled || collider.attachedRigidbody != null && !collider.attachedRigidbody.isKinematic)
                     continue;
 
+                closed |= Closed(collider);
                 switch (collider)
                 {
                     case BoxCollider box:
@@ -231,8 +249,96 @@ namespace ZamertNext
 
             Area area = new Area { Bounds = bounds, Version = _version, Data = new NavMeshData(settings.agentTypeID) };
             area.Instance = NavMesh.AddNavMeshData(area.Data);
+            if (closed)
+            {
+                area.Sampling = true;
+                Timing.RunCoroutine(SampleFloor(area, sources, settings, bounds));
+                return area;
+            }
+
             area.Building = NavMeshBuilder.UpdateNavMeshDataAsync(area.Data, settings, sources, bounds);
             return area;
+        }
+
+        private static bool Closed(Collider collider) => collider is MeshCollider mesh && mesh.sharedMesh != null && !mesh.sharedMesh.isReadable
+            && Mathf.Max(mesh.bounds.size.x, mesh.bounds.size.z) > ClosedSize;
+
+        private static IEnumerator<float> SampleFloor(Area area, List<NavMeshBuildSource> sources, NavMeshBuildSettings settings, Bounds bounds)
+        {
+            System.Diagnostics.Stopwatch watch = System.Diagnostics.Stopwatch.StartNew();
+            int mask = ~Skipped;
+            int columns = Mathf.CeilToInt(bounds.size.x / Cell);
+            int rows = Mathf.CeilToInt(bounds.size.z / Cell);
+            List<Strip> open = new List<Strip>();
+            for (int row = 0; row < rows; row++)
+            {
+                float z = bounds.min.z + (row + 0.5f) * Cell;
+                open.Clear();
+                for (int column = 0; column < columns; column++)
+                {
+                    float x = bounds.min.x + (column + 0.5f) * Cell;
+                    float top = bounds.max.y;
+                    for (int level = 0; level < 5 && top > bounds.min.y; level++)
+                    {
+                        if (!Physics.Raycast(new Vector3(x, top, z), Vector3.down, out RaycastHit hit, top - bounds.min.y, mask, QueryTriggerInteraction.Ignore))
+                            break;
+
+                        top = hit.point.y - 0.3f;
+                        if (hit.normal.y < 0.65f || !Closed(hit.collider)
+                            || Physics.CheckCapsule(hit.point + Vector3.up * 0.65f, hit.point + Vector3.up * 1.5f, 0.28f, mask, QueryTriggerInteraction.Ignore))
+                            continue;
+
+                        int at = open.FindIndex(o => o.Last == column - 1 && Mathf.Abs(o.Height - hit.point.y) < 0.06f);
+                        if (at < 0)
+                        {
+                            open.Add(new Strip { First = column, Last = column, Height = hit.point.y });
+                            continue;
+                        }
+
+                        Strip grown = open[at];
+                        grown.Last = column;
+                        open[at] = grown;
+                    }
+
+                    for (int i = open.Count - 1; i >= 0; i--)
+                        if (open[i].Last < column)
+                        {
+                            sources.Add(open[i].Source(bounds.min.x, z));
+                            open.RemoveAt(i);
+                        }
+
+                    if (watch.Elapsed.TotalMilliseconds > SampleMilliseconds)
+                    {
+                        yield return Timing.WaitForOneFrame;
+                        if (area.Dropped)
+                            yield break;
+                        watch.Restart();
+                    }
+                }
+
+                foreach (Strip strip in open)
+                    sources.Add(strip.Source(bounds.min.x, z));
+            }
+
+            if (area.Dropped)
+                yield break;
+
+            area.Building = NavMeshBuilder.UpdateNavMeshDataAsync(area.Data, settings, sources, bounds);
+            area.Sampling = false;
+        }
+
+        private struct Strip
+        {
+            public int First;
+            public int Last;
+            public float Height;
+
+            public NavMeshBuildSource Source(float left, float z) => new NavMeshBuildSource
+            {
+                shape = NavMeshBuildSourceShape.Box,
+                size = new Vector3((Last - First + 1) * Cell, 0.1f, Cell),
+                transform = Matrix4x4.Translate(new Vector3(left + (First + Last + 1) * 0.5f * Cell, Height - 0.05f, z)),
+            };
         }
     }
 }

@@ -427,8 +427,8 @@ namespace ZamertNext.Editor
             if (!own && !exported.IsSame(node))
             {
                 Note(built, from, place, ZSeverity.Error,
-                    ZText.F("'{0}' is switched off or is not a MER block, so ProjectMER leaves it out and '{1}' would be used instead. Pick another object.", target.name, exported.Name),
-                    ZText.FTr("'{0}' kapalı ya da MER bloğu değil, ProjectMER onu dışarıda bırakır ve yerine '{1}' kullanılır. Başka bir obje seç.", target.name, exported.Name));
+                    ZText.F("'{0}' is switched off or is not a MER block, so MER leaves it out and '{1}' would be used instead. Pick another object.", target.name, exported.Name),
+                    ZText.FTr("'{0}' kapalı ya da MER bloğu değil, MER onu dışarıda bırakır ve yerine '{1}' kullanılır. Başka bir obje seç.", target.name, exported.Name));
             }
 
             ZObjectRef reference = ZScenePaths.Reference(rootNode, exported);

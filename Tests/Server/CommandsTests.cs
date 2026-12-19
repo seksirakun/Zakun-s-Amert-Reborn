@@ -13,8 +13,8 @@ using LabApi.Features.Wrappers;
 using MEC;
 using Mirror;
 using PlayerRoles;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using RemoteAdmin;
 using UnityEngine;
 using UserSettings.ServerSpecific;
@@ -532,7 +532,7 @@ namespace ZamertNext.ServerTests
         private static IEnumerator<float> CopiesSteps(Test t)
         {
             const string name = "ZTestCopies";
-            string folder = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, name);
+            string folder = Path.Combine(MER.MER.SchematicsDir, name);
             Directory.CreateDirectory(folder);
             try
             {

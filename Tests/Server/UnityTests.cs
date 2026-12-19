@@ -5,8 +5,8 @@ using System.Linq;
 using LabApi.Features.Wrappers;
 using MEC;
 using Newtonsoft.Json;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using UnityEngine;
 using ZamertNext.Editor;
 using ZamertNext.Features;
@@ -98,7 +98,7 @@ namespace ZamertNext.ServerTests
 
         private static SchematicObject Load(Test t, Scene scene, ZBuiltProject built, Vector3 at, Vector3 rotation)
         {
-            string folder = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, MapName);
+            string folder = Path.Combine(MER.MER.SchematicsDir, MapName);
             Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder, MapName + ".json"), scene.Compile());
             File.WriteAllText(Path.Combine(folder, MapName + ZBundle.SchematicSuffix), built.Bundle.ToJson());
@@ -139,7 +139,7 @@ namespace ZamertNext.ServerTests
             {
                 x.Data.Id = id;
                 x.Data.Name = "Unity Mod";
-                x.Data.Spawns.Add(new ZModSpawnDef { Schematic = box, Room = "Outside", Position = new ZVec(0f, 60f, 0f) });
+                x.Data.Spawns.Add(new ZModSpawnDef { Schematic = box, Room = "SzExterior", Position = new ZVec(0f, 60f, 0f) });
                 x.Sounds.Add(clip);
             });
 
@@ -181,7 +181,7 @@ namespace ZamertNext.ServerTests
 
             yield return Timing.WaitForSeconds(0.5f);
             t.True(ZMods.Find(id) == null, "removing the file removes the mod");
-            t.True(!Directory.Exists(Path.Combine(ProjectMER.ProjectMER.SchematicsDir, box)), "and its schematic");
+            t.True(!Directory.Exists(Path.Combine(MER.MER.SchematicsDir, box)), "and its schematic");
         }
 
         [ZTest("unity.guide")]
@@ -214,6 +214,37 @@ namespace ZamertNext.ServerTests
             t.True(spawn.Scale == null, "at its normal size");
             File.Delete(file);
             yield break;
+        }
+
+        [ZTest("unity.guidemesh")]
+        public static IEnumerator<float> GuideMesh(Test t)
+        {
+            MeshCollider hidden = Room.List.Where(x => x != null && !x.IsDestroyed).SelectMany(x => x.GameObject.GetComponentsInChildren<MeshCollider>())
+                .Where(x => x.enabled && !x.isTrigger && x.sharedMesh != null && !x.sharedMesh.isReadable)
+                .OrderByDescending(x => x.bounds.size.x * x.bounds.size.z).FirstOrDefault();
+            t.True(hidden != null, "the game has a large mesh that cannot be read");
+            if (hidden == null)
+                yield break;
+
+            t.True(ZRoomGuide.Sample(hidden, out Vector3[] points, out int[] triangles), "its shape is found with rays");
+            t.True(triangles.Length >= 300, "as many small faces, not one box: " + triangles.Length / 3);
+
+            Bounds bounds = hidden.bounds;
+            bounds.Expand(1.5f);
+            t.True(points.All(x => bounds.Contains(x)), "all of them inside the mesh");
+
+            int tried = 0, on = 0;
+            for (int i = 0; i + 5 < triangles.Length; i += 6 * 7)
+            {
+                Vector3 a = points[triangles[i]], b = points[triangles[i + 1]], c = points[triangles[i + 2]], d = points[triangles[i + 5]];
+                Vector3 normal = Vector3.Cross(b - a, c - a).normalized;
+                Vector3 middle = (a + b + c + d) / 4f;
+                tried++;
+                if (Physics.RaycastAll(middle + normal * 0.2f, -normal, 0.4f).Any(x => x.collider == hidden))
+                    on++;
+            }
+
+            t.True(tried > 0 && on >= tried * 3 / 4, "and they lie on the mesh, facing out of it: " + on + " of " + tried);
         }
 
         [ZTest("unity.references")]

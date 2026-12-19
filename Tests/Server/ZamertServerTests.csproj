@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
-    <LangVersion>9.0</LangVersion>
+    <LangVersion>10.0</LangVersion>
     <AssemblyName>ZamertServerTests</AssemblyName>
     <RootNamespace>ZamertNext.ServerTests</RootNamespace>
     <PlatformTarget>x64</PlatformTarget>
@@ -19,12 +19,16 @@
     <EmbeddedResource Include="..\..\Examples\Mods\**\*.*" LogicalName="example/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Lib.Harmony" Version="2.2.2" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony" Version="2.3.6" ExcludeAssets="runtime" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" ExcludeAssets="runtime" />
     <Reference Include="ZAMERT"><HintPath>$(ZamertDll)</HintPath><Private>false</Private></Reference>
     <Reference Include="System.IO.Compression" />
-    <Reference Include="ProjectMER"><HintPath>$(ZamertLibs)\ProjectMER.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MER"><HintPath>$(ZamertLibs)\MER.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp"><HintPath>$(ScpslManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Northwood.SCPSL"><HintPath>$(ScpslManaged)\Northwood.SCPSL.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Northwood.Versioning"><HintPath>$(ScpslManaged)\Northwood.Versioning.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Utf8Json"><HintPath>$(ScpslManaged)\Utf8Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DigitalDust"><HintPath>$(ScpslManaged)\DigitalDust.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(ScpslManaged)\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="LabApi"><HintPath>$(ScpslManaged)\LabApi.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Mirror"><HintPath>$(ScpslManaged)\Mirror.dll</HintPath><Private>false</Private></Reference>

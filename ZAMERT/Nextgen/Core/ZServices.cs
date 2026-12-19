@@ -59,8 +59,8 @@ namespace ZamertNext
         public static Pickup Spawn(string name, Vector3 position, Quaternion rotation)
         {
             if (new RelativePosition(position).OutOfRange)
-                ZLog.Problem(null, new ZPlace { Label = name }, ZText.Pick("An item was placed too far from the facility, where the game removes it. Add a Waypoint (ProjectMER) to that area.",
-                    "Bir eşya tesisten çok uzağa konuldu; oyun orada onu siler. O bölgeye bir Waypoint (ProjectMER) ekle."));
+                ZLog.Problem(null, new ZPlace { Label = name }, ZText.Pick("An item was placed too far from the facility, where the game removes it. Add a Waypoint (MER) to that area.",
+                    "Bir eşya tesisten çok uzağa konuldu; oyun orada onu siler. O bölgeye bir Waypoint (MER) ekle."));
 
             if (Custom != null && Custom.Knows(name))
                 return Custom.Spawn(name, position, rotation);

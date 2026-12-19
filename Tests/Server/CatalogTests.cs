@@ -7,8 +7,8 @@ using System.Text.RegularExpressions;
 using LabApi.Features.Wrappers;
 using MEC;
 using PlayerRoles;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using UnityEngine;
 
 namespace ZamertNext.ServerTests
@@ -291,7 +291,7 @@ namespace ZamertNext.ServerTests
 
         private static SchematicObject Stage(Test t)
         {
-            string folder = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, StageName);
+            string folder = Path.Combine(MER.MER.SchematicsDir, StageName);
             Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder, StageName + ".json"), "{\"RootObjectId\":1,\"Blocks\":[{\"Name\":\"Box\",\"ObjectId\":2,\"ParentId\":1,"
                 + "\"Position\":{\"x\":0,\"y\":1,\"z\":0},\"Rotation\":{\"x\":0,\"y\":0,\"z\":0},\"Scale\":{\"x\":1,\"y\":1,\"z\":1},\"BlockType\":1,"

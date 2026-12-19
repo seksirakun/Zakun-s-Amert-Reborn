@@ -191,10 +191,8 @@ namespace ZamertNext
             Member("Workstation.BaseController", "The part that runs the workstation.", "Tezgâhı çalıştıran parça.");
             Member("Workstation.Status", "Whether the workstation is off, powering up, powering down or on.", "Tezgâhın kapalı, açılıyor, kapanıyor ya da açık olduğu.");
             Member("Workstation.KnownUser", "The player who is using the workstation.", "Tezgâhı kullanan oyuncu.");
-            Member("Structure.StructurePositionSync", "The part that keeps the structure in place for players.", "Yapıyı oyuncular için yerinde tutan parça.");
             Member("Structure.GameObject", "The game object of the structure.", "Yapının oyun objesi.");
             Member("Structure.Position", "Where the structure stands. Setting it moves it.", "Yapının bulunduğu yer. Değiştirirsen taşınır.");
-            Member("Structure.RotationY", "The turn of the structure around the up axis, in degrees.", "Yapının dikey eksen etrafındaki dönüşü, derece cinsinden.");
             Member("Structure.Room", "The room the structure is in.", "Yapının bulunduğu oda.");
             Member("Ragdoll.Role", "The role the corpse had, which decides how it looks.", "Cesedin sahip olduğu rol; nasıl göründüğünü belirler.");
             Member("Ragdoll.Nickname", "The name shown for the corpse.", "Ceset için gösterilen ad.");
@@ -203,12 +201,6 @@ namespace ZamertNext
             Member("Ragdoll.Scale", "The size of the corpse. 1, 1, 1 is normal.", "Cesedin boyutu. 1, 1, 1 normaldir.");
             Member("Ragdoll.Serial", "The number that tells this corpse from every other.", "Bu cesedi diğerlerinden ayıran sayı.");
             Member("Ragdoll.IsConsumed", "Yes when a zombie already ate it, so it cannot be eaten or revived any more.", "Bir zombi onu zaten yediyse evet; artık yenemez ya da diriltilemez.");
-            Member("PocketDimension.Instance", "The pocket dimension of SCP-106.", "SCP-106'nın cep boyutu.");
-            Member("PocketDimension.PocketTeleports", "The exits and traps of the pocket dimension.", "Cep boyutunun çıkışları ve tuzakları.");
-            Member("PocketDimension.PocketItems", "The items lost inside the pocket dimension.", "Cep boyutunda kalmış eşyalar.");
-            Member("PocketDimension.RecycleChances", "The chances, from 0 to 1, that a lost item comes back to the facility.", "Kaybolan bir eşyanın tesise geri dönme şansları, 0 ile 1 arasında.");
-            Member("PocketDimension.MinPocketItemTriggerDelay", "The shortest wait, in seconds, before a lost item is given back.", "Kaybolan bir eşyanın geri verilmeden önceki en kısa bekleme süresi, saniye olarak.");
-            Member("PocketDimension.MaxPocketItemTriggerDelay", "The longest wait, in seconds, before a lost item is given back.", "Kaybolan bir eşyanın geri verilmeden önceki en uzun bekleme süresi, saniye olarak.");
             Member("PocketItem.Pickup", "The item that is lost.", "Kaybolan eşya.");
             Member("PocketItem.TriggerDelay", "Seconds until the item is given back or destroyed.", "Eşyanın geri verilmesine ya da yok edilmesine kalan saniye.");
             Member("PocketItem.WillBeDestroyed", "Yes when the item will be destroyed and not given back.", "Eşya geri verilmeyip yok edilecekse evet.");

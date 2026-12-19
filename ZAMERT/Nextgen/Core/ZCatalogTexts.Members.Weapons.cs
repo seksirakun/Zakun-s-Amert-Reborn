@@ -29,12 +29,6 @@ namespace ZamertNext
             Member("FirearmItem.Modules", "The inner parts that make the weapon work.", "Silahı çalıştıran iç parçalar.");
             Member("FirearmItem.AvailableAttachmentsNames", "The names of the attachments that exist for this weapon.", "Bu silah için var olan eklentilerin adları.");
             Member("FirearmItem.ActiveAttachments", "The attachments fitted right now.", "Şu an takılı olan eklentiler.");
-            Member("ParticleDisruptorItem.FiringState", "What the disruptor is doing: idle, single shot or rapid fire.", "Disruptor'ın ne yaptığı: boşta, tek atış ya da seri atış.");
-            Member("ParticleDisruptorItem.SingleShotMode", "Yes when it fires single shots and not rapid fire.", "Seri atış yerine tek atış yapıyorsa evet.");
-            Member("ParticleDisruptorItem.ChamberedAmmo", "Charges ready to fire.", "Atışa hazır şarj.");
-            Member("ParticleDisruptorItem.ChamberMax", "How many charges can be ready.", "Kaç şarjın hazır bekleyebildiği.");
-            Member("ParticleDisruptorItem.Cocked", "Yes when ready to fire.", "Atışa hazırsa evet.");
-            Member("ParticleDisruptorItem.OpenBolt", "Yes when the bolt is open.", "Sürgü açıksa evet.");
             Member("RevolverFirearm.OpenBolt", "Yes when the cylinder is open.", "Tambur açıksa evet.");
             Member("RevolverFirearm.Cocked", "Yes when the hammer is back and the next shot is ready.", "Horoz geride ve sıradaki atış hazırsa evet.");
             Member("RevolverFirearm.StoredAmmo", "Bullets in the cylinder.", "Tamburdaki mermi.");

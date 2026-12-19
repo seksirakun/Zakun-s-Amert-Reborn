@@ -111,7 +111,7 @@ namespace ZamertNext.ServerTests
         private static GameObject Box(Test t, Vector3 position, Vector3 size)
         {
             PrimitiveObjectToy box = PrimitiveObjectToy.Create(position, Quaternion.identity, size, null, false);
-            box.Type = PrimitiveType.Cube;
+            box.Type = AdminToys.PrimitiveToyType.Cube;
             box.Spawn();
             t.Own(box.GameObject);
             return box.GameObject;

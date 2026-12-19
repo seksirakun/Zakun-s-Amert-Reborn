@@ -104,7 +104,7 @@ namespace ZamertNext.Editor
                     AddFile(zip, ZModDef.PackagesFolder + "/" + Path.GetFileName(path), path, done);
                 foreach (string map in definition.Maps.Select(x => x.Name).Where(x => !string.IsNullOrEmpty(x)).Distinct(StringComparer.OrdinalIgnoreCase))
                 {
-                    string path = configs == null ? null : Path.Combine(configs, "ProjectMER", "Maps", map + ".yml");
+                    string path = configs == null ? null : Path.Combine(configs, "MER", "Maps", map + ".yml");
                     if (path != null && File.Exists(path))
                         AddFile(zip, ZModDef.MapsFolder + "/" + map + ".yml", path, done);
                     else

@@ -10,7 +10,7 @@ using UnityEngine;
 
 public class InteractableTeleporter : FakeMono
 {
-    [Tooltip("Name of the target PMER map, for example 'MyMap'. Compiling writes a JSON file with this name.")]
+    [Tooltip("Name of the target MER map, for example 'MyMap'. Compiling writes a JSON file with this name.")]
     public string TargetMapName = "";
 
     [Tooltip("Number of the teleport in the map, counted from 1 in the order of its YAML.")]
@@ -90,7 +90,7 @@ public class InteractableTeleporterCompiler
             }
         }
 
-        Debug.Log("Compiled Interactable Teleporters: " + fileCount + " file(s). Copy them to your PMER Maps folder.");
+        Debug.Log("Compiled Interactable Teleporters: " + fileCount + " file(s). Copy them to your MER Maps folder.");
     }
 }
 #endif

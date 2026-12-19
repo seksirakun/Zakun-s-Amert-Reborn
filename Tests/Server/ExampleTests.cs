@@ -284,7 +284,7 @@ namespace ZamertNext.ServerTests
         {
             Vector3 floor = new Vector3(2000f, 500f, 2000f);
             PrimitiveObjectToy ground = PrimitiveObjectToy.Create(floor, Quaternion.identity, new Vector3(20f, 1f, 20f), null, false);
-            ground.Type = PrimitiveType.Cube;
+            ground.Type = AdminToys.PrimitiveToyType.Cube;
             ground.Spawn();
             t.Own(ground.GameObject);
             t.Own(WaypointToy.Create(floor + Vector3.up, null, true).GameObject);

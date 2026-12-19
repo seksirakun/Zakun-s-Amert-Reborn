@@ -13,7 +13,7 @@ using LabApi.Events.Arguments.Interfaces;
 using LabApi.Features.Wrappers;
 using MapGeneration;
 using PlayerRoles;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using UnityEngine;
 
 namespace ZamertNext
@@ -506,12 +506,12 @@ namespace ZamertNext
             foreach (Type handlers in SafeTypes(typeof(Player).Assembly).Where(x => x.Namespace == "LabApi.Events.Handlers" && x.IsPublic).OrderBy(x => x.Name, StringComparer.Ordinal))
             {
                 string group = handlers.Name.EndsWith("Events", StringComparison.Ordinal) ? handlers.Name.Substring(0, handlers.Name.Length - 6) : handlers.Name;
-                foreach (EventInfo info in handlers.GetEvents(BindingFlags.Public | BindingFlags.Static))
+                foreach (FieldInfo info in handlers.GetFields(BindingFlags.Public | BindingFlags.Static).Where(x => typeof(LabEvent).IsAssignableFrom(x.FieldType)))
                 {
                     if (info.IsDefined(typeof(ObsoleteAttribute), false))
                         continue;
 
-                    Type arguments = info.EventHandlerType.IsGenericType ? info.EventHandlerType.GetGenericArguments()[0] : null;
+                    Type arguments = info.FieldType.IsGenericType ? info.FieldType.GetGenericArguments()[0] : null;
                     ZEventDef definition = new ZEventDef
                     {
                         Id = group + "." + info.Name,

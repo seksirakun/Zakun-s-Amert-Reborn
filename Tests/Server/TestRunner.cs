@@ -37,7 +37,7 @@ namespace ZamertNext.ServerTests
         public override string Description => "Runs the ZAMERT tests when LabAPI/configs/ZAMERT/run-tests.txt exists.";
         public override string Author => "seksirakun48";
         public override Version Version => new Version(1, 0, 0);
-        public override Version RequiredApiVersion => new Version(1, 1, 6);
+        public override Version RequiredApiVersion => new System.Version(LabApi.Features.LabApiProperties.CompiledVersion);
         public override LoadPriority Priority => LoadPriority.Lowest;
 
         private static string Root => Path.Combine(PathManager.Configs.FullName, "ZAMERT");
@@ -181,7 +181,7 @@ namespace ZamertNext.ServerTests
 
         public void Own(GameObject gameObject) => _objects.Add(gameObject);
 
-        public ZProject Start(ZBundle bundle, bool mayHaveProblems = false, ProjectMER.Features.Objects.SchematicObject schematic = null)
+        public ZProject Start(ZBundle bundle, bool mayHaveProblems = false, MER.Features.Objects.SchematicObject schematic = null)
         {
             bundle.Name = bundle.Name ?? "Test" + _projects.Count;
             ZProject project = ZNextgen.StartProject(bundle, schematic);

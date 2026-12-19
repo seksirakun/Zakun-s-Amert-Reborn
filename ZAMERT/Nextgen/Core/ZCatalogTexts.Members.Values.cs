@@ -231,11 +231,6 @@ namespace ZamertNext
             EventValue("canEnd", "Whether the round may end. Set it to no to keep playing.", "Raundun bitip bitemeyeceği. Oynamaya devam etmek için hayır yap.");
             EventValue("seed", "The number the map is made from.", "Haritanın oluşturulduğu sayı.");
             EventValue("announcement", "The text the announcer says.", "Anons sisteminin söylediği yazı.");
-            EventValue("words", "What the announcer says, written in its own words.", "Anons sisteminin söylediği şey, kendi kelimeleriyle yazılmış.");
-            EventValue("makeHold", "Whether the announcement waits for the one before it.", "Duyurunun öncekini bekleyip beklemeyeceği.");
-            EventValue("makeNoise", "Whether the announcement starts with a noise.", "Duyurunun bir gürültüyle başlayıp başlamadığı.");
-            EventValue("customAnnouncement", "Whether the announcement was made by a script.", "Duyurunun bir script tarafından yapılıp yapılmadığı.");
-            EventValue("customSubtitles", "The subtitles shown with the announcement.", "Duyuruyla gösterilen altyazı.");
             EventValue("commandType", "Where the command was typed: console, admin panel or player.", "Komutun nereye yazıldığı: konsol, yönetim paneli ya da oyuncu.");
             EventValue("commandFound", "Whether the command exists.", "Komutun var olup olmadığı.");
             EventValue("commandName", "The name of the command.", "Komutun adı.");

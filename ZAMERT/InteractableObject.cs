@@ -51,23 +51,23 @@ namespace ZAMERT
 
             switch (primitiveObjectToy.PrimitiveType)
             {
-                case PrimitiveType.Plane:
+                case AdminToys.PrimitiveToyType.Plane:
                     interactableToy.Shape = InvisibleInteractableToy.ColliderShape.Box;
                     break;
 
-                case PrimitiveType.Quad:
+                case AdminToys.PrimitiveToyType.Quad:
                     interactableToy.Shape = InvisibleInteractableToy.ColliderShape.Box;
                     break;
 
-                case PrimitiveType.Cube:
+                case AdminToys.PrimitiveToyType.Cube:
                     interactableToy.Shape = InvisibleInteractableToy.ColliderShape.Box;
                     break;
 
-                case PrimitiveType.Sphere:
+                case AdminToys.PrimitiveToyType.Sphere:
                     interactableToy.Shape = InvisibleInteractableToy.ColliderShape.Sphere;
                     break;
 
-                case PrimitiveType.Capsule:
+                case AdminToys.PrimitiveToyType.Capsule:
                     interactableToy.Shape = InvisibleInteractableToy.ColliderShape.Capsule;
                     break;
 
@@ -88,6 +88,7 @@ namespace ZAMERT
                 LabApi.Features.Wrappers.PrimitiveObjectToy indicator = LabApi.Features.Wrappers.PrimitiveObjectToy.Create(primitiveObjectToy.transform, false);
                 indicator.Flags = PrimitiveFlags.Visible;
                 indicator.Type = primitiveObjectToy.PrimitiveType;
+                indicator.Transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
                 indicator.Transform.localScale = Vector3.one * 1.25f;
                 indicator.Color = new Color(1f, 1f, 1f, 0.2f);
                 indicator.Spawn();

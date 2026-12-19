@@ -21,14 +21,14 @@ namespace ZamertNext.ServerTests
         private static readonly string[] DocumentedTypes =
         {
             "Player", "Item", "FirearmItem", "UsableItem", "ConsumableItem", "KeycardItem", "RadioItem", "MicroHIDItem", "JailbirdItem", "CoinItem", "ThrowableItem", "LightItem", "BodyArmorItem",
-            "Scp330Item", "Scp268Item", "Scp244Item", "Scp1344Item", "Scp1509Item", "Scp127Firearm", "AmmoItem", "ParticleDisruptorItem", "RevolverFirearm", "ShotgunFirearm",
+            "Scp330Item", "Scp268Item", "Scp244Item", "Scp1344Item", "Scp1509Item", "Scp127Firearm", "AmmoItem", "RevolverFirearm", "ShotgunFirearm",
             "Pickup", "AmmoPickup", "FirearmPickup", "KeycardPickup", "RadioPickup", "MicroHIDPickup", "JailbirdPickup", "Scp330Pickup", "Scp244Pickup", "Scp1509Pickup", "Scp1576Pickup",
             "Projectile", "TimedGrenadeProjectile", "ExplosiveGrenadeProjectile", "FlashbangProjectile", "Scp018Projectile", "Scp2176Projectile",
             "Door", "BreakableDoor", "CheckpointDoor", "ElevatorDoor", "Gate", "Timed173Gate", "BulkheadDoor", "DoorCrusher",
             "Room", "Elevator", "Generator", "Tesla", "LightsController", "Locker", "LockerChamber", "StandardLocker", "LargeLocker", "WallCabinet", "PedestalLocker", "ExperimentalWeaponLocker", "MicroPedestal", "RifleRackLocker",
-            "Camera", "Window", "Workstation", "Hazard", "DecayableHazard", "AmnesticCloudHazard", "TantrumHazard", "Ragdoll", "PocketDimension", "PocketTeleport", "PocketItem", "Structure",
+            "Camera", "Window", "Workstation", "Hazard", "DecayableHazard", "AmnesticCloudHazard", "TantrumHazard", "Ragdoll", "PocketTeleport", "PocketItem", "Structure",
             "AdminToy", "PrimitiveObjectToy", "LightSourceToy", "SpeakerToy", "TextToy", "CameraToy", "CapybaraToy", "InteractableToy", "ShootingTargetToy", "WaypointToy", "SpawnableCullingParent",
-            "RespawnWave", "MtfWave", "ChaosWave", "MiniRespawnWave", "RespawnWaves", "Round", "Server", "Map", "Warhead", "Decontamination", "Announcer", "Scp914", "Effect",
+            "RespawnWave", "MtfWave", "ChaosWave", "MiniRespawnWave", "RespawnWaves", "Round", "Server", "Map", "Warhead", "Decontamination", "Announcer", "Scp914Room", "Effect",
             "Whitelist", "ReservedSlots",
         };
 
@@ -52,7 +52,7 @@ namespace ZamertNext.ServerTests
                 .SelectMany(handlers =>
                 {
                     string group = handlers.Name.EndsWith("Events", StringComparison.Ordinal) ? handlers.Name.Substring(0, handlers.Name.Length - 6) : handlers.Name;
-                    return handlers.GetEvents(BindingFlags.Public | BindingFlags.Static).Where(x => !x.IsDefined(typeof(ObsoleteAttribute), false)).Select(x => group + "." + x.Name);
+                    return handlers.GetFields(BindingFlags.Public | BindingFlags.Static).Where(x => typeof(LabApi.Events.LabEvent).IsAssignableFrom(x.FieldType) && !x.IsDefined(typeof(ObsoleteAttribute), false)).Select(x => group + "." + x.Name);
                 });
         }
 

@@ -1,7 +1,7 @@
 using AdvancedMERTools;
 using CustomPlayerEffects;
 using LabApi.Features.Wrappers;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using MEC;
 using System;
 using System.Collections.Generic;

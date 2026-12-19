@@ -52,7 +52,7 @@ namespace ZamertNext.Library
             if (amount <= 0f)
                 return false;
             if (CanBlame(attacker))
-                return player.Damage(new ExplosionDamageHandler(new Footprint(attacker.ReferenceHub), Vector3.zero, amount, 100, ExplosionType.Custom));
+                return player.Damage(new ExplosionDamageHandler(new Footprint(attacker.ReferenceHub), new Footprint(player.ReferenceHub), Vector3.zero, amount, 100, ExplosionType.Custom));
             return player.Damage(amount, string.IsNullOrWhiteSpace(reason) ? "Unknown" : reason);
         }
 

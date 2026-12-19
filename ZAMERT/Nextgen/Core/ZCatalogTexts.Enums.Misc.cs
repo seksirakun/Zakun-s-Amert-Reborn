@@ -68,13 +68,18 @@ namespace ZamertNext
                 "Box|Box|Kutu",
                 "Sphere|Sphere|Küre",
                 "Capsule|Capsule|Kapsül");
-            Labels("PrimitiveType",
+            Labels("PrimitiveToyType",
                 "Sphere|Sphere|Küre",
                 "Capsule|Capsule|Kapsül",
                 "Cylinder|Cylinder|Silindir",
                 "Cube|Cube|Küp",
                 "Plane|Plane|Düzlem",
-                "Quad|Square|Kare");
+                "Quad|Square|Kare",
+                "Cone|Cone|Koni",
+                "Triangle|Flat triangle|Düz üçgen",
+                "TriangleSolid|Triangle|Üçgen",
+                "Triangle90|Flat right triangle|Düz dik üçgen",
+                "Triangle90Solid|Right triangle|Dik üçgen");
             Labels("PrimitiveFlags",
                 "None|Invisible and not solid|Görünmez ve katı değil",
                 "Collidable|Solid|Katı",

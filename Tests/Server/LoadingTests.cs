@@ -4,8 +4,8 @@ using System.IO;
 using System.Linq;
 using MEC;
 using Newtonsoft.Json.Linq;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using UnityEngine;
 
 namespace ZamertNext.ServerTests
@@ -84,7 +84,7 @@ namespace ZamertNext.ServerTests
         public static IEnumerator<float> Schematic(Test t)
         {
             const string name = "ZTestLoadingMap";
-            string folder = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, name);
+            string folder = Path.Combine(MER.MER.SchematicsDir, name);
             string logic = Path.Combine(folder, name + ZBundle.SchematicSuffix);
             Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder, name + ".json"), "{\"RootObjectId\":1,\"Blocks\":[{\"Name\":\"Box\",\"ObjectId\":2,\"ParentId\":1,\"Position\":{\"x\":0,\"y\":1,\"z\":0},\"Rotation\":{\"x\":0,\"y\":0,\"z\":0},\"Scale\":{\"x\":1,\"y\":1,\"z\":1},\"BlockType\":1,\"Properties\":{\"PrimitiveType\":3,\"Color\":\"FF0000FF\",\"PrimitiveFlags\":3}}]}");

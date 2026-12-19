@@ -6,7 +6,7 @@ using AdminToys;
 using InventorySystem.Items.Pickups;
 using LabApi.Features.Wrappers;
 using Mirror;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using UnityEngine;
 using LightSourceToy = AdminToys.LightSourceToy;
 using PrimitiveObjectToy = AdminToys.PrimitiveObjectToy;

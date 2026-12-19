@@ -5,9 +5,9 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using MEC;
-using ProjectMER.Features;
-using ProjectMER.Features.Serializable;
-using ProjectMER.Features.Serializable.Schematics;
+using MER.Features;
+using MER.Features.Serializable;
+using MER.Features.Serializable.Schematics;
 using UnityEngine;
 
 namespace ZamertNext.ServerTests
@@ -17,8 +17,8 @@ namespace ZamertNext.ServerTests
         private const string Id = "ztest-mod";
         private const float Noticed = 3.5f;
 
-        private static string SchematicFile(string name, string file) => Path.Combine(ProjectMER.ProjectMER.SchematicsDir, name, file);
-        private static string MapFile => Path.Combine(ProjectMER.ProjectMER.MapsDir, "zmodmap.yml");
+        private static string SchematicFile(string name, string file) => Path.Combine(MER.MER.SchematicsDir, name, file);
+        private static string MapFile => Path.Combine(MER.MER.MapsDir, "zmodmap.yml");
         private static string AudioFile => Path.Combine(ZAMERT.ZAMERTPlugin.AudioDir, "zmodbeep.ogg");
         private static string ModFile => Path.Combine(ZPaths.Mods, Id + ZModDef.Extension);
 
@@ -72,7 +72,7 @@ namespace ZamertNext.ServerTests
             logic.Kind = ZBundle.SchematicKind;
 
             MapSchematic map = new MapSchematic("zmodmap");
-            map.Schematics.Add("one", new SerializableSchematic { SchematicName = "ZModBox", Room = "Outside", Position = new Vector3(20f, 1020f, 20f) });
+            map.Schematics.Add("one", new SerializableSchematic { SchematicName = "ZModBox", Room = "SzExterior", Position = new Vector3(20f, 1020f, 20f) });
 
             Dictionary<string, byte[]> files = new Dictionary<string, byte[]>
             {
@@ -111,7 +111,7 @@ namespace ZamertNext.ServerTests
                 if (mod == null)
                     yield break;
 
-                t.True(File.Exists(SchematicFile("ZModBox", "ZModBox.json")) && File.Exists(SchematicFile("ZModBox", "ZModBox-Nextgen.json")), "the schematic is installed for ProjectMER");
+                t.True(File.Exists(SchematicFile("ZModBox", "ZModBox.json")) && File.Exists(SchematicFile("ZModBox", "ZModBox-Nextgen.json")), "the schematic is installed for MER");
                 t.True(File.Exists(MapFile) && File.Exists(AudioFile), "the map and the sound are installed");
                 t.True(!File.Exists(Path.Combine(ZPaths.ModData, "zmod-evil.txt")) && !File.Exists(Path.Combine(ZPaths.Root, "zmod-evil.txt")) && !File.Exists(Path.Combine(ZPaths.ModData, "zmod-evil.json")), "nothing is written outside");
                 t.True(mod.Problems.Count(x => x.Contains("zmod-evil") || x.Contains("too-deep")) == 3, "ignored files are said: " + string.Join(" | ", mod.Problems));
@@ -271,7 +271,7 @@ namespace ZamertNext.ServerTests
                 if (File.Exists(file))
                     File.Delete(file);
             ZMods.Rescan();
-            string folder = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, "ZModShared");
+            string folder = Path.Combine(MER.MER.SchematicsDir, "ZModShared");
             if (Directory.Exists(folder))
                 Directory.Delete(folder, true);
             if (File.Exists(MapFile))
@@ -287,7 +287,7 @@ namespace ZamertNext.ServerTests
             MapUtils.UnloadMap("zmodmap");
             foreach (string folder in new[] { "ZModBox", "ZModTaken" })
             {
-                string path = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, folder);
+                string path = Path.Combine(MER.MER.SchematicsDir, folder);
                 if (Directory.Exists(path))
                     Directory.Delete(path, true);
             }

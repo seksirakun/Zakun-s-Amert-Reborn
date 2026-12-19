@@ -30,7 +30,7 @@ namespace ZamertNext.ServerTests
         private static LabApi.Features.Wrappers.PrimitiveObjectToy Cube(Test t, Vector3 center, Quaternion rotation, Vector3 scale)
         {
             LabApi.Features.Wrappers.PrimitiveObjectToy cube = LabApi.Features.Wrappers.PrimitiveObjectToy.Create(center, rotation, scale, null, true);
-            cube.Type = PrimitiveType.Cube;
+            cube.Type = AdminToys.PrimitiveToyType.Cube;
             cube.Flags = PrimitiveFlags.Collidable | PrimitiveFlags.Visible;
             t.Own(cube.GameObject);
             return cube;

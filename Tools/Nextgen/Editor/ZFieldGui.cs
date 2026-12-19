@@ -684,7 +684,7 @@ namespace ZamertNext.Editor
             {
                 case "schematic": return Schematics();
                 case "audio": return Files("audio", "*.ogg");
-                case "map": return Files("configs/ProjectMER/Maps", "*.yml");
+                case "map": return Files("configs/MER/Maps", "*.yml");
                 case "animation":
                     return Make(Below<Animator>(component).Where(x => x.runtimeAnimatorController != null).SelectMany(x => x.runtimeAnimatorController.animationClips).Where(x => x != null).Select(x => x.name));
                 case "objectname": return Make(Below<Transform>(component).Select(x => x.name));
@@ -716,7 +716,7 @@ namespace ZamertNext.Editor
         private static List<ZChoice> Schematics()
         {
             List<string> names = UnityEngine.Object.FindObjectsOfType<Schematic>().Select(x => x.name).ToList();
-            foreach (string folder in new[] { ZExporter.ExportRoot(), System.IO.Path.Combine(ZStudioSettings.ServerConfigs, "ProjectMER", "Schematics") })
+            foreach (string folder in new[] { ZExporter.ExportRoot(), System.IO.Path.Combine(ZStudioSettings.ServerConfigs, "MER", "Schematics") })
                 if (System.IO.Directory.Exists(folder))
                     names.AddRange(System.IO.Directory.GetDirectories(folder).Select(System.IO.Path.GetFileName).Where(x => System.IO.File.Exists(System.IO.Path.Combine(folder, x, x + ".json"))));
             return Make(names);

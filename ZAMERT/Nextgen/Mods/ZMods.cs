@@ -9,8 +9,8 @@ using LabApi.Features.Wrappers;
 using LabApi.Loader.Features.Paths;
 using MapGeneration;
 using Newtonsoft.Json;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -479,7 +479,7 @@ namespace ZamertNext
                     continue;
                 }
 
-                string target = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, name);
+                string target = Path.Combine(MER.MER.SchematicsDir, name);
                 if (Directory.Exists(target) && !Owns(before, target) && !File.Exists(Path.Combine(target, ZModDef.SentMarker)) && !SameFiles(folder, target))
                 {
                     mod.Refused |= _state.Installed.Any(x => !ZNames.Same(x.Key, mod.Id) && Owns(x.Value, target));
@@ -493,7 +493,7 @@ namespace ZamertNext
             }
 
             foreach (string file in ZMod.Files(Path.Combine(mod.Folder, ZModDef.MapsFolder), "*"))
-                plan.Add(new KeyValuePair<string, string>(Path.Combine(ProjectMER.ProjectMER.MapsDir, Path.GetFileName(file)), file));
+                plan.Add(new KeyValuePair<string, string>(Path.Combine(MER.MER.MapsDir, Path.GetFileName(file)), file));
 
             string audio = ZAMERT.ZAMERTPlugin.Singleton?.Config?.AudioFolderPath;
             foreach (string file in ZMod.Files(Path.Combine(mod.Folder, ZModDef.AudioFolder), "*.ogg"))
@@ -614,7 +614,7 @@ namespace ZamertNext
 
                 File.Delete(path);
                 string folder = Path.GetDirectoryName(path);
-                if (folder != null && IsInside(folder, ProjectMER.ProjectMER.SchematicsDir) && !Directory.EnumerateFileSystemEntries(folder).Any())
+                if (folder != null && IsInside(folder, MER.MER.SchematicsDir) && !Directory.EnumerateFileSystemEntries(folder).Any())
                     Directory.Delete(folder);
             }
             catch (Exception error)

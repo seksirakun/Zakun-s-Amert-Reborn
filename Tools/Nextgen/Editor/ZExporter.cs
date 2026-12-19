@@ -352,7 +352,7 @@ namespace ZamertNext.Editor
             if (project != null)
                 File.WriteAllText(Path.Combine(folder, schematic.name + ZBundle.SchematicSuffix), project.Bundle.ToJson());
 
-            string target = Path.Combine(ZStudioSettings.ServerConfigs, "ProjectMER", "Schematics", schematic.name);
+            string target = Path.Combine(ZStudioSettings.ServerConfigs, "MER", "Schematics", schematic.name);
             string sent = server ? Send(folder, target) : string.Empty;
 
             if (zip && !(server && SamePath(folder, target)))

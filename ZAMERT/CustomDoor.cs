@@ -4,7 +4,7 @@ using LabApi.Events.Handlers;
 using LabApi.Events.Arguments.PlayerEvents;
 using LabApi.Events.Arguments.ServerEvents;
 using MapGeneration;
-using ProjectMER.Features.Serializable;
+using MER.Features.Serializable;
 using System.Linq;
 using UnityEngine;
 
@@ -36,7 +36,7 @@ public class CustomDoor : ZAMERTInteractable
 
         SerializableDoor serializableDoor = new SerializableDoor()
         {
-            DoorType = (ProjectMER.Features.Enums.DoorType)(int)Base.DoorType,
+            DoorType = (MER.Features.Enums.DoorType)(int)Base.DoorType,
             RequiredPermissions = Base.DoorPermissions,
             RequireAll = Base.RequireAllPermissions,
             IsLocked = Base.IsLocked,
@@ -57,7 +57,7 @@ public class CustomDoor : ZAMERTInteractable
         }
 
         PlayerEvents.InteractingDoor += OnInteractingDoor;
-        ServerEvents.DoorDamaged += OnDoorDamaged;
+        PlayerEvents.DoorDamaged += OnDoorDamaged;
         ServerEvents.DoorLockChanged += OnDoorLockChanged;
     }
 
@@ -66,7 +66,7 @@ public class CustomDoor : ZAMERTInteractable
         base.OnDestroy();
         ZAMERTPlugin.Singleton?.CustomDoors?.Remove(this);
         PlayerEvents.InteractingDoor -= OnInteractingDoor;
-        ServerEvents.DoorDamaged -= OnDoorDamaged;
+        PlayerEvents.DoorDamaged -= OnDoorDamaged;
         ServerEvents.DoorLockChanged -= OnDoorLockChanged;
     }
 
@@ -79,7 +79,7 @@ public class CustomDoor : ZAMERTInteractable
         Animator.Play(Door.IsOpened ? Base.CloseAnimation : Base.OpenAnimation);
     }
 
-    public void OnDoorDamaged(DoorDamagedEventArgs ev)
+    public void OnDoorDamaged(PlayerDoorDamagedEventArgs ev)
     {
         if (Door == null || ev.Door != Door)
         {

@@ -167,30 +167,27 @@ namespace ZamertNext
 
             Member("Decontamination.Status", "Normal, disabled or forced. Forced starts the decontamination at once; disabled stops it for good.", "Normal, kapalı ya da zorunlu. Zorunlu dekontaminasyonu hemen başlatır; kapalı onu tamamen durdurur.");
             Member("Decontamination.IsDecontaminating", "Yes while the gas fills the Light Containment Zone.", "Gaz Hafif Muhafaza Bölgesi'ni doldururken evet.");
-            Member("Decontamination.ServerTime", "The clock of the decontamination, in seconds.", "Dekontaminasyon saati, saniye olarak.");
-            Member("Decontamination.RoundStartTime", "The moment the round started on the same clock.", "Aynı saatte raundun başladığı an.");
-            Member("Decontamination.Offset", "Seconds added to the clock. A positive number makes the decontamination come sooner.", "Saate eklenen saniye. Pozitif sayı dekontaminasyonu öne çeker.");
             Member("Decontamination.ElevatorsText", "The text shown on the elevators when they are locked for the decontamination.", "Asansörler dekontaminasyon için kilitlenince üzerlerinde gösterilen yazı.");
             Member("Announcer.IsSpeaking", "Yes while CASSIE says something.", "CASSIE bir şey söylerken evet.");
             Member("Announcer.CollectionNames", "The names of the sound collections CASSIE knows.", "CASSIE'nin bildiği ses koleksiyonlarının adları.");
 
-            Member("Scp914.Instance", "The room of SCP-914.", "SCP-914'ün odası.");
-            Member("Scp914.KnobSetting", "The setting of the knob: rough, coarse, 1:1, fine, very fine.", "Düğmenin ayarı: kaba, iri, 1:1, ince, çok ince.");
-            Member("Scp914.IsUpgrading", "Yes while the machine works.", "Makine çalışırken evet.");
-            Member("Scp914.Mode", "What the machine upgrades: what lies in the booth, the inventories or both.", "Makinenin neleri yükselttiği: kabindekileri, envanterleri ya da ikisini.");
-            Member("Scp914.IntakeChamberTransform", "The place of the booth where items go in.", "Eşyaların girdiği kabinin yeri.");
-            Member("Scp914.OutputChamberTransform", "The place of the booth where items come out.", "Eşyaların çıktığı kabinin yeri.");
-            Member("Scp914.ChamberSize", "The size of a booth.", "Bir kabinin boyutu.");
-            Member("Scp914.KnobChangeSequenceTime", "Seconds the knob turns.", "Düğmenin dönme süresi, saniye olarak.");
-            Member("Scp914.UpgradeSequenceTime", "Seconds the whole upgrade takes.", "Tüm yükseltmenin süresi, saniye olarak.");
-            Member("Scp914.SequenceCooldown", "Seconds before the machine can be used again.", "Makinenin yeniden kullanılabilmesi için beklenen saniye.");
-            Member("Scp914.DoorCloseDelay", "Seconds before the doors of the booths close after the start.", "Başlatılınca kabin kapılarının kapanmasına kadar geçen saniye.");
-            Member("Scp914.ItemUpgradeDelay", "Seconds after the start before the items are changed.", "Başlatılınca eşyaların değişmesine kadar geçen saniye.");
-            Member("Scp914.DoorOpenDelay", "Seconds after the start before the doors open again.", "Başlatılınca kapıların yeniden açılmasına kadar geçen saniye.");
-            Member("Scp914.Gate", "The big gate of the room.", "Odanın büyük kapısı.");
-            Member("Scp914.Entrance", "The door through which players enter the room.", "Oyuncuların odaya girdiği kapı.");
-            Member("Scp914.IntakeDoor", "The door of the booth where items go in.", "Eşyaların girdiği kabinin kapısı.");
-            Member("Scp914.OutputDoor", "The door of the booth where items come out.", "Eşyaların çıktığı kabinin kapısı.");
+            Member("Scp914Room.Instance", "The room of SCP-914.", "SCP-914'ün odası.");
+            Member("Scp914Room.KnobSetting", "The setting of the knob: rough, coarse, 1:1, fine, very fine.", "Düğmenin ayarı: kaba, iri, 1:1, ince, çok ince.");
+            Member("Scp914Room.IsUpgrading", "Yes while the machine works.", "Makine çalışırken evet.");
+            Member("Scp914Room.Mode", "What the machine upgrades: what lies in the booth, the inventories or both.", "Makinenin neleri yükselttiği: kabindekileri, envanterleri ya da ikisini.");
+            Member("Scp914Room.IntakeChamberTransform", "The place of the booth where items go in.", "Eşyaların girdiği kabinin yeri.");
+            Member("Scp914Room.OutputChamberTransform", "The place of the booth where items come out.", "Eşyaların çıktığı kabinin yeri.");
+            Member("Scp914Room.ChamberSize", "The size of a booth.", "Bir kabinin boyutu.");
+            Member("Scp914Room.KnobChangeSequenceTime", "Seconds the knob turns.", "Düğmenin dönme süresi, saniye olarak.");
+            Member("Scp914Room.UpgradeSequenceTime", "Seconds the whole upgrade takes.", "Tüm yükseltmenin süresi, saniye olarak.");
+            Member("Scp914Room.SequenceCooldown", "Seconds before the machine can be used again.", "Makinenin yeniden kullanılabilmesi için beklenen saniye.");
+            Member("Scp914Room.DoorCloseDelay", "Seconds before the doors of the booths close after the start.", "Başlatılınca kabin kapılarının kapanmasına kadar geçen saniye.");
+            Member("Scp914Room.ItemUpgradeDelay", "Seconds after the start before the items are changed.", "Başlatılınca eşyaların değişmesine kadar geçen saniye.");
+            Member("Scp914Room.DoorOpenDelay", "Seconds after the start before the doors open again.", "Başlatılınca kapıların yeniden açılmasına kadar geçen saniye.");
+            Member("Scp914Room.Gate", "The big gate of the room.", "Odanın büyük kapısı.");
+            Member("Scp914Room.Entrance", "The door through which players enter the room.", "Oyuncuların odaya girdiği kapı.");
+            Member("Scp914Room.IntakeDoor", "The door of the booth where items go in.", "Eşyaların girdiği kabinin kapısı.");
+            Member("Scp914Room.OutputDoor", "The door of the booth where items come out.", "Eşyaların çıktığı kabinin kapısı.");
 
             Member("Whitelist.FilePath", "Where the list is saved on the server.", "Listenin sunucuda kaydedildiği yer.");
             Member("Whitelist.WhitelistedPlayers", "The accounts that may join while the whitelist is on.", "Beyaz liste açıkken katılabilen hesaplar.");

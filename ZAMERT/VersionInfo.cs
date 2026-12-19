@@ -1,5 +1,5 @@
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using System;
 using System.Linq;
 using System.Reflection;
@@ -28,17 +28,17 @@ namespace ZAMERT
                 var name = typeof(LabApi.Loader.Features.Plugins.Plugin<>).Assembly.GetName();
                 return name.Version != null ? name.Version.ToString() : "unknown";
             });
-            TryLog("ProjectMER Version", () =>
+            TryLog("MER Version", () =>
             {
-                var pmer = ProjectMER.ProjectMER.Singleton;
+                var pmer = MER.MER.Singleton;
                 return pmer != null ? pmer.Version.ToString() : "NOT LOADED";
             });
 
             Log.Info("offsets");
 
-            PrintMethod("PMER MapUtils.LoadMap",               typeof(MapUtils),         "LoadMap");
-            PrintMethod("PMER SchematicObject.Init",           typeof(SchematicObject),   "Init");
-            PrintMethod("PMER SchematicObject.Destroy",        typeof(SchematicObject),   "Destroy");
+            PrintMethod("MER MapUtils.LoadMap",                typeof(MapUtils),         "LoadMap");
+            PrintMethod("MER SchematicObject.Init",            typeof(SchematicObject),   "Init");
+            PrintMethod("MER SchematicObject.Destroy",         typeof(SchematicObject),   "Destroy");
 
             PrintMethod("ExplosionUtils.ServerExplode",        typeof(ExplosionUtils),    "ServerExplode");
             PrintMethod("ExplosionUtils.ServerSpawnEffect",    typeof(ExplosionUtils),    "ServerSpawnEffect");

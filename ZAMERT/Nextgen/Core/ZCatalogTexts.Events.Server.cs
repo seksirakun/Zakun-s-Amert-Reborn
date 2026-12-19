@@ -175,14 +175,6 @@ namespace ZamertNext
                 "Happens right after a checkpoint gate went to its next step.",
                 "Bir kontrol noktası kapısı bir sonraki adıma geçtikten hemen sonra olur.",
                 "checkpoint gate door sequence kontrol noktası kapı");
-            Pair("Server.DoorDamaging", "Server.DoorDamaged", door,
-                "Door is about to take damage", "Kapı hasar alırken",
-                "Door took damage", "Kapı hasar aldı",
-                "Happens when a door that can break is hit by weapons, grenades or SCP-096. You can change the damage or its kind.",
-                "Kırılabilir bir kapıya silah, el bombası ya da SCP-096 vurduğunda olur. Hasarı ya da türünü değiştirebilirsin.",
-                "Happens right after a door took damage.",
-                "Bir kapı hasar aldıktan hemen sonra olur.",
-                "door damage break kapı hasar kır");
             Pair("Server.DoorRepairing", "Server.DoorRepaired", door,
                 "Door is about to be repaired", "Kapı onarılırken",
                 "Door was repaired", "Kapı onarıldı",
@@ -223,15 +215,6 @@ namespace ZamertNext
                 "Happens right after a timed grenade exploded.",
                 "Süreli bir el bombası patladıktan hemen sonra olur.",
                 "grenade explode flashbang frag bomb el bombası patla flaş");
-            Cancellable("Server.CassieAnnouncing", audio,
-                "Announcer is about to speak (never happens)", "Anons sistemi konuşmak üzereyken (hiç olmaz)",
-                "This version of the game never reports CASSIE announcements, so your blocks never run. Cancelling it has nothing to stop.",
-                "Oyunun bu sürümü CASSIE duyurularını hiç bildirmez, bu yüzden blokların hiç çalışmaz. İptal edersen de durduracak bir şey yoktur.",
-                "cassie announcer announcement voice speak anons duyuru ses konuş", advanced: true);
-            Event("Server.CassieAnnounced", "Announcer spoke (never happens)", "Anons sistemi konuştu (hiç olmaz)",
-                "This version of the game never reports CASSIE announcements, so your blocks never run.",
-                "Oyunun bu sürümü CASSIE duyurularını hiç bildirmez, bu yüzden blokların hiç çalışmaz.",
-                audio, "cassie announcer announcement voice speak anons duyuru ses konuş", advanced: true);
             Pair("Server.CassieQueuingScpTermination", "Server.CassieQueuedScpTermination", audio,
                 "Announcer is about to announce an SCP death", "Anons sistemi bir SCP'nin ölümünü duyurmak üzereyken",
                 "Announcer announced an SCP death", "Anons sistemi bir SCP'nin ölümünü duyurdu",

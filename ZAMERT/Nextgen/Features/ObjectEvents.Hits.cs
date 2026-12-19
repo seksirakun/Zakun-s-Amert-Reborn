@@ -13,7 +13,7 @@ namespace ZamertNext.Features
     {
         private static uint _fakeIds = 0x80000000u;
         private uint _fakeId;
-        private PrimitiveType _proxyType;
+        private PrimitiveToyType _proxyType;
         private Collider _proxyCollider;
 
         public readonly List<ZHitState> States = new List<ZHitState>();
@@ -70,32 +70,34 @@ namespace ZamertNext.Features
                 _proxyCollider.enabled = solid;
         }
 
-        private static Collider Build(GameObject target, PrimitiveType type)
+        private static Collider Build(GameObject target, PrimitiveToyType type)
         {
             Collider made;
             switch (type)
             {
-                case PrimitiveType.Sphere:
+                case PrimitiveToyType.Sphere:
                     made = target.AddComponent<SphereCollider>();
                     ((SphereCollider)made).radius = 0.5f;
                     break;
-                case PrimitiveType.Capsule:
+                case PrimitiveToyType.Capsule:
                     CapsuleCollider capsule = target.AddComponent<CapsuleCollider>();
                     capsule.radius = 0.5f;
                     capsule.height = 2f;
                     made = capsule;
                     break;
-                case PrimitiveType.Cylinder:
+                case PrimitiveToyType.Cylinder:
                     BoxCollider tall = target.AddComponent<BoxCollider>();
                     tall.size = new Vector3(1f, 2f, 1f);
                     made = tall;
                     break;
-                case PrimitiveType.Plane:
+                case PrimitiveToyType.Plane:
                     BoxCollider flat = target.AddComponent<BoxCollider>();
                     flat.size = new Vector3(10f, 0.02f, 10f);
                     made = flat;
                     break;
-                case PrimitiveType.Quad:
+                case PrimitiveToyType.Quad:
+                case PrimitiveToyType.Triangle:
+                case PrimitiveToyType.Triangle90:
                     BoxCollider thin = target.AddComponent<BoxCollider>();
                     thin.size = new Vector3(1f, 1f, 0.02f);
                     made = thin;

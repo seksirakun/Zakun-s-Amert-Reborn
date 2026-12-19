@@ -8,8 +8,8 @@ using AdminToys;
 using LabApi.Features.Wrappers;
 using MEC;
 using Mirror;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using UnityEngine;
 using PrimitiveObjectToy = AdminToys.PrimitiveObjectToy;
 
@@ -65,7 +65,7 @@ namespace ZamertNext.ServerTests
                 return;
 
             _written = true;
-            string folder = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, Name);
+            string folder = Path.Combine(MER.MER.SchematicsDir, Name);
             Directory.CreateDirectory(folder);
             List<string> blocks = new List<string>
             {

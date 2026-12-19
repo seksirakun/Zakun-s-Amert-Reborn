@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
-    <LangVersion>9.0</LangVersion>
+    <LangVersion>10.0</LangVersion>
     <AssemblyName>ZAMERT</AssemblyName>
     <RootNamespace>ZAMERT</RootNamespace>
     <PlatformTarget>x64</PlatformTarget>
@@ -9,14 +9,14 @@
     <OutputPath>bin\Release\</OutputPath>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Nullable>disable</Nullable>
-    <Version>3.0.0</Version>
+    <Version>4.0.0</Version>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <ScpslManaged>C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</ScpslManaged>
     <ZamertLibs>$(MSBuildProjectDirectory)\libs</ZamertLibs>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Lib.Harmony" Version="2.2.2" />
+    <PackageReference Include="Lib.Harmony" Version="2.3.6" />
     <PackageReference Include="MoonSharp" Version="2.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
@@ -30,12 +30,28 @@
       <HintPath>$(ZamertLibs)\AudioPlayerApi.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="ProjectMER" Condition="Exists('$(ZamertLibs)\ProjectMER.dll')">
-      <HintPath>$(ZamertLibs)\ProjectMER.dll</HintPath>
+    <Reference Include="MER" Condition="Exists('$(ZamertLibs)\MER.dll')">
+      <HintPath>$(ZamertLibs)\MER.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(ScpslManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Northwood.SCPSL">
+      <HintPath>$(ScpslManaged)\Northwood.SCPSL.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Northwood.Versioning">
+      <HintPath>$(ScpslManaged)\Northwood.Versioning.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Utf8Json">
+      <HintPath>$(ScpslManaged)\Utf8Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="DigitalDust">
+      <HintPath>$(ScpslManaged)\DigitalDust.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Assembly-CSharp-firstpass">

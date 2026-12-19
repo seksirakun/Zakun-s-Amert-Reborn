@@ -59,7 +59,6 @@ namespace ZamertNext
                 "EzOfficeStoried|Two-story office|İki katlı ofis",
                 "EzOfficeLarge|Large office|Büyük ofis",
                 "EzOfficeSmall|Small office|Küçük ofis",
-                "Outside|Surface outside|Dışarısı (yüzey)",
                 "Pocket|Pocket dimension|Cep boyutu");
             Labels("DoorName",
                 "None|Door without a name|Adı olmayan kapı",
@@ -177,17 +176,16 @@ namespace ZamertNext
                 "ChangeMode|Turn the knob|Düğmeyi çevir",
                 "Activate|Start the machine|Makineyi çalıştır");
             Labels("DecontaminationStatus",
-                "None|Normal|Normal",
+                "Countdown|Normal|Normal",
                 "Disabled|Never happens|Hiç olmaz",
-                "Forced|Starts now|Hemen başlar");
+                "Decontaminating|Starts now|Hemen başlar");
             Labels("WarheadScenarioType",
                 "Start|Normal start|Normal başlatma",
                 "Resume|Restart after a stop|Durdurulduktan sonra yeniden başlatma",
                 "DeadmanSwitch|Dead man's switch|Ölü adam anahtarı");
             Labels("GeneratorColliderId",
                 "Door|Cover|Kapak",
-                "Switch|Lever|Kol",
-                "CancelButton|Stop button|Durdurma düğmesi");
+                "Switch|Lever|Kol");
             Labels("WorkstationStatus",
                 "Offline|Off|Kapalı",
                 "PoweringUp|Turning on|Açılıyor",

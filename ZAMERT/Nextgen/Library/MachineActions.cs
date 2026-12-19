@@ -7,7 +7,7 @@ using LabApi.Events.Handlers;
 using LabApi.Features.Wrappers;
 using MapGeneration.Distributors;
 using UnityEngine;
-using LabScp914 = LabApi.Features.Wrappers.Scp914;
+using LabScp914 = LabApi.Features.Wrappers.Scp914Room;
 using LockerChamber = LabApi.Features.Wrappers.LockerChamber;
 using Locker = LabApi.Features.Wrappers.Locker;
 

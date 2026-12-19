@@ -48,7 +48,9 @@ namespace ZamertNext.Features
                 return;
 
             DestroyGlow(pickup.Serial);
-            LightSourceToy light = LightSourceToy.Create(new Vector3(0f, 0.1f, 0f), Quaternion.identity, Vector3.one, pickup.Transform, true);
+            LightSourceToy light = LightSourceToy.Create(new Vector3(0f, 0.1f, 0f), Quaternion.identity, Vector3.one, pickup.Transform, false);
+            light.Transform.SetLocalPositionAndRotation(new Vector3(0f, 0.1f, 0f), Quaternion.identity);
+            light.Spawn();
             light.Color = ZValues.ToColor(state.Definition.Def.GlowColor);
             light.Intensity = 3f;
             light.Range = 3f;

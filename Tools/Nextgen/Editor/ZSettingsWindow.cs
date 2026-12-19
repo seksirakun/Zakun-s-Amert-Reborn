@@ -136,13 +136,13 @@ namespace ZamertNext.Editor
                 GUILayout.Label(ZText.Pick("This is not a LabAPI/configs folder, so nothing is sent there. The folder is called 'configs' and lies in 'LabAPI', usually in AppData/Roaming/SCP Secret Laboratory.",
                     "Bu bir LabAPI/configs klasörü değil, buraya bir şey gönderilmez. Klasörün adı 'configs' olur ve 'LabAPI' içinde bulunur, genelde AppData/Roaming/SCP Secret Laboratory altında."), ZStyles.Error);
             }
-            else if (!Directory.Exists(Path.Combine(path, "ProjectMER")))
+            else if (!Directory.Exists(Path.Combine(path, "MER")))
             {
-                GUILayout.Label(ZText.Pick("ProjectMER has not been started on this server yet.", "Bu sunucuda ProjectMER henüz hiç çalışmamış."), ZStyles.Warning);
+                GUILayout.Label(ZText.Pick("MER has not been started on this server yet.", "Bu sunucuda MER henüz hiç çalışmamış."), ZStyles.Warning);
             }
             else
             {
-                GUILayout.Label("✔ " + ZText.Pick("Schematics go to ", "Schematic'ler buraya gider: ") + Path.Combine(path, "ProjectMER", "Schematics"), ZStyles.SmallWrap);
+                GUILayout.Label("✔ " + ZText.Pick("Schematics go to ", "Schematic'ler buraya gider: ") + Path.Combine(path, "MER", "Schematics"), ZStyles.SmallWrap);
             }
 
             bool send = EditorGUILayout.ToggleLeft(ZText.Pick("Send to this server when exporting. A running server loads the new logic by itself.", "Aktarınca bu sunucuya gönder. Açık olan sunucu yeni mantığı kendisi yükler."), ZStudioSettings.SendAfterExport);

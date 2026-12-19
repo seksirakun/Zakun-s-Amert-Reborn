@@ -18,14 +18,16 @@ namespace ZamertNext.Library
 
         private static readonly Dictionary<GameObject, Measured> Cache = new Dictionary<GameObject, Measured>();
 
-        public static Vector3 HalfSize(PrimitiveType type)
+        public static Vector3 HalfSize(PrimitiveToyType type)
         {
             switch (type)
             {
-                case PrimitiveType.Capsule:
-                case PrimitiveType.Cylinder: return new Vector3(0.5f, 1f, 0.5f);
-                case PrimitiveType.Plane: return new Vector3(5f, 0f, 5f);
-                case PrimitiveType.Quad: return new Vector3(0.5f, 0.5f, 0f);
+                case PrimitiveToyType.Capsule:
+                case PrimitiveToyType.Cylinder: return new Vector3(0.5f, 1f, 0.5f);
+                case PrimitiveToyType.Plane: return new Vector3(5f, 0f, 5f);
+                case PrimitiveToyType.Quad:
+                case PrimitiveToyType.Triangle:
+                case PrimitiveToyType.Triangle90: return new Vector3(0.5f, 0.5f, 0f);
                 default: return new Vector3(0.5f, 0.5f, 0.5f);
             }
         }

@@ -10,7 +10,7 @@ using Mirror;
 using PlayerRoles;
 using PlayerRoles.PlayableScps.Subroutines;
 using PlayerStatsSystem;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using UnityEngine;
 using PrimitiveObjectToy = AdminToys.PrimitiveObjectToy;
 
@@ -241,7 +241,7 @@ namespace ZamertNext.ServerTests
             IDestructible first = rig.Find("Group/G1").GameObject.GetComponent<IDestructible>();
             IDestructible second = rig.Find("Group/G2").GameObject.GetComponent<IDestructible>();
             t.True(first != null && second != null, "every shape of a group answers");
-            ExplosionDamageHandler Blast(float damage) => new ExplosionDamageHandler(new Footprint(shooter.ReferenceHub), Vector3.zero, damage, 50, ExplosionType.Grenade);
+            ExplosionDamageHandler Blast(float damage) => new ExplosionDamageHandler(new Footprint(shooter.ReferenceHub), new Footprint(shooter.ReferenceHub), Vector3.zero, damage, 50, ExplosionType.Grenade);
             first.Damage(40f, Blast(40f), group.Position);
             second.Damage(70f, Blast(70f), group.Position);
             t.Equal(0d, Test.Value(project, "groupHits"), "an explosion is worked out a moment later");

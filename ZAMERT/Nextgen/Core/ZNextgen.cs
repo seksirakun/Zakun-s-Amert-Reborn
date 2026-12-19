@@ -7,7 +7,7 @@ using System.Linq;
 using System.Reflection;
 using LabApi.Events.Handlers;
 using Mirror;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using UnityEngine;
 
 namespace ZamertNext
@@ -426,8 +426,8 @@ namespace ZamertNext
 
             Watch(ZPaths.Packages, "*.json", false);
             Watch(ZPaths.Settings, "*.json", false);
-            if (!string.IsNullOrEmpty(ProjectMER.ProjectMER.SchematicsDir) && Directory.Exists(ProjectMER.ProjectMER.SchematicsDir))
-                Watch(ProjectMER.ProjectMER.SchematicsDir, "*" + ZBundle.SchematicSuffix, true);
+            if (!string.IsNullOrEmpty(MER.MER.SchematicsDir) && Directory.Exists(MER.MER.SchematicsDir))
+                Watch(MER.MER.SchematicsDir, "*" + ZBundle.SchematicSuffix, true);
         }
 
         private static void Watch(string directory, string filter, bool deep)

@@ -634,7 +634,11 @@ namespace ZamertNext
 
         private string CheckRoom(string room, ZPlace place)
         {
-            return string.IsNullOrWhiteSpace(room) ? room : RequireEnum("RoomName", room, place.With("Room", ZText.Pick("Room", "Oda")));
+            if (string.IsNullOrWhiteSpace(room))
+                return room;
+            if (ZNames.Same(room.Trim(), "Outside") && _catalog.FindEnum("RoomName")?.Values.Contains("SzExterior") == true)
+                room = "SzExterior";
+            return RequireEnum("RoomName", room, place.With("Room", ZText.Pick("Room", "Oda")));
         }
 
         private void Missing(ZPlace place, string en, string tr, string value, IEnumerable<string> known, bool warning = false)

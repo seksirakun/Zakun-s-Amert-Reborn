@@ -9,7 +9,7 @@ using InventorySystem.Items;
 using InventorySystem.Items.Pickups;
 using LabApi.Features.Wrappers;
 using MapGeneration;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using UnityEngine;
 
 namespace ZamertNext
@@ -526,6 +526,8 @@ namespace ZamertNext
                     if (text.IndexOf(',') >= 0)
                         return TryEnum(text.Split(',').Select(x => (object)x.Trim()).ToList(), type, out result);
                     string wanted = text.Trim();
+                    if (type == typeof(MapGeneration.RoomName) && ZNames.Same(wanted, "Outside"))
+                        wanted = nameof(MapGeneration.RoomName.SzExterior);
                     foreach (string name in Enum.GetNames(type))
                     {
                         if (ZNames.Same(name, wanted))

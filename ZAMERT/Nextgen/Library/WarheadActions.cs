@@ -117,9 +117,9 @@ namespace ZamertNext.Library
             Keywords = "decontamination decon lcz start dekontaminasyon başlat")]
         public static void DecontaminationStart()
         {
-            if (DecontaminationController.Singleton == null || Decontamination.IsDecontaminating && Decontamination.Status == DecontaminationController.DecontaminationStatus.Forced)
+            if (DecontaminationController.Singleton == null || Decontamination.IsDecontaminating && Decontamination.Status == DecontaminationStatus.Decontaminating)
                 return;
-            Decontamination.Status = DecontaminationController.DecontaminationStatus.Forced;
+            Decontamination.Status = DecontaminationStatus.Decontaminating;
         }
 
         [ZAction("decontamination.stop", "Stop the decontamination", "Dekontaminasyonu durdur",
@@ -129,7 +129,7 @@ namespace ZamertNext.Library
         public static void DecontaminationStop()
         {
             if (DecontaminationController.Singleton != null)
-                Decontamination.Status = DecontaminationController.DecontaminationStatus.Disabled;
+                Decontamination.Status = DecontaminationStatus.Disabled;
         }
 
         [ZAction("decontamination.allow", "Allow the decontamination", "Dekontaminasyona izin ver",
@@ -139,7 +139,7 @@ namespace ZamertNext.Library
         public static void DecontaminationAllow()
         {
             if (DecontaminationController.Singleton != null)
-                Decontamination.Status = DecontaminationController.DecontaminationStatus.None;
+                Decontamination.Status = DecontaminationStatus.Countdown;
         }
 
         [ZAction("decontamination.delay", "Delay the decontamination", "Dekontaminasyonu ertele",
@@ -150,7 +150,7 @@ namespace ZamertNext.Library
         public static void DecontaminationDelay([ZParam("Seconds", "Saniye")] float seconds = 60f)
         {
             if (DecontaminationController.Singleton != null)
-                Decontamination.Offset -= Mathf.Clamp(seconds, -86400f, 86400f);
+                Decontamination.ElapsedTime -= Mathf.Clamp(seconds, -86400f, 86400f);
         }
 
         private static void SetSecondsLeft(float seconds)

@@ -164,8 +164,8 @@ namespace ZamertNext.Library
             [ZParam("Open", "Açık")] bool open = false,
             [ZParam("Locked", "Kilitli")] bool locked = false)
         {
-            if (!ZAMERT.WorldSpawn.TryFromName(type, out ProjectMER.Features.Enums.DoorType kind))
-                kind = ProjectMER.Features.Enums.DoorType.Hcz;
+            if (!ZAMERT.WorldSpawn.TryFromName(type, out MER.Features.Enums.DoorType kind))
+                kind = MER.Features.Enums.DoorType.Hcz;
 
             GameObject spawned = ZAMERT.WorldSpawn.SpawnDoor(kind, position, Quaternion.Euler(rotation), Vector3.one, permissions, false, open, false);
             if (spawned == null)

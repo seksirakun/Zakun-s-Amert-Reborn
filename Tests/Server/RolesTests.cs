@@ -25,7 +25,7 @@ namespace ZamertNext.ServerTests
         }
 
         private static void Hit(Player victim, Player attacker, float amount)
-            => victim.Damage(new ExplosionDamageHandler(new Footprint(attacker.ReferenceHub), Vector3.zero, amount, 100, ExplosionType.Grenade));
+            => victim.Damage(new ExplosionDamageHandler(new Footprint(attacker.ReferenceHub), new Footprint(victim.ReferenceHub), Vector3.zero, amount, 100, ExplosionType.Grenade));
 
         private static void Unprotect(params Player[] players)
         {

@@ -76,7 +76,7 @@ namespace ZamertNext.Editor
             mod.Description = form.Area("Description|Açıklama", mod.Description);
 
             form.Section("Where schematics appear|Schematic'ler nerede belirir");
-            form.Note("A schematic placed in a ProjectMER map does not need this. Positions are measured from the room: type 'zamert where' in game to read them.|ProjectMER haritasına yerleştirilmiş schematic'in buna ihtiyacı yok. Konumlar odaya göre ölçülür: oyunda 'zamert where' yazıp oku.");
+            form.Note("A schematic placed in a MER map does not need this. Positions are measured from the room: type 'zamert where' in game to read them.|MER haritasına yerleştirilmiş schematic'in buna ihtiyacı yok. Konumlar odaya göre ölçülür: oyunda 'zamert where' yazıp oku.");
             string[] schematics = UnityEngine.Object.FindObjectsOfType<Schematic>().Select(x => x.name).OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToArray();
             form.List("In rooms|Odalarda", mod.Spawns, spawn =>
             {
@@ -90,13 +90,13 @@ namespace ZamertNext.Editor
                 spawn.Rotation = form.Vector("Rotation|Dönüş", spawn.Rotation);
                 spawn.Scale = form.Vector("Size|Boyut", spawn.Scale ?? new ZVec(1f, 1f, 1f));
                 spawn.Chance = form.Number("Chance %|Olasılık %", spawn.Chance, "How likely it appears in a round.|Bir rauntta belirme olasılığı.", 0f, 100f);
-            }, () => new ZModSpawnDef { Schematic = schematics.FirstOrDefault(), Room = "Outside" });
+            }, () => new ZModSpawnDef { Schematic = schematics.FirstOrDefault(), Room = "SzExterior" });
             foreach (ZModSpawnDef spawn in ZModExporter.GuideSpawns(schematics))
                 GUILayout.Label("✔ " + spawn.Schematic + " > " + spawn.Room + ZText.Pick(" (stands under its room guide)", " (oda rehberinin altında)"), ZStyles.Small);
 
-            form.List("ProjectMER maps loaded every round|Her raunt yüklenen ProjectMER haritaları", mod.Maps, map =>
+            form.List("MER maps loaded every round|Her raunt yüklenen MER haritaları", mod.Maps, map =>
             {
-                map.Name = form.Text("Map|Harita", map.Name, "The name of a map you made with ProjectMER in game.|Oyunda ProjectMER ile yaptığın haritanın adı.", true);
+                map.Name = form.Text("Map|Harita", map.Name, "The name of a map you made with MER in game.|Oyunda MER ile yaptığın haritanın adı.", true);
                 map.Chance = form.Number("Chance %|Olasılık %", map.Chance, null, 0f, 100f);
             }, () => new ZModMapDef());
 

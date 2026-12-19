@@ -139,7 +139,6 @@ namespace ZamertNext
                 new[] { "Scp207Item", "SCP-207", "SCP-207" }, new[] { "Scp244Item", "SCP-244", "SCP-244" }, new[] { "Scp268Item", "SCP-268", "SCP-268" }, new[] { "Scp330Item", "bag of candies", "şeker torbası" },
                 new[] { "Scp500Item", "SCP-500 pill", "SCP-500 hapı" }, new[] { "SnowballItem", "snowball", "kartopu" }, new[] { "ThrowableItem", "throwable item", "atılabilir eşya" },
                 new[] { "UsableItem", "usable item", "kullanılabilir eşya" }, new[] { "AmmoItem", "ammo item", "mermi eşyası" }, new[] { "FirearmItem", "firearm", "ateşli silah" },
-                new[] { "ParticleDisruptorItem", "particle disruptor", "parçacık disruptor" },
             };
             foreach (string[] kind in kinds)
                 ListOf(kind[0], ZText.F("{0} in a player's inventory", kind[1]), ZText.FTr("envanterlerdeki {0}", kind[2]));

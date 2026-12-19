@@ -1,7 +1,7 @@
 using MEC;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
-using ProjectMER.Features.Serializable.Schematics;
+using MER.Features;
+using MER.Features.Objects;
+using MER.Features.Serializable.Schematics;
 using System;
 using System.Collections.Generic;
 using UnityEngine;

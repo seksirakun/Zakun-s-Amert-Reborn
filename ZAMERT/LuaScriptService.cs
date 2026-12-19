@@ -4,7 +4,7 @@ using LabApi.Features.Wrappers;
 using MEC;
 using MoonSharp.Interpreter;
 using PlayerRoles;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using PMERDoorType = ProjectMER.Features.Enums.DoorType;
+using MERDoorType = MER.Features.Enums.DoorType;
 
 namespace ZAMERT
 {
@@ -892,7 +892,7 @@ namespace ZAMERT
                 if (context.Interactable == null)
                     return DynValue.NewBoolean(false);
 
-                PMERDoorType doorType;
+                MERDoorType doorType;
                 if (!WorldSpawn.TryFromName(args.Count > 0 ? ToString(args[0]) : "ez", out doorType))
                     return DynValue.NewBoolean(false);
 

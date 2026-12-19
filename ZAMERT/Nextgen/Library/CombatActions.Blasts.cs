@@ -125,7 +125,7 @@ namespace ZamertNext.Library
         {
             ServerEvents.ProjectileExploding -= OnExploding;
             ServerEvents.ProjectileExploded -= OnExploded;
-            ServerEvents.ExplosionSpawning -= OnExplosion;
+            Listen(false);
             Thrown.Clear();
         }
 
@@ -136,8 +136,22 @@ namespace ZamertNext.Library
             Thrown.RemoveWhere(x => x == null);
             Thrown.Add(grenade);
 
-            ServerEvents.ExplosionSpawning -= OnExplosion;
-            ServerEvents.ExplosionSpawning += OnExplosion;
+            Listen(false);
+            Listen(true);
+        }
+
+        private static bool _listening;
+
+        private static void Listen(bool on)
+        {
+            if (on == _listening)
+                return;
+
+            _listening = on;
+            if (on)
+                ServerEvents.ExplosionSpawning += OnExplosion;
+            else
+                ServerEvents.ExplosionSpawning -= OnExplosion;
         }
 
         private static void OnExploding(ProjectileExplodingEventArgs args)

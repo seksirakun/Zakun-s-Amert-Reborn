@@ -16,7 +16,7 @@ namespace ZamertNext.Library
             position = Vector3.zero;
             if (value is List<object> list)
                 value = list.Count > 0 ? list[0] : null;
-            if (ZValues.IsNothing(value) || value is Player player && !(player.RoleBase is IFpcRole))
+            if (ZValues.IsNothing(value) || value is Player player && (!player.IsAlive || !(player.RoleBase is IFpcRole)))
                 return false;
 
             position = ZValues.ToVector(value);

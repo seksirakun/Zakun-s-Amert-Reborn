@@ -1,14 +1,14 @@
 using Interactables.Interobjects;
 using Interactables.Interobjects.DoorUtils;
 using LabApi.Features.Wrappers;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
-using ProjectMER.Features.Serializable;
+using MER.Features;
+using MER.Features.Objects;
+using MER.Features.Serializable;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
-using PMERDoorType = ProjectMER.Features.Enums.DoorType;
+using MERDoorType = MER.Features.Enums.DoorType;
 
 namespace ZAMERT
 {
@@ -16,36 +16,36 @@ namespace ZAMERT
     {
         private static readonly FieldInfo AttachedBlocks = typeof(SchematicObject).GetField("_attachedBlocks", BindingFlags.Instance | BindingFlags.NonPublic);
 
-        public static bool TryFromAuthoredId(int id, out PMERDoorType type)
+        public static bool TryFromAuthoredId(int id, out MERDoorType type)
         {
             switch (id)
             {
                 case 0:
                 case 1:
-                    type = PMERDoorType.Lcz;
+                    type = MERDoorType.Lcz;
                     return true;
                 case 2:
                 case 3:
-                    type = PMERDoorType.Hcz;
+                    type = MERDoorType.Hcz;
                     return true;
                 case 4:
                 case 5:
-                    type = PMERDoorType.Ez;
+                    type = MERDoorType.Ez;
                     return true;
                 case 6:
                 case 7:
-                    type = PMERDoorType.Bulkdoor;
+                    type = MERDoorType.Bulkdoor;
                     return true;
                 case 8:
-                    type = PMERDoorType.Gate;
+                    type = MERDoorType.Gate;
                     return true;
                 default:
-                    type = PMERDoorType.Ez;
+                    type = MERDoorType.Ez;
                     return false;
             }
         }
 
-        public static bool TryFromName(string name, out PMERDoorType type)
+        public static bool TryFromName(string name, out MERDoorType type)
         {
             switch ((name ?? string.Empty).Trim().ToLowerInvariant())
             {
@@ -53,40 +53,40 @@ namespace ZAMERT
                 case "light":
                 case "lightcontainment":
                 case "lightcontainmentdoor":
-                    type = PMERDoorType.Lcz;
+                    type = MERDoorType.Lcz;
                     return true;
                 case "hcz":
                 case "heavy":
                 case "heavycontainment":
                 case "heavycontainmentdoor":
-                    type = PMERDoorType.Hcz;
+                    type = MERDoorType.Hcz;
                     return true;
                 case "ez":
                 case "entrance":
                 case "entrancedoor":
-                    type = PMERDoorType.Ez;
+                    type = MERDoorType.Ez;
                     return true;
                 case "bulk":
                 case "bulkdoor":
                 case "heavybulk":
                 case "heavybulkdoor":
-                    type = PMERDoorType.Bulkdoor;
+                    type = MERDoorType.Bulkdoor;
                     return true;
                 case "gate":
                 case "prygate":
-                    type = PMERDoorType.Gate;
+                    type = MERDoorType.Gate;
                     return true;
                 default:
-                    type = PMERDoorType.Ez;
+                    type = MERDoorType.Ez;
                     return false;
             }
         }
 
-        public static GameObject SpawnDoor(PMERDoorType type, Vector3 position, Quaternion rotation, Vector3 scale, DoorPermissionFlags permissions, bool requireAll, bool open, bool locked)
+        public static GameObject SpawnDoor(MERDoorType type, Vector3 position, Quaternion rotation, Vector3 scale, DoorPermissionFlags permissions, bool requireAll, bool open, bool locked)
         {
             if (PrefabFor(type) == null)
             {
-                ZAMERTLogger.Warn("Door prefab for " + type + " is not ready. ProjectMER has to finish loading first.");
+                ZAMERTLogger.Warn("Door prefab for " + type + " is not ready. MER has to finish loading first.");
                 return null;
             }
 
@@ -138,16 +138,16 @@ namespace ZAMERT
             return nearest;
         }
 
-        private static DoorVariant PrefabFor(PMERDoorType type)
+        private static DoorVariant PrefabFor(MERDoorType type)
         {
             DoorVariant managed = null;
             switch (type)
             {
-                case PMERDoorType.Lcz: managed = PrefabManager.DoorLcz; break;
-                case PMERDoorType.Hcz: managed = PrefabManager.DoorHcz; break;
-                case PMERDoorType.Ez: managed = PrefabManager.DoorEz; break;
-                case PMERDoorType.Bulkdoor: managed = PrefabManager.DoorHeavyBulk; break;
-                case PMERDoorType.Gate: managed = PrefabManager.DoorGate; break;
+                case MERDoorType.Lcz: managed = PrefabManager.DoorLcz; break;
+                case MERDoorType.Hcz: managed = PrefabManager.DoorHcz; break;
+                case MERDoorType.Ez: managed = PrefabManager.DoorEz; break;
+                case MERDoorType.Bulkdoor: managed = PrefabManager.DoorHeavyBulk; break;
+                case MERDoorType.Gate: managed = PrefabManager.DoorGate; break;
             }
 
             if (managed != null)
@@ -156,11 +156,11 @@ namespace ZAMERT
             string prefabName;
             switch (type)
             {
-                case PMERDoorType.Lcz: prefabName = "LCZ BreakableDoor"; break;
-                case PMERDoorType.Hcz: prefabName = "HCZ BreakableDoor"; break;
-                case PMERDoorType.Ez: prefabName = "EZ BreakableDoor"; break;
-                case PMERDoorType.Bulkdoor: prefabName = "HCZ BulkDoor"; break;
-                case PMERDoorType.Gate: prefabName = "Spawnable Unsecured Pryable GateDoor"; break;
+                case MERDoorType.Lcz: prefabName = "LCZ BreakableDoor"; break;
+                case MERDoorType.Hcz: prefabName = "HCZ BreakableDoor"; break;
+                case MERDoorType.Ez: prefabName = "EZ BreakableDoor"; break;
+                case MERDoorType.Bulkdoor: prefabName = "HCZ BulkDoor"; break;
+                case MERDoorType.Gate: prefabName = "Spawnable Unsecured Pryable GateDoor"; break;
                 default: return null;
             }
 

@@ -29,6 +29,9 @@ namespace ZamertNext
             FillServerEvents2();
             FillWarheadEvents();
             FillScp914Events();
+            FillUpdateEvents();
+            FillUpdateEvents();
+            FillUpdateEvents();
         }
 
         private static void FillObjectiveEvents()

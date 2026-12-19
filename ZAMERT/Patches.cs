@@ -1,8 +1,8 @@
 using HarmonyLib;
 using Interactables.Interobjects;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
-using ProjectMER.Features.Serializable;
+using MER.Features;
+using MER.Features.Objects;
+using MER.Features.Serializable;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -24,7 +24,7 @@ namespace ZAMERT
                 return;
             }
 
-            string path = Path.Combine(ProjectMER.ProjectMER.MapsDir, mapName + "-ITeleporters.json");
+            string path = Path.Combine(MER.MER.MapsDir, mapName + "-ITeleporters.json");
             if (!File.Exists(path)) return;
 
             try

@@ -7,8 +7,8 @@ using Interactables.Interobjects;
 using InventorySystem.Items.Pickups;
 using MapGeneration;
 using Mirror;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using UnityEngine;
 using LightSourceToy = AdminToys.LightSourceToy;
 using PrimitiveObjectToy = AdminToys.PrimitiveObjectToy;
@@ -88,15 +88,15 @@ namespace ZamertNext.Library
 
         public static bool SchematicExists(string name)
         {
-            if (!IsPlainName(name) || string.IsNullOrEmpty(ProjectMER.ProjectMER.SchematicsDir))
+            if (!IsPlainName(name) || string.IsNullOrEmpty(MER.MER.SchematicsDir))
                 return false;
-            string folder = Path.Combine(ProjectMER.ProjectMER.SchematicsDir, name.Trim());
+            string folder = Path.Combine(MER.MER.SchematicsDir, name.Trim());
             return File.Exists(Path.Combine(folder, name.Trim() + ".json")) || File.Exists(folder + ".json");
         }
 
         public static bool MapExists(string name)
         {
-            return IsPlainName(name) && !string.IsNullOrEmpty(ProjectMER.ProjectMER.MapsDir) && File.Exists(Path.Combine(ProjectMER.ProjectMER.MapsDir, name.Trim() + ".yml"));
+            return IsPlainName(name) && !string.IsNullOrEmpty(MER.MER.MapsDir) && File.Exists(Path.Combine(MER.MER.MapsDir, name.Trim() + ".yml"));
         }
 
         public static GameObject FindPrefab(string name)
@@ -211,6 +211,8 @@ namespace ZamertNext.Library
             part.name = from.name;
             Smooth(part.GetComponent<AdminToyBase>());
             made.Add(part);
+            if (parent != null)
+                part.transform.SetLocalPositionAndRotation(from.localPosition, from.localRotation);
             if (original != null && ZParked.IsHidden(original))
                 ZVisibility.Set(part, false);
             foreach (Transform child in from)
@@ -272,7 +274,7 @@ namespace ZamertNext.Library
             HelpTr = "Basit bir şekil yapar ve geri verir, böylece saklayabilirsin. Boyut metre cinsinden gerçek genişlik, yükseklik ve derinliktir. Düzlem yatık durur, dörtgen öne bakar. 0 saniye proje bitene kadar bırakır.",
             Keywords = "create cube sphere block box yarat doğur küp küre kutu")]
         public static ZObject SpawnShape(ZContext context,
-            [ZParam("Shape", "Şekil", Choices = "cube=Cube=Küp|sphere=Sphere=Küre|cylinder=Cylinder=Silindir|capsule=Capsule=Kapsül|plane=Plane=Düzlem|quad=Quad=Dörtgen")] string shape,
+            [ZParam("Shape", "Şekil", Choices = "cube=Cube=Küp|sphere=Sphere=Küre|cylinder=Cylinder=Silindir|capsule=Capsule=Kapsül|plane=Plane=Düzlem|quad=Quad=Dörtgen|cone=Cone=Koni|triangle=Flat triangle=Düz üçgen|trianglesolid=Triangle=Üçgen|triangle90=Flat right triangle=Düz dik üçgen|triangle90solid=Right triangle=Dik üçgen")] string shape,
             [ZParam("Position", "Konum", Default = "this")] Vector3 position,
             [ZParam("Rotation", "Açı", Default = "vec(0, 0, 0)", Type = "vector")] object rotation = null,
             [ZParam("Size", "Boyut", Default = "vec(1, 1, 1)")] Vector3 size = default,
@@ -283,22 +285,27 @@ namespace ZamertNext.Library
             if (!ZSpawns.CanSpawn(context))
                 return null;
 
-            PrimitiveType type;
+            PrimitiveToyType type;
             switch ((shape ?? string.Empty).ToLowerInvariant())
             {
-                case "sphere": type = PrimitiveType.Sphere; break;
-                case "cylinder": type = PrimitiveType.Cylinder; break;
-                case "capsule": type = PrimitiveType.Capsule; break;
-                case "plane": type = PrimitiveType.Plane; break;
-                case "quad": type = PrimitiveType.Quad; break;
-                default: type = PrimitiveType.Cube; break;
+                case "sphere": type = PrimitiveToyType.Sphere; break;
+                case "cylinder": type = PrimitiveToyType.Cylinder; break;
+                case "capsule": type = PrimitiveToyType.Capsule; break;
+                case "plane": type = PrimitiveToyType.Plane; break;
+                case "quad": type = PrimitiveToyType.Quad; break;
+                case "cone": type = PrimitiveToyType.Cone; break;
+                case "triangle": type = PrimitiveToyType.Triangle; break;
+                case "trianglesolid": type = PrimitiveToyType.TriangleSolid; break;
+                case "triangle90": type = PrimitiveToyType.Triangle90; break;
+                case "triangle90solid": type = PrimitiveToyType.Triangle90Solid; break;
+                default: type = PrimitiveToyType.Cube; break;
             }
 
             Vector3 real = ObjectActions.Safe(size, 10000f);
             Vector3 scale = real;
-            if (type == PrimitiveType.Cylinder || type == PrimitiveType.Capsule)
+            if (type == PrimitiveToyType.Cylinder || type == PrimitiveToyType.Capsule)
                 scale = new Vector3(real.x, real.y / 2f, real.z);
-            else if (type == PrimitiveType.Plane)
+            else if (type == PrimitiveToyType.Plane)
                 scale = new Vector3(real.x / 10f, 1f, real.z / 10f);
 
             LabApi.Features.Wrappers.PrimitiveObjectToy toy = LabApi.Features.Wrappers.PrimitiveObjectToy.Create(Place(position), ObjectActions.Rotation(rotation), scale, null, false);
@@ -410,8 +417,8 @@ namespace ZamertNext.Library
 
         [ZAction("map.spawnschematic", "Spawn a schematic", "Schematic oluştur",
             Sentence = "Spawn the schematic {name} at {position}", SentenceTr = "{position} konumunda {name} schematic'ini oluştur",
-            Help = "Spawns a schematic from the ProjectMER folder and gives it back, so you can find parts of it or remove it. It goes away when this project ends. A name that does not exist is reported and nothing is spawned.",
-            HelpTr = "ProjectMER klasöründeki bir schematic'i oluşturur ve geri verir; böylece parçalarını bulabilir ya da silebilirsin. Bu proje bitince kaybolur. Olmayan bir ad bildirilir ve hiçbir şey oluşmaz.",
+            Help = "Spawns a schematic from the MER folder and gives it back, so you can find parts of it or remove it. It goes away when this project ends. A name that does not exist is reported and nothing is spawned.",
+            HelpTr = "MER klasöründeki bir schematic'i oluşturur ve geri verir; böylece parçalarını bulabilir ya da silebilirsin. Bu proje bitince kaybolur. Olmayan bir ad bildirilir ve hiçbir şey oluşmaz.",
             Keywords = "load place create yükle yerleştir doğur")]
         public static ZObject SpawnSchematic(ZContext context,
             [ZParam("Schematic", "Schematic", Picker = "schematic")] string name,
@@ -424,8 +431,8 @@ namespace ZamertNext.Library
 
             if (!ZSpawns.SchematicExists(name))
             {
-                context.Report(ZText.Pick(ZText.F("There is no schematic called '{0}' in the ProjectMER Schematics folder.", name),
-                    ZText.FTr("ProjectMER Schematics klasöründe '{0}' adında bir schematic yok.", name)));
+                context.Report(ZText.Pick(ZText.F("There is no schematic called '{0}' in the MER Schematics folder.", name),
+                    ZText.FTr("MER Schematics klasöründe '{0}' adında bir schematic yok.", name)));
                 return null;
             }
 
@@ -473,15 +480,15 @@ namespace ZamertNext.Library
 
         [ZAction("map.loadmap", "Load a map", "Harita yükle",
             Sentence = "Load the map {name}", SentenceTr = "{name} haritasını yükle",
-            Help = "Loads a ProjectMER map and everything in it. It is unloaded when this project ends, unless it was already loaded before. Loading a map that is already loaded loads it again.",
-            HelpTr = "Bir ProjectMER haritasını ve içindekileri yükler. Daha önceden yüklü değilse bu proje bitince kaldırılır. Zaten yüklü bir harita yeniden yüklenir.",
+            Help = "Loads a MER map and everything in it. It is unloaded when this project ends, unless it was already loaded before. Loading a map that is already loaded loads it again.",
+            HelpTr = "Bir MER haritasını ve içindekileri yükler. Daha önceden yüklü değilse bu proje bitince kaldırılır. Zaten yüklü bir harita yeniden yüklenir.",
             Keywords = "projectmer yaml yükle")]
         public static void LoadMap(ZContext context, [ZParam("Map", "Harita", Picker = "map")] string name)
         {
             if (!ZSpawns.MapExists(name))
             {
-                context.Report(ZText.Pick(ZText.F("There is no map called '{0}' in the ProjectMER Maps folder.", name),
-                    ZText.FTr("ProjectMER Maps klasöründe '{0}' adında bir harita yok.", name)));
+                context.Report(ZText.Pick(ZText.F("There is no map called '{0}' in the MER Maps folder.", name),
+                    ZText.FTr("MER Maps klasöründe '{0}' adında bir harita yok.", name)));
                 return;
             }
 

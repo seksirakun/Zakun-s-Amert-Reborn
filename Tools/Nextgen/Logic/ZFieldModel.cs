@@ -414,7 +414,7 @@ namespace ZamertNext.Studio
                 case "signal": return new ZText("No signal is used yet. Type a new name.", "Henüz hiç sinyal yok. Yeni bir ad yaz.");
                 case "animation": return new ZText("No object of this schematic has an animation.", "Bu schematic'teki hiçbir objede animasyon yok.");
                 case "audio": return new ZText("Put .ogg files into the LabAPI/audio folder of your server.", ".ogg dosyalarını sunucunun LabAPI/audio klasörüne koy.");
-                case "map": return new ZText("The server has no maps in LabAPI/configs/ProjectMER/Maps.", "Sunucuda LabAPI/configs/ProjectMER/Maps içinde harita yok.");
+                case "map": return new ZText("The server has no maps in LabAPI/configs/MER/Maps.", "Sunucuda LabAPI/configs/MER/Maps içinde harita yok.");
                 case "schematic": return new ZText("No other schematic was found. Type its name.", "Başka bir schematic bulunamadı. Adını yaz.");
                 case "classicfunction": return new ZText("No Function Executor of this schematic has a function name. Add one to an object and name its function.", "Bu schematic'te adı olan bir Function Executor fonksiyonu yok. Bir objeye ekleyip fonksiyonuna ad ver.");
                 case "groovynoise": return new ZText("No Groovy Noise of this schematic has a group name. Write one into its Script Group field.", "Bu schematic'te grup adı olan bir Groovy Noise yok. Script Group alanına bir ad yaz.");

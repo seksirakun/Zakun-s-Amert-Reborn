@@ -77,6 +77,9 @@ namespace ZamertNext.ServerTests
             yield return Timing.WaitForSeconds(0.5f);
             int tokens = RespawnWaves.PrimaryMtfWave.RespawnTokens;
             RespawnWaves.PrimaryMtfWave.RespawnTokens = 3;
+            foreach (Player player in waiting)
+                player.SetRole(RoleTypeId.Spectator);
+            t.Equal(3, waiting.Count(x => Respawning.Waves.WaveSpawner.CanBeSpawned(x.ReferenceHub)), "three wait right before the block runs");
 
             ZProject project = t.Run(null, new[] { Test.Var("spawned") }, Test.Store(t.B("waves.spawn", "Wave", "mtf"), "spawned"));
             yield return Timing.WaitForSeconds(0.5f);

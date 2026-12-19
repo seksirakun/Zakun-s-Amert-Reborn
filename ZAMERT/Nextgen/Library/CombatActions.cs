@@ -148,7 +148,8 @@ namespace ZamertNext.Library
                 return;
 
             LabApi.Features.Wrappers.Ragdoll body = LabApi.Features.Wrappers.Ragdoll.SpawnRagdoll(role, at, Quaternion.Euler(0f, turn, 0f),
-                new CustomReasonDamageHandler(string.IsNullOrWhiteSpace(reason) ? "Unknown" : reason), string.IsNullOrWhiteSpace(name) ? "Unknown" : name);
+                new CustomReasonDamageHandler(string.IsNullOrWhiteSpace(reason) ? "Unknown" : reason), string.IsNullOrWhiteSpace(name) ? "Unknown" : name,
+                null, null, ReferenceHub.TryGetHostHub(out ReferenceHub host) ? host : null);
             if (body == null)
                 context.Report(ZText.Pick(ZText.F("{0} does not leave a body.", role), ZText.FTr("{0} ceset bırakmaz.", role)));
             else
@@ -178,14 +179,14 @@ namespace ZamertNext.Library
             switch ((kind ?? string.Empty).Trim().ToLowerInvariant())
             {
                 case "sinkhole":
-                    hazard = SinkholeHazard.Spawn(at, Quaternion.identity, scale);
+                    hazard = SinkholeHazard.Create(at, Quaternion.identity, scale, false);
                     break;
                 case "cloud":
                     cloud = true;
-                    hazard = AmnesticCloudHazard.Spawn(at, Quaternion.identity, scale, seconds > 0f ? seconds : 100000f, byte.MaxValue);
+                    hazard = AmnesticCloudHazard.Create(at, Quaternion.identity, scale, seconds > 0f ? seconds : 100000f, byte.MaxValue, null, false);
                     break;
                 default:
-                    hazard = TantrumHazard.Spawn(at, Quaternion.identity, scale);
+                    hazard = TantrumHazard.Create(at, Quaternion.identity, scale, false);
                     break;
             }
 
@@ -195,9 +196,8 @@ namespace ZamertNext.Library
             hazard.Base.MaxDistance *= size;
             hazard.Base.MaxHeightDistance *= size;
             GameObject target = hazard.Base.gameObject;
-            NetworkIdentity identity = target.GetComponent<NetworkIdentity>();
-            if (identity != null && identity.netId == 0)
-                NetworkServer.Spawn(target);
+            if (!hazard.IsNetworkSpawned)
+                hazard.Spawn();
             context.Project.Own(target);
 
             if (!cloud && seconds > 0f)

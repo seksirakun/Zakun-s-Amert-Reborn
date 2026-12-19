@@ -155,7 +155,7 @@ namespace ZamertNext.Editor
             if (string.IsNullOrEmpty(path) || !Directory.Exists(path))
                 return false;
             string full = Path.GetFullPath(path).TrimEnd('/', '\\');
-            return Directory.Exists(Path.Combine(full, "ProjectMER"))
+            return Directory.Exists(Path.Combine(full, "MER"))
                 || string.Equals(Path.GetFileName(full), "configs", StringComparison.OrdinalIgnoreCase) && string.Equals(Path.GetFileName(Path.GetDirectoryName(full)), "LabAPI", StringComparison.OrdinalIgnoreCase);
         }
 
