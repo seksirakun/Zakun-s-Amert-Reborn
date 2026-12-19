@@ -75,10 +75,19 @@ namespace ZamertNext.ServerTests
                 .OrderBy(x => x.Key.Name, StringComparer.Ordinal)
                 .ToList();
 
+            List<string> thrown = new List<string>();
+            Application.LogCallback watch = (message, stack, type) =>
+            {
+                if (type == LogType.Exception && message.IndexOf("Parameter name: shader", StringComparison.Ordinal) < 0)
+                    thrown.Add(message + "\n" + stack);
+            };
+            Application.logMessageReceived += watch;
+
             foreach (KeyValuePair<ZTestAttribute, MethodInfo> pair in tests)
             {
                 Test test = new Test();
                 ZLog.ClearProblems();
+                thrown.Clear();
                 string crash = null;
                 IEnumerator<float> steps = null;
                 try { steps = (IEnumerator<float>)pair.Value.Invoke(null, new object[] { test }); }
@@ -109,6 +118,8 @@ namespace ZamertNext.ServerTests
 
                 test.Clean();
                 yield return Timing.WaitForSeconds(0.2f);
+                foreach (string error in thrown)
+                    test.True(false, "exception thrown: " + error);
                 passed += test.Passed;
                 failed += test.Failed;
                 report.Append(test.Failed == 0 ? "OK   " : "FAIL ").Append(pair.Key.Name).Append("  (").Append(test.Passed).Append(" passed, ").Append(test.Failed).AppendLine(" failed)");

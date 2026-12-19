@@ -19,6 +19,8 @@ public class CustomDoor : ZAMERTInteractable
 
     public Door Door { get; private set; }
 
+    private bool _listening;
+
     protected void Start()
     {
         Base = base.Base as CDDTO;
@@ -59,12 +61,19 @@ public class CustomDoor : ZAMERTInteractable
         PlayerEvents.InteractingDoor += OnInteractingDoor;
         PlayerEvents.DoorDamaged += OnDoorDamaged;
         ServerEvents.DoorLockChanged += OnDoorLockChanged;
+        _listening = true;
     }
 
     protected override void OnDestroy()
     {
         base.OnDestroy();
         ZAMERTPlugin.Singleton?.CustomDoors?.Remove(this);
+        if (!_listening)
+        {
+            return;
+        }
+
+        _listening = false;
         PlayerEvents.InteractingDoor -= OnInteractingDoor;
         PlayerEvents.DoorDamaged -= OnDoorDamaged;
         ServerEvents.DoorLockChanged -= OnDoorLockChanged;

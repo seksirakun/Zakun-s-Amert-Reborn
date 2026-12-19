@@ -359,7 +359,8 @@ namespace ZamertNext.ServerTests
             t.True(player.Camera.forward.z < -0.9f, "looking behind");
             Player dead = t.Dummy("l_dead", RoleTypeId.Spectator);
             yield return Timing.WaitForSeconds(0.3f);
-            t.True(Yes(t, dead, "player.LookPoint == null && player.EyePosition == null"), "a dead player looks nowhere");
+            dead.SetRole(RoleTypeId.Spectator, RoleChangeReason.RemoteAdmin, RoleSpawnFlags.None);
+            t.True(Yes(t, dead, "player.LookPoint == null && player.EyePosition == null"), "a dead player looks nowhere, role " + dead.Role);
         }
 
         [ZTest("players.health")]

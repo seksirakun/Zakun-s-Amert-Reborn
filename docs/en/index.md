@@ -1,6 +1,6 @@
 # ZAMERT manual
 
-Version 4.0.0. For map makers and server owners.
+Version 4.0.1. For map makers and server owners.
 
 **Start here:** [Install](install.md) · [Quickstart: your first mod](quickstart.md) · [Visual guide with pictures](wiki.md)
 

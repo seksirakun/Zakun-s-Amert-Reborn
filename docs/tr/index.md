@@ -1,6 +1,6 @@
 # ZAMERT kılavuzu
 
-Sürüm 4.0.0. Harita yapanlar ve sunucu sahipleri için.
+Sürüm 4.0.1. Harita yapanlar ve sunucu sahipleri için.
 
 **Buradan başla:** [Kurulum](install.md) · [Hızlı başlangıç: ilk modun](quickstart.md) · [Resimli anlatım](wiki.md)
 

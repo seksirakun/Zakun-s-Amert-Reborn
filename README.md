@@ -2,7 +2,7 @@
 
 A LabAPI plugin and Unity tools for SCP: Secret Laboratory that add game logic to MER schematics.
 
-Version 4.0.0. Author seksirakun48. Existing schematic JSON keeps the same file names and the same field names, including the old spellings (`GroovieNoise`, `AnimatorAdress`, `warheadActionType`, `dropItems`).
+Version 4.0.1. Author seksirakun48. Existing schematic JSON keeps the same file names and the same field names, including the old spellings (`GroovieNoise`, `AnimatorAdress`, `warheadActionType`, `dropItems`).
 
 ## ZAMERT Nextgen
 

@@ -20,7 +20,7 @@ namespace ZAMERT
         public override string Name => "ZAMERT";
         public override string Description => "Block logic for MER schematics. Also loads older ZAMERT and AdvancedMERTools schematic files.";
         public override string Author => "seksirakun48";
-        public override Version Version => new Version(4, 0, 0);
+        public override Version Version => new Version(4, 0, 1);
         public override Version RequiredApiVersion => new System.Version(LabApi.Features.LabApiProperties.CompiledVersion);
 
         public static ZAMERTPlugin Singleton { get; private set; }
