@@ -5,8 +5,8 @@
 ## What has to be there already
 
 - SCP: Secret Laboratory dedicated server
-- LabAPI 1.1.6 or newer
-- ProjectMER, loaded as its own plugin
+- SCP:SL 15.0 (public beta) with LabAPI 2.0
+- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases) (MER) 2026.12.14.1 or newer, loaded as its own plugin. It replaced ProjectMER; for SCP:SL 14.2.9 use ZAMERT 3.0.0
 
 ZAMERT's load priority is `Lowest`, so it attaches after MER.
 
@@ -29,7 +29,7 @@ Output: `ZAMERT\bin\Release\`. ZAMERT 3 is a drop-in replacement: the DLL has th
 
 A port-specific folder (`plugins\7777\`) also works if that is how the server is split. One copy is enough.
 
-Leave `ZAMERT\libs\ProjectMER.dll` where it is. That file is only a compile reference. The running server uses the ProjectMER plugin you installed yourself.
+Leave `ZAMERT\libs\MER.dll` where it is. That file is only a compile reference. The running server uses the MER plugin you installed yourself.
 
 ## First boot
 

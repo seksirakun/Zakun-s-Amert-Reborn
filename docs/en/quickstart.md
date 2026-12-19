@@ -4,21 +4,21 @@
 
 In about fifteen minutes you make a button that heals whoever presses it, standing on the surface, packed as a mod.
 
-You need: an SCP:SL dedicated server with ProjectMER and ZAMERT, and your ProjectMER map project in Unity with ZAMERT's tools ([Install](install.md)).
+You need: an SCP:SL dedicated server with MER and ZAMERT, and your MER map project in Unity with ZAMERT's tools ([Install](install.md)).
 
 ## 1. Get the room
 
 Start the server and type in its console:
 
 ```text
-zamert guide Outside
+zamert guide SzExterior
 ```
 
-In Unity choose **ZAMERT Nextgen > Add a room guide…** and pick `Outside.obj`. The surface appears in your scene.
+In Unity choose **ZAMERT Nextgen > Add a room guide…** and pick `SzExterior.obj`. The surface appears in your scene.
 
 ## 2. Build something
 
-1. Make a new schematic the ProjectMER way and call it `HealingButton`. Put a small red cube in it: the button. A second, bigger cube under it makes a stand.
+1. Make a new schematic the MER way and call it `HealingButton`. Put a small red cube in it: the button. A second, bigger cube under it makes a stand.
 2. In the Hierarchy, drag `HealingButton` **onto the guide**, so it becomes its child, and move it where you want it on the surface.
 
 ## 3. Say what happens

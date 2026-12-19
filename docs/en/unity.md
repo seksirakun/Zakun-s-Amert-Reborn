@@ -7,7 +7,7 @@
 The schematic root has MER's `Schematic` component. Its GameObject name is the folder name. Rename the root before you compile, not after.
 
 1. Build the mesh in the MER editor.
-2. Compile it with ProjectMER. The export directory comes from `SchematicManager.Config.ExportPath`. If that path is missing, ZAMERT falls back to `Desktop\MapEditorReborn_CompiledSchematics`.
+2. Compile it with MER. The export directory comes from `SchematicManager.Config.ExportPath`. If that path is missing, ZAMERT falls back to `Desktop\MapEditorReborn_CompiledSchematics`.
 3. Add ZAMERT components to children of that schematic.
 4. `SchematicManager > Compile All ZAMERT`.
 

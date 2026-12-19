@@ -31,7 +31,7 @@
 | `AutoRun` | false | 不再使用。保留它是为了让旧配置文件能加载。 |
 | `GroovyNoiseFireOnEnable` | true | Groovy Noise 被启用时跑一次。 |
 | `DisableSSS` | false | 不登记 ZAMERT 按键和音量滑条。 |
-| `CustomSpawnPointEnable` | true | 已经不用了：自定义出生点由 ProjectMER 处理。 |
+| `CustomSpawnPointEnable` | true | 已经不用了：自定义出生点由 MER 处理。 |
 | `MaxFunctionWaitSeconds` | 600 | Function Executor 的 `Wait` 和 `api.wait` 的上限。0 表示不封顶。 |
 | `LogSchematicSummary` | true | 每个 schematic 一行：加载了多少行，跳过了多少行。 |
 | `LuaAutoYieldInstructions` | 2500 | Lua Module 让出一帧之前能跑的指令数。 |

@@ -68,7 +68,7 @@ A function is a list of blocks with a name and inputs, to use in several places.
 
 ## Export
 
-**F7** compiles the schematics with ProjectMER, writes the classic ZAMERT files and the logic, and copies everything to the server. The server notices the new files and loads them within a second.
+**F7** compiles the schematics with MER, writes the classic ZAMERT files and the logic, and copies everything to the server. The server notices the new files and loads them within a second.
 
 - Mistakes are listed first. **Let me fix it** shows the first one. **Export anyway** sends it all; the events with a mistake stay off, everything else works.
 - Two things with the same name, or a component whose data cannot be read, stop the export: nothing is changed on the server.

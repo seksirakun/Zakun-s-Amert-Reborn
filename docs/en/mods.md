@@ -41,7 +41,7 @@ A `.zmod` file is a zip. Only the folders a mod is made of are read from it (`pa
 
 ## Making a mod in Unity
 
-You need ZAMERT's tools in your ProjectMER map project (see [Install](install.md#unity-tools)).
+You need ZAMERT's tools in your MER map project (see [Install](install.md#unity-tools)).
 
 1. Make the scene of your mod: your schematics, and server-wide packages if you want them.
 2. Add **GameObject > ZAMERT Nextgen > Mod**. Fill in its name, id, version and description.
@@ -57,18 +57,18 @@ There are three ways; use whichever fits.
 **1. A room guide (easiest).** You build right on the shape of the game's room.
 
 1. On your server, type `zamert guide all` once. It writes the shape of every room.
-2. In Unity, choose **ZAMERT Nextgen > Add a room guide…** and pick a room, for example `Outside` for the surface.
+2. In Unity, choose **ZAMERT Nextgen > Add a room guide…** and pick a room, for example `SzExterior` for the surface.
 3. Build your schematic on top of it and **place the schematic object under the guide** in the Hierarchy.
 
 In every round the schematic appears in that room, exactly where it stands in Unity. The guide itself is never exported.
 
 **2. By numbers.** In the mod component, add an entry under **In rooms**: the schematic, the room and the position in the room. Stand at the spot in game and type `zamert where` to read the room name and the numbers.
 
-**3. A ProjectMER map.** Make a map in game with ProjectMER as usual and type its name under **ProjectMER maps loaded every round**. The map file is taken from your server and packed into the mod.
+**3. A MER map.** Make a map in game with MER as usual and type its name under **MER maps loaded every round**. The map file is taken from your server and packed into the mod.
 
 Each entry can have a **chance**: a structure that appears in only some rounds.
 
-> Players can only stand and move where the game can tell their position. Far above the facility, add a ProjectMER **Waypoint** block to your schematic, as the lobby example does.
+> Players can only stand and move where the game can tell their position. Far above the facility, add a MER **Waypoint** block to your schematic, as the lobby example does.
 
 ### Sounds
 
@@ -79,10 +79,10 @@ Drag `.ogg` files into **Sounds** of the mod component. They are installed on th
 ```
 lobby.zmod
 ├─ mod.json
-├─ schematics/ZamertLobby/ZamertLobby.json            (ProjectMER's compiled schematic)
+├─ schematics/ZamertLobby/ZamertLobby.json            (MER's compiled schematic)
 ├─ schematics/ZamertLobby/ZamertLobby-Nextgen.json    (its logic)
 ├─ packages/robot.json                                (server-wide logic)
-├─ maps/mymap.yml                                     (ProjectMER maps)
+├─ maps/mymap.yml                                     (MER maps)
 └─ audio/beep.ogg
 ```
 
@@ -97,7 +97,7 @@ lobby.zmod
   "Author": "you",
   "Description": "A waiting room with a countdown.",
   "Spawns": [
-    { "Schematic": "ZamertLobby", "Room": "Outside", "Position": { "X": 0, "Y": 100, "Z": 0 }, "Chance": 100 }
+    { "Schematic": "ZamertLobby", "Room": "SzExterior", "Position": { "X": 0, "Y": 100, "Z": 0 }, "Chance": 100 }
   ],
   "Maps": [ { "Name": "mymap", "Chance": 50 } ]
 }
@@ -108,7 +108,7 @@ lobby.zmod
 | `Id` | Names the mod on the server. Letters, digits, `-` and `_`. Never change it after sharing. |
 | `Name`, `Version`, `Author`, `Description` | What server owners read. |
 | `Spawns` | Schematics placed into rooms every round: `Room`, `Position` and `Rotation` measured from the room, optional `Scale` and `Chance`. |
-| `Maps` | ProjectMER maps loaded every round, with a `Chance`. |
+| `Maps` | MER maps loaded every round, with a `Chance`. |
 
 ## When something does not work
 

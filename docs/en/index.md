@@ -1,6 +1,6 @@
 # ZAMERT manual
 
-Version 3.0.0. For map makers and server owners.
+Version 4.0.0. For map makers and server owners.
 
 **Start here:** [Install](install.md) · [Quickstart: your first mod](quickstart.md) · [Visual guide with pictures](wiki.md)
 
@@ -10,7 +10,7 @@ Version 3.0.0. For map makers and server owners.
 
 [Türkçe](../tr/index.md) · [English](index.md) · [Русский](../ru/index.md) · [中文](../zh/index.md) · [한국어](../ko/index.md)
 
-ZAMERT adds logic to SCP: SL maps. In Unity you build it from blocks such as *when this happens, do that*, on objects of a ProjectMER schematic or for the whole server. Custom items and roles, commands, menus, HUD text, zones, NPCs, lobbies and game modes are made the same way.
+ZAMERT adds logic to SCP: SL maps. In Unity you build it from blocks such as *when this happens, do that*, on objects of a MER schematic or for the whole server. Custom items and roles, commands, menus, HUD text, zones, NPCs, lobbies and game modes are made the same way.
 
 A map and its logic can be shared as a [mod](mods.md): one file that a server owner copies into a folder.
 

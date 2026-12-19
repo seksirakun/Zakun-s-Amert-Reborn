@@ -4,21 +4,21 @@
 
 大约十五分钟，你就能做出一个按钮：谁按下它就给谁回血。它摆在地表上，最后打包成一个模组。
 
-你需要：一台装好 ProjectMER 和 ZAMERT 的 SCP:SL 专用服务器，以及装好 ZAMERT 工具的 ProjectMER 地图 Unity 工程（见[安装](install.md)）。
+你需要：一台装好 MER 和 ZAMERT 的 SCP:SL 专用服务器，以及装好 ZAMERT 工具的 MER 地图 Unity 工程（见[安装](install.md)）。
 
 ## 1. 拿到房间的形状
 
 启动服务器，在服务器控制台里输入：
 
 ```text
-zamert guide Outside
+zamert guide SzExterior
 ```
 
-在 Unity 里选择 **ZAMERT Nextgen > Add a room guide…**（添加房间参考物），然后选中 `Outside.obj`。地表就会出现在你的场景里。
+在 Unity 里选择 **ZAMERT Nextgen > Add a room guide…**（添加房间参考物），然后选中 `SzExterior.obj`。地表就会出现在你的场景里。
 
 ## 2. 搭点东西
 
-1. 按 ProjectMER 的常规做法新建一个蓝图，命名为 `HealingButton`。在里面放一个红色小方块，当作按钮。下面再放一个大一点的方块当底座。
+1. 按 MER 的常规做法新建一个蓝图，命名为 `HealingButton`。在里面放一个红色小方块，当作按钮。下面再放一个大一点的方块当底座。
 2. 在 Hierarchy 窗口里，把 `HealingButton` 拖**到房间参考物上**，让它成为参考物的子物体，然后把它移到地表上你想放的位置。
 
 ## 3. 告诉它要发生什么

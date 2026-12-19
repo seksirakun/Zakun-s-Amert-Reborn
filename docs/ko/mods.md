@@ -41,7 +41,7 @@ ZAMERT는 여러분이 직접 만들었거나 수정한 파일을 덮어쓰거�
 
 ## Unity에서 모드 만들기
 
-ProjectMER 맵 프로젝트에 ZAMERT 도구가 있어야 합니다([설치](install.md#unity-도구) 참고).
+MER 맵 프로젝트에 ZAMERT 도구가 있어야 합니다([설치](install.md#unity-도구) 참고).
 
 1. 모드의 씬을 만듭니다. 스키매틱을 넣고, 원하면 서버 전체용 패키지도 넣습니다.
 2. **GameObject > ZAMERT Nextgen > Mod** 메뉴로 모드 오브젝트를 추가합니다. 이름, id, 버전, 설명을 입력합니다.
@@ -57,18 +57,18 @@ F7을 누르면 모든 것이 `.zmod` 파일 하나로 묶여 내보내기 폴�
 **1. 방 가이드(가장 쉬움).** 게임의 방 모양 위에 바로 만듭니다.
 
 1. 서버에서 `zamert guide all`을 한 번 입력합니다. 모든 방의 모양이 저장됩니다.
-2. Unity에서 **ZAMERT Nextgen > Add a room guide…** 메뉴를 고르고 방을 선택합니다. 예를 들어 지상은 `Outside`입니다.
+2. Unity에서 **ZAMERT Nextgen > Add a room guide…** 메뉴를 고르고 방을 선택합니다. 예를 들어 지상은 `SzExterior`입니다.
 3. 그 위에 스키매틱을 만들고, Hierarchy에서 **스키매틱 오브젝트를 가이드 아래에 놓습니다**.
 
 라운드마다 스키매틱은 Unity에서 놓인 위치 그대로 그 방에 나타납니다. 가이드 자체는 내보내지 않습니다.
 
 **2. 숫자로 지정.** 모드 컴포넌트에서 **방 안에** 항목에 새 줄을 추가합니다. 스키매틱, 방, 방 안의 위치를 적습니다. 게임에서 원하는 자리에 서서 `zamert where`를 입력하면 방 이름과 숫자를 알 수 있습니다.
 
-**3. ProjectMER 맵.** 평소처럼 ProjectMER로 게임 안에서 맵을 만들고, **매 라운드 불러오는 ProjectMER 맵** 항목에 그 이름을 입력합니다. 맵 파일은 서버에서 가져와 모드에 함께 담깁니다.
+**3. MER 맵.** 평소처럼 MER로 게임 안에서 맵을 만들고, **매 라운드 불러오는 MER 맵** 항목에 그 이름을 입력합니다. 맵 파일은 서버에서 가져와 모드에 함께 담깁니다.
 
 각 항목에는 **확률**을 정할 수 있습니다. 일부 라운드에서만 나타나는 구조물을 만들 수 있습니다.
 
-> 플레이어는 게임이 위치를 알 수 있는 곳에서만 서 있거나 움직일 수 있습니다. 시설에서 아주 높은 곳에 만든다면, 로비 예제처럼 스키매틱에 ProjectMER **Waypoint** 블록을 추가하세요.
+> 플레이어는 게임이 위치를 알 수 있는 곳에서만 서 있거나 움직일 수 있습니다. 시설에서 아주 높은 곳에 만든다면, 로비 예제처럼 스키매틱에 MER **Waypoint** 블록을 추가하세요.
 
 ### 사운드
 
@@ -79,10 +79,10 @@ F7을 누르면 모든 것이 `.zmod` 파일 하나로 묶여 내보내기 폴�
 ```
 lobby.zmod
 ├─ mod.json
-├─ schematics/ZamertLobby/ZamertLobby.json            (ProjectMER's compiled schematic)
+├─ schematics/ZamertLobby/ZamertLobby.json            (MER's compiled schematic)
 ├─ schematics/ZamertLobby/ZamertLobby-Nextgen.json    (its logic)
 ├─ packages/robot.json                                (server-wide logic)
-├─ maps/mymap.yml                                     (ProjectMER maps)
+├─ maps/mymap.yml                                     (MER maps)
 └─ audio/beep.ogg
 ```
 
@@ -97,7 +97,7 @@ lobby.zmod
   "Author": "you",
   "Description": "A waiting room with a countdown.",
   "Spawns": [
-    { "Schematic": "ZamertLobby", "Room": "Outside", "Position": { "X": 0, "Y": 100, "Z": 0 }, "Chance": 100 }
+    { "Schematic": "ZamertLobby", "Room": "SzExterior", "Position": { "X": 0, "Y": 100, "Z": 0 }, "Chance": 100 }
   ],
   "Maps": [ { "Name": "mymap", "Chance": 50 } ]
 }
@@ -108,7 +108,7 @@ lobby.zmod
 | `Id` | 서버에서 모드를 구분하는 이름입니다. 글자, 숫자, `-`, `_`를 씁니다. 공유한 뒤에는 절대 바꾸지 마세요. |
 | `Name`, `Version`, `Author`, `Description` | 서버 주인이 보는 정보입니다. |
 | `Spawns` | 매 라운드 방에 배치되는 스키매틱입니다. 방을 기준으로 한 `Room`, `Position`, `Rotation`과 선택 항목인 `Scale`, `Chance`가 있습니다. |
-| `Maps` | 매 라운드 불러오는 ProjectMER 맵이며, `Chance`를 가집니다. |
+| `Maps` | 매 라운드 불러오는 MER 맵이며, `Chance`를 가집니다. |
 
 ## 문제가 생겼을 때
 

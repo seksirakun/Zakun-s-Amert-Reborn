@@ -1,6 +1,6 @@
 # ZAMERT kılavuzu
 
-Sürüm 3.0.0. Harita yapanlar ve sunucu sahipleri için.
+Sürüm 4.0.0. Harita yapanlar ve sunucu sahipleri için.
 
 **Buradan başla:** [Kurulum](install.md) · [Hızlı başlangıç: ilk modun](quickstart.md) · [Resimli anlatım](wiki.md)
 
@@ -10,7 +10,7 @@ Sürüm 3.0.0. Harita yapanlar ve sunucu sahipleri için.
 
 [Türkçe](index.md) · [English](../en/index.md) · [Русский](../ru/index.md) · [中文](../zh/index.md) · [한국어](../ko/index.md)
 
-ZAMERT, SCP: SL haritalarına mantık ekler. Unity'de *şu olunca bunu yap* türünden bloklar dizersin; ister bir ProjectMER schematic'indeki objelere, ister bütün sunucuya. Özel eşya ve roller, komutlar, menüler, HUD yazıları, bölgeler, NPC'ler, lobiler ve oyun modları da böyle yapılır.
+ZAMERT, SCP: SL haritalarına mantık ekler. Unity'de *şu olunca bunu yap* türünden bloklar dizersin; ister bir MER schematic'indeki objelere, ister bütün sunucuya. Özel eşya ve roller, komutlar, menüler, HUD yazıları, bölgeler, NPC'ler, lobiler ve oyun modları da böyle yapılır.
 
 Haritayı mantığıyla birlikte [mod](mods.md) olarak paylaşabilirsin: sunucu sahibinin bir klasöre kopyaladığı tek bir dosya.
 

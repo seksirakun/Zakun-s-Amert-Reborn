@@ -34,7 +34,7 @@ Eklenti yazmazsın. **Ne olunca ne olsun** diye blok dizersin, sunucu bunu çal�
 
 | Kelime | Anlamı |
 |---|---|
-| Schematic | ProjectMER'de yaptığın obje grubu (kapı, düğme, ev). |
+| Schematic | MER'de yaptığın obje grubu (kapı, düğme, ev). |
 | Schematic mantığı | O grubun içindeki bir objeye bağlanan bloklar. |
 | Paket | Hiçbir objeye bağlı olmayan, **bütün sunucuda** çalışan bloklar (komutlar, para, roller). |
 | Mod | Hepsi tek bir `.zmod` dosyasında. Sunucuya atınca kendini kurar. |
@@ -196,10 +196,10 @@ Stüdyoda **+ Ekle… > Bu sahneyi mod yap** (ya da **GameObject > ZAMERT Nextge
 3. **Sürüm** ve **yapan**.
 4. **Açıklama.**
 5. **Odalarda + ekle:** yapının hangi odada, nerede belireceği.
-6. Her raunt yüklenecek **ProjectMER haritaları**.
+6. Her raunt yüklenecek **MER haritaları**.
 7. **Sesler:** modla gidecek `.ogg` dosyaları.
 
-> **Önemli:** modun yapını **nereye koyacağını** bilmesi lazım. En kolayı **oda rehberi**: sunucu konsoluna `zamert guide Outside` yaz, Unity'de **Add a room guide…** ile dosyayı aç ve schematic'ini rehberin **altına** sürükle. Ya da **Odalarda** altına bir kayıt ekle (oyunda `zamert where` sayıları söyler).
+> **Önemli:** modun yapını **nereye koyacağını** bilmesi lazım. En kolayı **oda rehberi**: sunucu konsoluna `zamert guide SzExterior` yaz, Unity'de **Add a room guide…** ile dosyayı aç ve schematic'ini rehberin **altına** sürükle. Ya da **Odalarda** altına bir kayıt ekle (oyunda `zamert where` sayıları söyler).
 
 Sonra <kbd>F7</kbd> bas. `ZAMERT-Mods/` klasöründe `.zmod` dosyası oluşur ve sunucuna gider. Raunt başlat, düğmeye git, <kbd>E</kbd> bas.
 
@@ -291,7 +291,7 @@ Stüdyodaki dişli ya da **ZAMERT Nextgen > Settings**.
 | Modları görmek | `zamert mods` |
 | Modu kapatmak ya da açmak | `zamert mod disable <id>` / `zamert mod enable <id>` |
 | Hata bulmak | `zamert errors` hangi blok ve neden olduğunu söyler. |
-| Oda şekli almak | `zamert guide Outside` (ya da `all`) |
+| Oda şekli almak | `zamert guide SzExterior` (ya da `all`) |
 | Bulunduğun yeri öğrenmek | `zamert where` |
 | Hazır modlar | Depodaki `Examples/Mods`: lobi, robot, yüzey bahçesi, silahlar, bir koşu oyunu. |
 

@@ -31,7 +31,7 @@
 | `AutoRun` | false | 사용하지 않습니다. 예전 설정 파일이 로드되도록 남겨 둡니다. |
 | `GroovyNoiseFireOnEnable` | true | Groovy Noise를 켜면 한 번 실행합니다. |
 | `DisableSSS` | false | ZAMERT 키와 음량 슬라이더를 등록하지 않습니다. |
-| `CustomSpawnPointEnable` | true | 더는 사용하지 않습니다. 커스텀 스폰 지점은 ProjectMER가 처리합니다. |
+| `CustomSpawnPointEnable` | true | 더는 사용하지 않습니다. 커스텀 스폰 지점은 MER가 처리합니다. |
 | `MaxFunctionWaitSeconds` | 600 | Function Executor `Wait`와 `api.wait`의 상한. 0은 상한이 없습니다. |
 | `LogSchematicSummary` | true | 스키매틱마다 한 줄씩, 몇 행을 읽었고 몇 행을 건너뛰었는지 기록합니다. |
 | `LuaAutoYieldInstructions` | 2500 | Lua Module이 한 프레임을 양보하기 전에 처리하는 명령 수. |

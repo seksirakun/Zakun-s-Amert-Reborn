@@ -24,7 +24,7 @@ Put Map Door on an empty at the place the door should stand. Rotation and scale 
 
 ![Map Door values](../assets/doors.svg)
 
-The server applies that table when the schematic spawns. ProjectMER's own enum is smaller (0-4) and does not match these numbers. ZAMERT translates. Do not renumber old `MapDoors.json` files to "fix" them.
+The server applies that table when the schematic spawns. MER's own enum is smaller (0-4) and does not match these numbers. ZAMERT translates. Do not renumber old `MapDoors.json` files to "fix" them.
 
 From Lua, at runtime, you do not go through this enum:
 
@@ -39,7 +39,7 @@ api.spawn_door("ez", x, y, z)
 
 `api.door_open(1)` and `api.door_lock(1)` affect the nearest real door within 6 metres of the script object, including doors the map already had. Pass a second number to change the range. `0` closes or unlocks.
 
-Map Door spawn uses MER's door setup: the prefab for that type, lock, permissions, then a network spawn at the object's pose. If the console says the door prefab is not ready, ProjectMER did not finish registering prefabs. ZAMERT loads last so this is normally done; a missing MER plugin is the usual cause.
+Map Door spawn uses MER's door setup: the prefab for that type, lock, permissions, then a network spawn at the object's pose. If the console says the door prefab is not ready, MER did not finish registering prefabs. ZAMERT loads last so this is normally done; a missing MER plugin is the usual cause.
 
 ## SCP-079 camera
 

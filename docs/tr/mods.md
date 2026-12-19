@@ -41,7 +41,7 @@ Bir mod, bloklarının yapabildiği her şeyi yapabilir: eşya vermek, oyuncular
 
 ## Unity'de mod yapmak
 
-ProjectMER harita projende ZAMERT'in araçları olmalı (bkz. [Kurulum](install.md#unity-araçları)).
+MER harita projende ZAMERT'in araçları olmalı (bkz. [Kurulum](install.md#unity-araçları)).
 
 1. Modunun sahnesini hazırla: schematic'lerin ve istiyorsan bütün sunucuda çalışan paketlerin.
 2. **GameObject > ZAMERT Nextgen > Mod** ekle. Adını, kimliğini, sürümünü ve açıklamasını yaz.
@@ -57,18 +57,18 @@ F7 her şeyi tek bir `.zmod` dosyasına paketler, dışa aktarma klasöründe `Z
 **1. Oda rehberi (en kolayı).** Doğrudan oyundaki odanın şeklinin üzerine inşa edersin.
 
 1. Sunucunda bir kez `zamert guide all` yaz. Her odanın şeklini dosyaya yazar.
-2. Unity'de **ZAMERT Nextgen > Add a room guide…** menüsünden bir oda seç, örneğin yüzey için `Outside`.
+2. Unity'de **ZAMERT Nextgen > Add a room guide…** menüsünden bir oda seç, örneğin yüzey için `SzExterior`.
 3. Schematic'ini onun üzerine kur ve Hierarchy'de **schematic objesini rehberin altına koy**.
 
 Schematic her rauntta o odada, tam Unity'de durduğu yerde belirir. Rehberin kendisi asla dışa aktarılmaz.
 
 **2. Sayılarla.** Mod bileşeninde **Odalarda** başlığının altına bir kayıt ekle: schematic, oda ve odadaki konum. Oyunda istediğin noktada durup `zamert where` yazarsan oda adını ve sayıları okursun.
 
-**3. ProjectMER haritası.** Oyun içinde her zamanki gibi ProjectMER ile bir harita yap ve adını **Her raunt yüklenen ProjectMER haritaları** başlığının altına yaz. Harita dosyası sunucundan alınıp modun içine paketlenir.
+**3. MER haritası.** Oyun içinde her zamanki gibi MER ile bir harita yap ve adını **Her raunt yüklenen MER haritaları** başlığının altına yaz. Harita dosyası sunucundan alınıp modun içine paketlenir.
 
 Her kayda bir **olasılık** verilebilir: böylece yapı yalnızca bazı rauntlarda belirir.
 
-> Oyuncular yalnızca oyunun konumlarını belirleyebildiği yerlerde durup hareket edebilir. Tesisin çok yükseğine bir şey koyuyorsan, lobi örneğindeki gibi schematic'ine bir ProjectMER **Waypoint** bloğu ekle.
+> Oyuncular yalnızca oyunun konumlarını belirleyebildiği yerlerde durup hareket edebilir. Tesisin çok yükseğine bir şey koyuyorsan, lobi örneğindeki gibi schematic'ine bir MER **Waypoint** bloğu ekle.
 
 ### Sesler
 
@@ -79,10 +79,10 @@ Her kayda bir **olasılık** verilebilir: böylece yapı yalnızca bazı rauntla
 ```
 lobby.zmod
 ├─ mod.json
-├─ schematics/ZamertLobby/ZamertLobby.json            (ProjectMER's compiled schematic)
+├─ schematics/ZamertLobby/ZamertLobby.json            (MER's compiled schematic)
 ├─ schematics/ZamertLobby/ZamertLobby-Nextgen.json    (its logic)
 ├─ packages/robot.json                                (server-wide logic)
-├─ maps/mymap.yml                                     (ProjectMER maps)
+├─ maps/mymap.yml                                     (MER maps)
 └─ audio/beep.ogg
 ```
 
@@ -97,7 +97,7 @@ lobby.zmod
   "Author": "you",
   "Description": "A waiting room with a countdown.",
   "Spawns": [
-    { "Schematic": "ZamertLobby", "Room": "Outside", "Position": { "X": 0, "Y": 100, "Z": 0 }, "Chance": 100 }
+    { "Schematic": "ZamertLobby", "Room": "SzExterior", "Position": { "X": 0, "Y": 100, "Z": 0 }, "Chance": 100 }
   ],
   "Maps": [ { "Name": "mymap", "Chance": 50 } ]
 }
@@ -108,7 +108,7 @@ lobby.zmod
 | `Id` | Modun sunucudaki adı. Harf, rakam, `-` ve `_`. Paylaştıktan sonra asla değiştirme. |
 | `Name`, `Version`, `Author`, `Description` | Sunucu sahiplerinin okuduğu bilgiler. |
 | `Spawns` | Her rauntta odalara yerleştirilen schematic'ler: `Room`, odaya göre ölçülen `Position` ve `Rotation`, isteğe bağlı `Scale` ve `Chance`. |
-| `Maps` | Her rauntta yüklenen ProjectMER haritaları, `Chance` ile birlikte. |
+| `Maps` | Her rauntta yüklenen MER haritaları, `Chance` ile birlikte. |
 
 ## Bir şey çalışmadığında
 

@@ -44,7 +44,7 @@ Everything is below `LabAPI/configs/ZAMERT/`.
 
 The server notices when a package, a settings file or the logic of a schematic changes, and loads it again. Only that project starts over; variables that are not saved begin anew. F7 in Unity uses exactly this: export, and the running server has the new logic a second later.
 
-Schematic **objects** are different. ProjectMER reads them when the schematic is spawned, so new objects appear the next time it is spawned.
+Schematic **objects** are different. MER reads them when the schematic is spawned, so new objects appear the next time it is spawned.
 
 ## Saved variables
 

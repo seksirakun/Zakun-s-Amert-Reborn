@@ -8,7 +8,7 @@ The mods in `Examples/Mods` of ZAMERT are complete: copy a folder into `LabAPI/c
 
 `Examples/Mods/Lobby`: players wait for the round in their own room high above the surface.
 
-- The mod places the schematic `ZamertLobby` into the room `Outside`, 100 metres up. The schematic has a **Waypoint** so that players there are shown correctly.
+- The mod places the schematic `ZamertLobby` into the room `SzExterior`, 100 metres up. The schematic has a **Waypoint** so that players there are shown correctly.
 - When it appears: **Show or hide the waiting screen** hides the game's own screen, and **Bring players into my lobby** brings everyone to the point `spawn` as Tutorial. They cannot be hurt.
 - **Player joined the server** > wait 0.5 seconds > bring `player` in too.
 - **Every few seconds** (1 second, also before the round) > if `inLobby`: if `lobbyTime < 0` show "Waiting for players… {playerCount} connected", else "The round starts in {lobbyTime} seconds" to `lobbyGuests`.

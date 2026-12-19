@@ -5,8 +5,8 @@
 ## 먼저 있어야 하는 것
 
 - SCP: Secret Laboratory 데디케이티드 서버
-- LabAPI 1.1.6 이상
-- ProjectMER. 별도 플러그인으로 설치되어 있어야 합니다.
+- SCP:SL 15.0(퍼블릭 베타)과 LabAPI 2.0
+- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases)(MER) 2026.12.14.1 이상. 별도 플러그인으로 설치되어 있어야 합니다. ProjectMER를 대체했습니다. SCP:SL 14.2.9에는 ZAMERT 3.0.0을 쓰세요.
 
 ZAMERT의 로드 우선순위는 `Lowest`입니다. 그래서 MER가 올라온 뒤에 붙습니다.
 
@@ -29,7 +29,7 @@ dotnet build ZAMERT\ZAMERT.csproj -c Release
 
 서버를 포트별 폴더로 나눠 쓴다면 해당 폴더(`plugins\7777\`)에 넣어도 됩니다. 한 벌이면 충분합니다.
 
-`ZAMERT\libs\ProjectMER.dll`은 그 자리에 두세요. 이 파일은 컴파일할 때 참조만 합니다. 실행 중인 서버는 여러분이 직접 설치한 ProjectMER 플러그인을 사용합니다.
+`ZAMERT\libs\MER.dll`은 그 자리에 두세요. 이 파일은 컴파일할 때 참조만 합니다. 실행 중인 서버는 여러분이 직접 설치한 MER 플러그인을 사용합니다.
 
 ## 첫 실행
 

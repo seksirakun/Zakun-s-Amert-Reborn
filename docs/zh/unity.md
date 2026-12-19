@@ -7,7 +7,7 @@
 Schematic 根物体上有 MER 的 `Schematic` 组件。GameObject 的名字就是文件夹名。编译前改根物体的名字。
 
 1. 在 MER 编辑器里摆网格。
-2. 用 ProjectMER 编译。导出目录来自 `SchematicManager.Config.ExportPath`。这条路径不存在时，ZAMERT 退回到 `桌面\MapEditorReborn_CompiledSchematics`。
+2. 用 MER 编译。导出目录来自 `SchematicManager.Config.ExportPath`。这条路径不存在时，ZAMERT 退回到 `桌面\MapEditorReborn_CompiledSchematics`。
 3. 在这个 schematic 的子物体上加 ZAMERT 组件。
 4. `SchematicManager > Compile All ZAMERT`。
 

@@ -68,7 +68,7 @@ Fonksiyon, birkaç yerde kullanmak için adı ve girdileri olan bir blok listesi
 
 ## Dışa aktarma
 
-**F7**, schematic'leri ProjectMER ile derler, klasik ZAMERT dosyalarını ve mantığı yazar ve her şeyi sunucuya kopyalar. Sunucu yeni dosyaları fark eder ve bir saniye içinde yükler.
+**F7**, schematic'leri MER ile derler, klasik ZAMERT dosyalarını ve mantığı yazar ve her şeyi sunucuya kopyalar. Sunucu yeni dosyaları fark eder ve bir saniye içinde yükler.
 
 - Önce hatalar listelenir. **Düzelteyim** ilk hatayı gösterir. **Yine de aktar** her şeyi gönderir; hatalı olaylar kapalı kalır, geri kalan her şey çalışır.
 - Aynı adda iki şey ya da verisi okunamayan bir bileşen aktarmayı durdurur: sunucuda hiçbir şey değişmez.

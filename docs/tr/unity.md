@@ -7,7 +7,7 @@
 Schematic kökünde MER'in `Schematic` bileşeni durur. GameObject adı klasör adıdır. Kökü derlemeden önce yeniden adlandır.
 
 1. Meshi MER editöründe kur.
-2. ProjectMER ile derle. Dışa aktarma yolu `SchematicManager.Config.ExportPath`. O yol yoksa ZAMERT `Masaüstü\MapEditorReborn_CompiledSchematics` klasörüne düşer.
+2. MER ile derle. Dışa aktarma yolu `SchematicManager.Config.ExportPath`. O yol yoksa ZAMERT `Masaüstü\MapEditorReborn_CompiledSchematics` klasörüne düşer.
 3. Bu schematic'in çocuklarına ZAMERT bileşenlerini ekle.
 4. `SchematicManager > Compile All ZAMERT`.
 

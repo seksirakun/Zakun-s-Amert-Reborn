@@ -5,8 +5,8 @@
 ## Что уже должно стоять
 
 - Выделенный сервер SCP: Secret Laboratory
-- LabAPI 1.1.6 или новее
-- ProjectMER, отдельным плагином
+- SCP:SL 15.0 (публичная бета) с LabAPI 2.0
+- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases) (MER) 2026.12.14.1 или новее, отдельным плагином. Он заменил ProjectMER; для SCP:SL 14.2.9 берите ZAMERT 3.0.0
 
 Приоритет загрузки ZAMERT - `Lowest`, поэтому он цепляется после MER.
 
@@ -29,7 +29,7 @@ dotnet build ZAMERT\ZAMERT.csproj -c Release
 
 Папка порта (`plugins\7777\`) тоже подходит, если сервер разложен так. Одной копии достаточно.
 
-`ZAMERT\libs\ProjectMER.dll` оставьте на месте. Это только ссылка для компиляции. На сервере работает тот плагин ProjectMER, который вы поставили сами.
+`ZAMERT\libs\MER.dll` оставьте на месте. Это только ссылка для компиляции. На сервере работает тот плагин MER, который вы поставили сами.
 
 ## Первый запуск
 

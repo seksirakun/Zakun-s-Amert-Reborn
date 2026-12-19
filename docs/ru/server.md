@@ -31,7 +31,7 @@
 | `AutoRun` | false | Не используется. Оставлен, чтобы загружались старые файлы конфига. |
 | `GroovyNoiseFireOnEnable` | true | Включение Groovy Noise запускает его один раз. |
 | `DisableSSS` | false | Не регистрировать клавиши ZAMERT и ползунок громкости. |
-| `CustomSpawnPointEnable` | true | Больше не используется: свои точки появления обрабатывает ProjectMER. |
+| `CustomSpawnPointEnable` | true | Больше не используется: свои точки появления обрабатывает MER. |
 | `MaxFunctionWaitSeconds` | 600 | Потолок `Wait` у Function Executor и `api.wait`. 0 - без потолка. |
 | `LogSchematicSummary` | true | Одна строка на схематик: сколько строк загружено, сколько пропущено. |
 | `LuaAutoYieldInstructions` | 2500 | Сколько инструкций Lua Module выполняет до отдачи кадра. |

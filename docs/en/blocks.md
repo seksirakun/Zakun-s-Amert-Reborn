@@ -244,13 +244,13 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 |---|---|---|
 | **Change the time a generator still needs** | Generators, Seconds | The generator counts down while somebody is working on it and goes back up while nobody is. Read the time left with generator.RemainingTime. |
 | **Fill lockers** | Lockers | Puts the items this kind of locker normally has into every empty drawer, also after the loot of the round is used up. Drawers that already have something are left alone. |
-| **Load a map** | Map | Loads a ProjectMER map and everything in it. It is unloaded when this project ends, unless it was already loaded before. Loading a map that is already loaded loads it again. |
+| **Load a map** | Map | Loads a MER map and everything in it. It is unloaded when this project ends, unless it was already loaded before. Loading a map that is already loaded loads it again. |
 | **Open or close generator covers** | Generators, Open | Use generatorsIn(room) or allGenerators to choose them. |
 | **Open or close lockers** | Lockers, Open | Opens or closes every drawer of the locker. Use lockersIn(room) or allLockers to choose them. |
 | **Remove a schematic** | Object | Removes the whole schematic that this object belongs to, with everything inside it. Give it the result of 'Spawn a schematic' or schematic("name"). |
 | **Shock with tesla gates** | Gates | Plays the shock once. Whoever stands close to the gate is hurt as usual. Leave the gates empty to use all of them. |
 | **Spawn a game prefab** | Prefab, Position, Rotation, Size | Spawns a ready-made thing of the game by its name, for example a workstation or a locker, and gives it back. Players, rooms, elevators and items cannot be spawned this way; items have their own blocks. |
-| **Spawn a schematic** | Schematic, Position, Rotation, Size | Spawns a schematic from the ProjectMER folder and gives it back, so you can find parts of it or remove it. It goes away when this project ends. A name that does not exist is reported and nothing is spawned. |
+| **Spawn a schematic** | Schematic, Position, Rotation, Size | Spawns a schematic from the MER folder and gives it back, so you can find parts of it or remove it. It goes away when this project ends. A name that does not exist is reported and nothing is spawned. |
 | **Switch generators on or off** | Generators, Running | A generator that is switched on counts as done at once. Switching it off puts its progress back to the start. |
 | **Switch tesla gates off** | Gates, Seconds | A switched off gate does not shock anybody. Seconds 0 keeps it off until you switch it on. Leave the gates empty to switch off all of them. |
 | **Switch tesla gates on** | Gates | Undoes 'Switch tesla gates off'. Leave the gates empty to switch on all of them. |

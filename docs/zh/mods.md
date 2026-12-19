@@ -41,7 +41,7 @@
 
 ## 在 Unity 里制作模组
 
-你的 ProjectMER 地图工程里需要装有 ZAMERT 的工具（见[安装](install.md#unity-工具)）。
+你的 MER 地图工程里需要装有 ZAMERT 的工具（见[安装](install.md#unity-工具)）。
 
 1. 做好模组的场景：你的蓝图，需要的话再加上作用于整个服务器的扩展包。
 2. 添加 **GameObject > ZAMERT Nextgen > Mod**。填好它的名称、id、版本和说明。
@@ -57,18 +57,18 @@ F7 会把所有内容打包成一个 `.zmod` 文件，保存到导出文件夹�
 **1. 房间参考物（最简单）。** 直接照着游戏房间的实际形状搭建。
 
 1. 在服务器上输入一次 `zamert guide all`。它会写出所有房间的形状。
-2. 在 Unity 里选择 **ZAMERT Nextgen > Add a room guide…**（添加房间参考物），挑一个房间，例如代表地表的 `Outside`。
+2. 在 Unity 里选择 **ZAMERT Nextgen > Add a room guide…**（添加房间参考物），挑一个房间，例如代表地表的 `SzExterior`。
 3. 在它上面搭你的蓝图，并在 Hierarchy 窗口里**把蓝图物体放到参考物下面**。
 
 每一回合，蓝图都会出现在那个房间里，位置和你在 Unity 里摆的一模一样。参考物本身永远不会被导出。
 
 **2. 用数字指定。** 在模组组件的**在房间中**下添加一条：蓝图、房间、房间内的位置。进游戏站到那个地方，输入 `zamert where`，就能看到房间名和数字。
 
-**3. ProjectMER 地图。** 像平常一样在游戏里用 ProjectMER 做一张地图，把它的名字填到**每回合加载的 ProjectMER 地图**下面。地图文件会从你的服务器上取来，打包进模组。
+**3. MER 地图。** 像平常一样在游戏里用 MER 做一张地图，把它的名字填到**每回合加载的 MER 地图**下面。地图文件会从你的服务器上取来，打包进模组。
 
 每一条都可以设一个**出现概率**：让建筑只在部分回合出现。
 
-> 只有在游戏能判断位置的地方，玩家才能站立和走动。如果要搭在设施上方很高的地方，请像大厅范例那样，在蓝图里加一个 ProjectMER 的 **Waypoint**（路径点）部件。
+> 只有在游戏能判断位置的地方，玩家才能站立和走动。如果要搭在设施上方很高的地方，请像大厅范例那样，在蓝图里加一个 MER 的 **Waypoint**（路径点）部件。
 
 ### 声音
 
@@ -79,10 +79,10 @@ F7 会把所有内容打包成一个 `.zmod` 文件，保存到导出文件夹�
 ```
 lobby.zmod
 ├─ mod.json
-├─ schematics/ZamertLobby/ZamertLobby.json            (ProjectMER's compiled schematic)
+├─ schematics/ZamertLobby/ZamertLobby.json            (MER's compiled schematic)
 ├─ schematics/ZamertLobby/ZamertLobby-Nextgen.json    (its logic)
 ├─ packages/robot.json                                (server-wide logic)
-├─ maps/mymap.yml                                     (ProjectMER maps)
+├─ maps/mymap.yml                                     (MER maps)
 └─ audio/beep.ogg
 ```
 
@@ -97,7 +97,7 @@ lobby.zmod
   "Author": "you",
   "Description": "A waiting room with a countdown.",
   "Spawns": [
-    { "Schematic": "ZamertLobby", "Room": "Outside", "Position": { "X": 0, "Y": 100, "Z": 0 }, "Chance": 100 }
+    { "Schematic": "ZamertLobby", "Room": "SzExterior", "Position": { "X": 0, "Y": 100, "Z": 0 }, "Chance": 100 }
   ],
   "Maps": [ { "Name": "mymap", "Chance": 50 } ]
 }
@@ -108,7 +108,7 @@ lobby.zmod
 | `Id` | 模组在服务器上的名字。只能用字母、数字、`-` 和 `_`。分享出去之后不要再改。 |
 | `Name`, `Version`, `Author`, `Description` | 服主看到的信息。 |
 | `Spawns` | 每回合放进房间的蓝图：`Room`，相对于房间计算的 `Position` 和 `Rotation`，以及可选的 `Scale` 和 `Chance`。 |
-| `Maps` | 每回合加载的 ProjectMER 地图，带一个 `Chance`。 |
+| `Maps` | 每回合加载的 MER 地图，带一个 `Chance`。 |
 
 ## 出问题时
 

@@ -4,21 +4,21 @@
 
 약 15분이면, 누른 사람의 체력을 회복시키는 버튼을 지상에 만들어 모드로 묶을 수 있습니다.
 
-필요한 것: ProjectMER와 ZAMERT가 설치된 SCP:SL 데디케이티드 서버, 그리고 ZAMERT 도구를 넣은 Unity의 ProjectMER 맵 프로젝트([설치](install.md)).
+필요한 것: MER와 ZAMERT가 설치된 SCP:SL 데디케이티드 서버, 그리고 ZAMERT 도구를 넣은 Unity의 MER 맵 프로젝트([설치](install.md)).
 
 ## 1. 방 모양 가져오기
 
 서버를 켜고 서버 콘솔에 다음을 입력합니다.
 
 ```text
-zamert guide Outside
+zamert guide SzExterior
 ```
 
-Unity에서 **ZAMERT Nextgen > Add a room guide…** 메뉴를 고르고 `Outside.obj` 파일을 선택합니다. 씬에 지상이 나타납니다.
+Unity에서 **ZAMERT Nextgen > Add a room guide…** 메뉴를 고르고 `SzExterior.obj` 파일을 선택합니다. 씬에 지상이 나타납니다.
 
 ## 2. 무언가 만들기
 
-1. ProjectMER 방식대로 새 스키매틱을 만들고 이름을 `HealingButton`으로 정합니다. 그 안에 작은 빨간색 큐브를 넣습니다. 이것이 버튼입니다. 아래에 더 큰 큐브를 하나 더 두면 받침대가 됩니다.
+1. MER 방식대로 새 스키매틱을 만들고 이름을 `HealingButton`으로 정합니다. 그 안에 작은 빨간색 큐브를 넣습니다. 이것이 버튼입니다. 아래에 더 큰 큐브를 하나 더 두면 받침대가 됩니다.
 2. Hierarchy에서 `HealingButton`을 **가이드 위로** 끌어다 놓아 가이드의 자식으로 만든 뒤, 지상에서 원하는 위치로 옮깁니다.
 
 ## 3. 무슨 일이 일어날지 정하기

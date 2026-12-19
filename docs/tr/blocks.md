@@ -244,14 +244,14 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 |---|---|---|
 | **Dolapları aç ya da kapat** | Dolaplar, Açık | Dolabın bütün gözlerini açar ya da kapatır. Seçmek için lockersIn(oda) ya da allLockers kullan. |
 | **Dolapları doldur** | Dolaplar | Bu tür dolabın normalde sahip olduğu eşyaları boş gözlere koyar, raundun eşyaları tükenmiş olsa bile. Dolu gözlere dokunulmaz. |
-| **Harita yükle** | Harita | Bir ProjectMER haritasını ve içindekileri yükler. Daha önceden yüklü değilse bu proje bitince kaldırılır. Zaten yüklü bir harita yeniden yüklenir. |
+| **Harita yükle** | Harita | Bir MER haritasını ve içindekileri yükler. Daha önceden yüklü değilse bu proje bitince kaldırılır. Zaten yüklü bir harita yeniden yüklenir. |
 | **Haritayı kaldır** | Harita | Haritanın oluşturduğu her şeyi kaldırır. Harita yüklü değilse hiçbir şey olmaz. |
 | **Jeneratör kapaklarını aç ya da kapat** | Jeneratörler, Açık | Seçmek için generatorsIn(oda) ya da allGenerators kullan. |
 | **Jeneratörleri çalıştır ya da durdur** | Jeneratörler, Çalışıyor | Çalıştırılan jeneratör hemen tamamlanmış sayılır. Durdurulursa ilerlemesi baştan başlar. |
 | **Jeneratörlerin kilidini aç ya da kilitle** | Jeneratörler, Kilidi açık | Kilitli jeneratörü açmak için oyuncuların kart göstermesi gerekir. |
 | **Jeneratörün kalan süresini değiştir** | Jeneratörler, Saniye | Jeneratör, biri üzerinde çalışırken geri sayar, kimse çalışmazken süre yeniden artar. Kalan süreyi generator.RemainingTime ile okuyabilirsin. |
 | **Oyun prefab'ı oluştur** | Prefab, Konum, Açı, Boyut | Oyunun hazır bir şeyini adıyla oluşturur (örneğin bir tezgah ya da dolap) ve geri verir. Oyuncular, odalar, asansörler ve eşyalar bu şekilde oluşturulamaz; eşyaların kendi blokları var. |
-| **Schematic oluştur** | Schematic, Konum, Açı, Boyut | ProjectMER klasöründeki bir schematic'i oluşturur ve geri verir; böylece parçalarını bulabilir ya da silebilirsin. Bu proje bitince kaybolur. Olmayan bir ad bildirilir ve hiçbir şey oluşmaz. |
+| **Schematic oluştur** | Schematic, Konum, Açı, Boyut | MER klasöründeki bir schematic'i oluşturur ve geri verir; böylece parçalarını bulabilir ya da silebilirsin. Bu proje bitince kaybolur. Olmayan bir ad bildirilir ve hiçbir şey oluşmaz. |
 | **Schematic'i sil** | Obje | Bu objenin ait olduğu schematic'i içindekilerle birlikte siler. 'Schematic oluştur' sonucunu ya da schematic("ad") ver. |
 | **Silah tezgahlarını aç ya da kapat** | Tezgahlar, Açık | Seçmek için workstationsIn(oda) ya da allWorkstations kullan. |
 | **Tesla kapılarını aç** | Kapılar | 'Tesla kapılarını kapat'ı geri alır. Kapıları boş bırakırsan hepsi açılır. |

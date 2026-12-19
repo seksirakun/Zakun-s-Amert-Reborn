@@ -7,7 +7,7 @@
 schematic 루트에는 MER의 `Schematic` 컴포넌트가 있습니다. GameObject 이름이 폴더 이름입니다. 컴파일하기 전에 루트 이름을 바꿉니다.
 
 1. MER 에디터에서 메시를 배치합니다.
-2. ProjectMER로 컴파일합니다. 내보내는 경로는 `SchematicManager.Config.ExportPath`입니다. 그 경로가 없으면 ZAMERT는 `바탕화면\MapEditorReborn_CompiledSchematics`로 갑니다.
+2. MER로 컴파일합니다. 내보내는 경로는 `SchematicManager.Config.ExportPath`입니다. 그 경로가 없으면 ZAMERT는 `바탕화면\MapEditorReborn_CompiledSchematics`로 갑니다.
 3. 이 schematic의 자식에 ZAMERT 컴포넌트를 붙입니다.
 4. `SchematicManager > Compile All ZAMERT`.
 

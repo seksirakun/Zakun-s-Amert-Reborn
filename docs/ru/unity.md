@@ -7,7 +7,7 @@
 На корне schematic стоит компонент MER `Schematic`. Имя GameObject - имя папки. Переименуйте корень до сборки.
 
 1. Соберите сетку в редакторе MER.
-2. Скомпилируйте её ProjectMER. Каталог берётся из `SchematicManager.Config.ExportPath`. Если пути нет, ZAMERT пишет в `Desktop\MapEditorReborn_CompiledSchematics`.
+2. Скомпилируйте её MER. Каталог берётся из `SchematicManager.Config.ExportPath`. Если пути нет, ZAMERT пишет в `Desktop\MapEditorReborn_CompiledSchematics`.
 3. Повесьте компоненты ZAMERT на детей этого schematic.
 4. `SchematicManager > Compile All ZAMERT`.
 

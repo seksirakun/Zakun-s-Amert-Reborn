@@ -5,8 +5,8 @@
 ## Önceden kurulu olması gerekenler
 
 - SCP: Secret Laboratory dedicated server
-- LabAPI 1.1.6 veya daha yeni
-- ProjectMER, kendi eklentisi olarak yüklü
+- LabAPI 2.0 ile SCP:SL 15.0 (public beta)
+- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases) (MER) 2026.12.14.1 veya daha yeni, kendi eklentisi olarak yüklü. ProjectMER'in yerini aldı; SCP:SL 14.2.9 için ZAMERT 3.0.0 kullan
 
 ZAMERT'in yükleme önceliği `Lowest`. MER kalktıktan sonra bağlanır.
 
@@ -29,7 +29,7 @@ dotnet build ZAMERT\ZAMERT.csproj -c Release
 
 Sunucu port klasörlerine bölünmüşse porta özel klasöre (`plugins\7777\`) de konabilir. Bir kopya yeter.
 
-`ZAMERT\libs\ProjectMER.dll` yerinde kalsın. O dosya sadece derleme referansı. Çalışan sunucu, senin kurduğun ProjectMER eklentisini kullanır.
+`ZAMERT\libs\MER.dll` yerinde kalsın. O dosya sadece derleme referansı. Çalışan sunucu, senin kurduğun MER eklentisini kullanır.
 
 ## İlk açılış
 

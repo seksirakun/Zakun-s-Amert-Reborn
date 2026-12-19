@@ -5,8 +5,8 @@
 ## 先有这些
 
 - SCP: Secret Laboratory 专用服务器
-- LabAPI 1.1.6 或更新
-- ProjectMER，作为它自己的插件装好
+- SCP:SL 15.0（公开测试版）和 LabAPI 2.0
+- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases)（MER）2026.12.14.1 或更新，作为独立插件装好。它取代了 ProjectMER；SCP:SL 14.2.9 请用 ZAMERT 3.0.0
 
 ZAMERT 的加载优先级是 `Lowest`，所以它在 MER 之后挂上。
 
@@ -29,7 +29,7 @@ dotnet build ZAMERT\ZAMERT.csproj -c Release
 
 服务器按端口拆目录时（`plugins\7777\`），放进那个目录也行。一份就够。
 
-`ZAMERT\libs\ProjectMER.dll` 留在原地。它只是编译引用。正在跑的服务器用的是你自己装的 ProjectMER 插件。
+`ZAMERT\libs\MER.dll` 留在原地。它只是编译引用。正在跑的服务器用的是你自己装的 MER 插件。
 
 ## 第一次启动
 

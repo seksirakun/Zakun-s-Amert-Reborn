@@ -34,7 +34,7 @@ You do not write a plugin. You put together blocks that say **when something hap
 
 | Word | Meaning |
 |---|---|
-| Schematic | A group of objects you build with ProjectMER (a door, a button, a house). |
+| Schematic | A group of objects you build with MER (a door, a button, a house). |
 | Schematic logic | Blocks attached to one object of that group. |
 | Package | Blocks that belong to no object and run on the **whole server** (commands, money, roles). |
 | Mod | All of it in one `.zmod` file. Drop it on a server and it installs itself. |
@@ -196,10 +196,10 @@ In the studio: **+ Add… > Make this scene a mod** (or **GameObject > ZAMERT Ne
 3. **Version** and **author**.
 4. **Description.**
 5. **In rooms + add:** which room the structure appears in, and where.
-6. **ProjectMER maps** to load every round.
+6. **MER maps** to load every round.
 7. **Sounds:** `.ogg` files that travel with the mod.
 
-> **Important:** the mod has to know **where** to put your structure. Easiest is a **room guide**: type `zamert guide Outside` in the server console, open the file in Unity with **Add a room guide…** and drag your schematic **under** the guide. Or add an entry under **In rooms** (in game, `zamert where` tells you the numbers).
+> **Important:** the mod has to know **where** to put your structure. Easiest is a **room guide**: type `zamert guide SzExterior` in the server console, open the file in Unity with **Add a room guide…** and drag your schematic **under** the guide. Or add an entry under **In rooms** (in game, `zamert where` tells you the numbers).
 
 Then press <kbd>F7</kbd>. A `.zmod` file appears in `ZAMERT-Mods/` and goes to your server. Start a round, walk to the button and press <kbd>E</kbd>.
 
@@ -291,7 +291,7 @@ The gear in the studio, or **ZAMERT Nextgen > Settings**.
 | List mods | `zamert mods` |
 | Turn a mod off or on | `zamert mod disable <id>` / `zamert mod enable <id>` |
 | Find errors | `zamert errors` says which block and why. |
-| Get the shape of a room | `zamert guide Outside` (or `all`) |
+| Get the shape of a room | `zamert guide SzExterior` (or `all`) |
 | Find where you are | `zamert where` |
 | Ready mods | `Examples/Mods` in the repository: lobby, robot, surface garden, weapons, a running game. |
 

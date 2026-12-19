@@ -31,7 +31,7 @@ Config of the classic components. It is generated on first launch. The settings 
 | `AutoRun` | false | Not used. Kept so old config files load. |
 | `GroovyNoiseFireOnEnable` | true | Enabling a Groovy Noise runs it once. |
 | `DisableSSS` | false | Do not register ZAMERT keybinds or the audio slider. |
-| `CustomSpawnPointEnable` | true | Not used any more: ProjectMER handles custom spawn points. |
+| `CustomSpawnPointEnable` | true | Not used any more: MER handles custom spawn points. |
 | `MaxFunctionWaitSeconds` | 600 | Cap for Function Executor `Wait` and for `api.wait`. 0 means no cap. |
 | `LogSchematicSummary` | true | One line per schematic: how many rows loaded, how many skipped. |
 | `LuaAutoYieldInstructions` | 2500 | Instructions before a Lua Module yields one frame. |

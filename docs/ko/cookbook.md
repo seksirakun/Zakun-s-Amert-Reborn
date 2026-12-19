@@ -8,7 +8,7 @@ ZAMERT의 `Examples/Mods`에 있는 모드들은 완성품입니다. 폴더 하�
 
 `Examples/Mods/Lobby`: 플레이어가 지상 높은 곳의 전용 방에서 라운드를 기다립니다.
 
-- 이 모드는 `ZamertLobby` 스키매틱을 `Outside` 방의 100미터 위에 배치합니다. 스키매틱에는 **Waypoint** 블록이 있어서, 거기 있는 플레이어가 올바르게 보입니다.
+- 이 모드는 `ZamertLobby` 스키매틱을 `SzExterior` 방의 100미터 위에 배치합니다. 스키매틱에는 **Waypoint** 블록이 있어서, 거기 있는 플레이어가 올바르게 보입니다.
 - 로비가 나타나면 **대기 화면 표시/숨기기** 블록이 게임의 기본 화면을 숨기고, **플레이어를 내 로비로 데려오기** 블록이 모두를 튜토리얼 역할로 `spawn` 지점에 데려옵니다. 이들은 다치지 않습니다.
 - **플레이어 서버 접속** 이벤트 > 0.5초 기다리기 > `player`도 로비로 데려옵니다.
 - **몇 초마다** 이벤트(1초 간격, 라운드 시작 전에도 실행) > `inLobby`이면: `lobbyTime < 0`일 때는 `lobbyGuests`에게 "Waiting for players… {playerCount} connected"(플레이어를 기다리는 중, 접속 인원)를 보여 주고, 그렇지 않으면 "The round starts in {lobbyTime} seconds"(라운드 시작까지 남은 초)를 보여 줍니다.

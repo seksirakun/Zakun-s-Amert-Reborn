@@ -1,8 +1,8 @@
 # ZAMERT
 
-A LabAPI plugin and Unity tools for SCP: Secret Laboratory that add game logic to ProjectMER schematics.
+A LabAPI plugin and Unity tools for SCP: Secret Laboratory that add game logic to MER schematics.
 
-Version 3.0.0. Author seksirakun48. Existing schematic JSON keeps the same file names and the same field names, including the old spellings (`GroovieNoise`, `AnimatorAdress`, `warheadActionType`, `dropItems`).
+Version 4.0.0. Author seksirakun48. Existing schematic JSON keeps the same file names and the same field names, including the old spellings (`GroovieNoise`, `AnimatorAdress`, `warheadActionType`, `dropItems`).
 
 ## ZAMERT Nextgen
 
@@ -30,17 +30,17 @@ Visual guide with screenshots: [English](docs/en/wiki.md) · [Türkçe](docs/tr/
 | `Tests/` | Offline tests and tests inside a real server. See `Tests/README.md`. |
 | `docs/` | Usage manual. |
 
-The plugin loads when a ProjectMER schematic spawns. MER owns `{Name}.json`. ZAMERT owns the siblings: `{Name}-Nextgen.json` (studio logic), `{Name}-Objects.json`, `{Name}-MapDoors.json`, `{Name}-LuaModules.json`, and the rest. Server-wide packages are in `LabAPI/configs/ZAMERT/Packages/`.
+The plugin loads when a MER schematic spawns. MER owns `{Name}.json`. ZAMERT owns the siblings: `{Name}-Nextgen.json` (studio logic), `{Name}-Objects.json`, `{Name}-MapDoors.json`, `{Name}-LuaModules.json`, and the rest. Server-wide packages are in `LabAPI/configs/ZAMERT/Packages/`.
 
 ## Server, short version
 
-Needs LabAPI 1.1.6 or newer, and ProjectMER already installed. ZAMERT loads at `LoadPriority.Lowest`, so MER is up first.
+Needs SCP:SL 15.0 (public beta), LabAPI 2.0 and [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases) (MER) 2026.12.14.1 or newer, which replaced ProjectMER. For SCP:SL 14.2.9 use ZAMERT 3.0.0. ZAMERT loads at `LoadPriority.Lowest`, so MER is up first.
 
 Copy `ZAMERT.dll` to:
 
 `%AppData%\SCP Secret Laboratory\LabAPI\plugins\global\`
 
-Put every DLL from the `dependencies` folder of the release zip in `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\global\`. Do not replace the server's ProjectMER with the DLL under `ZAMERT/libs`.
+Put every DLL from the `dependencies` folder of the release zip in `%AppData%\SCP Secret Laboratory\LabAPI\dependencies\global\`. Do not replace the server's MER with the DLL under `ZAMERT/libs`.
 
 Sounds use [AudioPlayerApi](https://github.com/Killers0992/AudioPlayerApi), which is in that folder together with NVorbis and SharpCompress. Clips go in `LabAPI\audio\`.
 
@@ -48,9 +48,9 @@ Remote Admin: `zamert help` lists everything, for example `zamert mods`, `zamert
 
 ## Unity, short version
 
-Editor 2021.3.17f1, the same editor ProjectMER's map project uses. Copy `Tools` to `Assets/ZAMERT`.
+Editor 2021.3.17f1, the same editor MER's map project uses. Copy `Tools` to `Assets/ZAMERT`.
 
-1. Compile the schematic with ProjectMER so the export folder exists. Default is `Desktop\MapEditorReborn_CompiledSchematics\{SchematicName}\`.
+1. Compile the schematic with MER so the export folder exists. Default is `Desktop\MapEditorReborn_CompiledSchematics\{SchematicName}\`.
 2. `SchematicManager > Compile All ZAMERT`.
 
 That menu writes into the folder MER just created. It does not create the folder itself.

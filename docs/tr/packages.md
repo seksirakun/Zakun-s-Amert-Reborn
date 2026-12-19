@@ -44,7 +44,7 @@ Hepsi `LabAPI/configs/ZAMERT/` altındadır.
 
 Sunucu; bir paket, bir ayar dosyası ya da bir schematic'in mantığı değişince fark eder ve onu yeniden yükler. Yalnızca o proje baştan başlar; kayıtlı olmayan değişkenler sıfırlanır. Unity'deki F7 tam olarak bunu kullanır: aktarır, çalışan sunucu bir saniye sonra yeni mantığa sahip olur.
 
-Schematic **objeleri** farklıdır. ProjectMER onları schematic doğurulurken okur; bu yüzden yeni objeler schematic bir sonraki doğurulduğunda görünür.
+Schematic **objeleri** farklıdır. MER onları schematic doğurulurken okur; bu yüzden yeni objeler schematic bir sonraki doğurulduğunda görünür.
 
 ## Kayıtlı değişkenler
 

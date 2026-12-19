@@ -31,7 +31,7 @@ Klasik bileşenlerin config'i. İlk açılışta oluşur. ZAMERT Nextgen'in ayar
 | `AutoRun` | false | Kullanılmıyor. Eski config dosyaları yüklensin diye duruyor. |
 | `GroovyNoiseFireOnEnable` | true | Groovy Noise açılınca bir kez çalışır. |
 | `DisableSSS` | false | ZAMERT tuşlarını ve ses kaydırıcısını kaydetme. |
-| `CustomSpawnPointEnable` | true | Artık kullanılmıyor: özel spawn noktalarını ProjectMER hallediyor. |
+| `CustomSpawnPointEnable` | true | Artık kullanılmıyor: özel spawn noktalarını MER hallediyor. |
 | `MaxFunctionWaitSeconds` | 600 | Function Executor `Wait` ve `api.wait` tavanı. 0, tavan yok. |
 | `LogSchematicSummary` | true | Schematic başına bir satır: kaç satır yüklendi, kaçı atlandı. |
 | `LuaAutoYieldInstructions` | 2500 | Lua Module bir kare vermeden önce işleyeceği komut sayısı. |

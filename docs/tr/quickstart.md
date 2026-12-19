@@ -4,21 +4,21 @@
 
 Yaklaşık on beş dakikada, yüzeyde duran ve basanı iyileştiren bir düğme yapıp mod olarak paketleyeceksin.
 
-Gerekenler: ProjectMER ve ZAMERT kurulu bir SCP:SL dedicated server ve Unity'de ZAMERT araçları eklenmiş ProjectMER harita projen ([Kurulum](install.md)).
+Gerekenler: MER ve ZAMERT kurulu bir SCP:SL dedicated server ve Unity'de ZAMERT araçları eklenmiş MER harita projen ([Kurulum](install.md)).
 
 ## 1. Odayı al
 
 Sunucuyu başlat ve konsoluna şunu yaz:
 
 ```text
-zamert guide Outside
+zamert guide SzExterior
 ```
 
-Unity'de **ZAMERT Nextgen > Add a room guide…** menüsünü aç ve `Outside.obj` dosyasını seç. Yüzey sahnende belirir.
+Unity'de **ZAMERT Nextgen > Add a room guide…** menüsünü aç ve `SzExterior.obj` dosyasını seç. Yüzey sahnende belirir.
 
 ## 2. Bir şey inşa et
 
-1. ProjectMER'de her zaman yaptığın gibi yeni bir schematic oluştur ve adını `HealingButton` koy. İçine küçük, kırmızı bir küp koy: düğme bu. Altına koyacağın daha büyük ikinci bir küp de ayağı olur.
+1. MER'de her zaman yaptığın gibi yeni bir schematic oluştur ve adını `HealingButton` koy. İçine küçük, kırmızı bir küp koy: düğme bu. Altına koyacağın daha büyük ikinci bir küp de ayağı olur.
 2. Hierarchy'de `HealingButton` objesini **rehberin üzerine** sürükle; böylece rehberin alt objesi (child) olur. Sonra yüzeyde istediğin yere taşı.
 
 ## 3. Ne olacağını söyle

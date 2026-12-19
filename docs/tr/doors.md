@@ -24,7 +24,7 @@ Kapının duracağı yere, boş objeye Map Door koy. O objenin dönüşü ve öl
 
 ![Map Door değerleri](../assets/doors.svg)
 
-Sunucu schematic doğunca bu tabloyu uygular. ProjectMER'in kendi enum'u daha kısadır (0-4) ve bu sayılarla uyuşmaz. ZAMERT çevirir. Eski `MapDoors.json` dosyalarının numaralarını "düzeltmek" için değiştirme.
+Sunucu schematic doğunca bu tabloyu uygular. MER'in kendi enum'u daha kısadır (0-4) ve bu sayılarla uyuşmaz. ZAMERT çevirir. Eski `MapDoors.json` dosyalarının numaralarını "düzeltmek" için değiştirme.
 
 Lua'da, çalışma anında bu enum'dan geçmezsin:
 
@@ -39,7 +39,7 @@ api.spawn_door("ez", x, y, z)
 
 `api.door_open(1)` ve `api.door_lock(1)`, script objesinin 6 metresi içindeki en yakın gerçek kapıya gider. Haritada zaten duran kapılar da dahildir. Menzili değiştirmek için ikinci sayı ver. `0` kapatır veya kilidi açar.
 
-Map Door doğuşu MER'in kapı kurulumunu kullanır: o tipe ait prefab, kilit, izin, sonra objenin pozunda network spawn. Konsol kapı prefabının hazır olmadığını söylüyorsa ProjectMER prefab kaydını bitirmemiştir. ZAMERT en son yüklendiği için bu normalde bitmiştir; alışılmış sebep MER eklentisinin eksik olmasıdır.
+Map Door doğuşu MER'in kapı kurulumunu kullanır: o tipe ait prefab, kilit, izin, sonra objenin pozunda network spawn. Konsol kapı prefabının hazır olmadığını söylüyorsa MER prefab kaydını bitirmemiştir. ZAMERT en son yüklendiği için bu normalde bitmiştir; alışılmış sebep MER eklentisinin eksik olmasıdır.
 
 ## SCP-079 kamerası
 

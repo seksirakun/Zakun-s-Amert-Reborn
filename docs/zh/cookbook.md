@@ -8,7 +8,7 @@ ZAMERT 的 `Examples/Mods` 里的模组都是完整可用的：把其中一个�
 
 `Examples/Mods/Lobby`：玩家在地表上空很高处一个专属的房间里等待回合开始。
 
-- 模组把蓝图 `ZamertLobby` 放进房间 `Outside`，位置在上方 100 米处。蓝图里有一个 **Waypoint**，这样里面的玩家才能正确显示。
+- 模组把蓝图 `ZamertLobby` 放进房间 `SzExterior`，位置在上方 100 米处。蓝图里有一个 **Waypoint**，这样里面的玩家才能正确显示。
 - 它出现时：**显示或隐藏等待画面**把游戏自带的画面隐藏掉，**把玩家带进我的大厅**把所有人以教学角色（Tutorial）带到点位 `spawn`。他们不会受到伤害。
 - **玩家加入了服务器** > 等待 0.5 秒 > 把 `player` 也带进来。
 - **每隔几秒**（1 秒，回合开始前也执行）> 如果 `inLobby`：当 `lobbyTime < 0` 时，向 `lobbyGuests` 显示“Waiting for players… {playerCount} connected”（等待玩家中，已连接 N 人），否则显示“The round starts in {lobbyTime} seconds”（回合将在 N 秒后开始）。

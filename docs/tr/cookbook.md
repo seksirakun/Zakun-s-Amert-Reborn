@@ -8,7 +8,7 @@ ZAMERT'in `Examples/Mods` klasöründeki modlar eksiksizdir: bir klasörü `LabA
 
 `Examples/Mods/Lobby`: oyuncular rauntu yüzeyin çok yukarısında, kendilerine ait bir odada bekler.
 
-- Mod, `ZamertLobby` schematic'ini `Outside` odasına, 100 metre yukarıya yerleştirir. Oradaki oyuncular doğru görünsün diye schematic'te bir **Waypoint** vardır.
+- Mod, `ZamertLobby` schematic'ini `SzExterior` odasına, 100 metre yukarıya yerleştirir. Oradaki oyuncular doğru görünsün diye schematic'te bir **Waypoint** vardır.
 - Belirdiğinde: **Bekleme ekranını göster ya da gizle** oyunun kendi ekranını gizler, **Oyuncuları kendi lobime al** da herkesi Tutorial olarak `spawn` noktasına getirir. Orada zarar göremezler.
 - **Oyuncu sunucuya katıldı** > 0.5 saniye bekle > `player` da içeri alınır.
 - **Her birkaç saniyede bir** (1 saniye, raunt başlamadan önce de) > `inLobby` ise: `lobbyTime < 0` olduğunda `lobbyGuests` oyuncularına "Waiting for players… {playerCount} connected" (oyuncular bekleniyor, kaç kişi bağlı), değilse "The round starts in {lobbyTime} seconds" (rauntun başlamasına kaç saniye kaldığı) gösterilir.
