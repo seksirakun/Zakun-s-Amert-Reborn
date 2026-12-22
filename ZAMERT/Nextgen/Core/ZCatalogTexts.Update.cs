@@ -218,6 +218,8 @@ namespace ZamertNext
             EnumLabel("RoomName", "SzGateB", "Surface Gate B", "Yüzey B Kapısı");
             EnumLabel("RoomName", "SzCassie", "Surface CASSIE room", "Yüzey CASSIE odası");
             EnumLabel("RoomName", "SzGarage", "Surface garage", "Yüzey garajı");
+            EnumLabel("RoomName", "Hcz953", "SCP-953 chamber", "SCP-953 odası");
+            EnumLabel("ElevatorGroup", "Scp953", "SCP-953 elevator", "SCP-953 asansörü");
             EnumLabel("ElevatorGroup", "Scp914", "SCP-914 elevator", "SCP-914 asansörü");
             EnumLabel("ElevatorGroup", "LczC01", "Light checkpoint C, first", "Hafif C kontrol noktası, birinci");
             EnumLabel("ElevatorGroup", "LczC02", "Light checkpoint C, second", "Hafif C kontrol noktası, ikinci");

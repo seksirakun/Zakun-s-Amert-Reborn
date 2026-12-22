@@ -1,6 +1,6 @@
 # All blocks
 
-[Manual](index.md) · [Quickstart](quickstart.md) · [Mods](mods.md) · [Cookbook](cookbook.md) · [Studio](studio.md) · [Values](values.md) · [Definitions](definitions.md) · [Packages](packages.md) · [All blocks](blocks.md) · [Commands and config](commands.md) · [For developers](developers.md)
+[Manual](index.md) · [Quickstart](quickstart.md) · [Mods](mods.md) · [Cookbook](cookbook.md) · [Studio](studio.md) · [Values](values.md) · [Definitions](definitions.md) · [Packages](packages.md) · [Panels and SCP:SL 15.0](game15.md) · [All blocks](blocks.md) · [Commands and config](commands.md) · [For developers](developers.md)
 
 Everything the studio offers. Titles are shown as the studio shows them. Generated from the block list of the server.
 
@@ -117,6 +117,9 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | Block | Fields | What it does |
 |---|---|---|
 | **Give a status effect** | Players, Effect, Strength, Seconds | The strength goes from 1 to 255; what it means depends on the effect. 0 seconds keeps the effect until the player dies. Giving the effect again replaces the old one. |
+| **Outline an item on the ground** | Item on the ground, Color, Seconds, Through walls, Who sees it, Thickness, Fill the item, Name | A coloured line around an item that lies on the ground, if you like also visible through walls. It goes away when somebody takes the item. |
+| **Outline players** | Players, Color, Seconds, Through walls, Who sees it, Thickness, Fill the body, Name | A coloured line around the body, if you like also visible through walls. It stays when the player changes role. |
+| **Remove outlines** | Players, Name, Item on the ground | Only outlines of this project. An empty name removes all of them. Give an item on the ground to clear that one too. |
 | **Take a status effect away** | Players, Effect |  |
 | **Take all status effects away** | Players | Good and bad effects both go. This also ends freezing, invisibility and speed changes. |
 
@@ -142,10 +145,29 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **Remove announcements** | Players | Removes every announcement that is still on the screen. |
 | **Show a HUD element** | HUD element, Players | Shows an element made in the HUD list of the project. It stays until you hide it. Its 'Visible when' condition still applies. |
 | **Show a hint** | Players, Text, Seconds | Without a HUD a new hint replaces the one before it. Next to a HUD the newest three are shown under each other. |
+| **Show a hint with the player's own key** | Players, Text, Key, Seconds | [key] in the text becomes the key this player has chosen for the menu entry, so the hint is right for everybody. The HUD steps aside while the hint is on the screen. |
 | **Show a text on the screen** | Players, Text, Height, Alignment, Size, Seconds, Name | A text without a HUD element. Showing another one with the same name replaces it, and an empty text removes it. |
 | **Show an announcement** | Players, Text, Seconds, Replace earlier ones | The big message at the top of the screen. Turn on 'Replace earlier ones' to remove the announcements still on the screen. |
 | **Start a countdown** | Players, Seconds, Text, Signal at the end, Height, Alignment, Size, Name | Shows the time that is left and sends the signal once at 0. Starting one with the same name replaces it. |
 | **Write to the player console** | Players, Text, Color | The player opens the console with the key below Escape. |
+
+### Panels on the screen
+
+| Block | Fields | What it does |
+|---|---|---|
+| **Change a panel** | Name, Players, Text, Title | Works on a panel or table that is on the screen. An empty title leaves the title as it is. |
+| **Cinema bars** | Players, On, Color, Seconds to slide | Two bars slide in at the top and the bottom of the screen, as in a film scene. |
+| **Fade back** | Players, Seconds | Ends a fade of this project. |
+| **Fade the screen** | Players, Color, Seconds to cover, Seconds covered, Seconds to come back | The whole screen slowly turns into one colour and back. Useful when moving players. 0 seconds keeps it until 'Fade back'. |
+| **Fill a bar over time** | Players, Title, Seconds, Signal at the end, From percent, To percent, Place, Color, Letter size, Width, Name | The bar moves by itself, goes away at the end and sends the signal once. Remove it before the end and the signal is never sent. [time] in the title becomes the time that is left. |
+| **Remove a panel** | Name, Players | Works for panels, tables, bars, titles and fades of this project. An empty name removes all of them. |
+| **Set a bar** | Name, Players, Percent, Title | Works on a bar that is on the screen. An empty title leaves the title as it is. |
+| **Show a bar** | Players, Title, Percent, Place, Seconds, Color, Letter size, Width, Name | A bar that is as full as you say. Change it later with 'Set a bar'. |
+| **Show a big title** | Players, Title, Line below, Seconds, Color, Letter size | Big letters in the upper middle of the screen that fade in and out, with a smaller line below. |
+| **Show a notification** | Players, Text, Title, Seconds, Color, Place | A small box that fades in and out. Several stand under each other, the oldest goes away when there are more than five. |
+| **Show a panel** | Players, Title, Text, Place, Seconds, Color, Letter size, Width, Name | A box with a title and a text. Panels at the same place are stacked under each other. Players can turn these panels off in the game settings. |
+| **Show a ranking** | Players, Who is ranked, Variable, Title, How many, Place, Seconds, Color, Name | Sorts players by a variable that is separate for every player, the highest first. It keeps itself up to date while it is on the screen. |
+| **Show a table** | Players, Title, Rows, Place, Seconds, Color, Letter size, Width, Name | Every line is a row. Put \| between the columns, for example: Kills \| 12. |
 
 ### Sound
 
@@ -243,11 +265,13 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | Block | Fields | What it does |
 |---|---|---|
 | **Change the time a generator still needs** | Generators, Seconds | The generator counts down while somebody is working on it and goes back up while nobody is. Read the time left with generator.RemainingTime. |
+| **Change where a map teleport leads** | Teleport, Target | The old targets come back when this project stops. |
 | **Fill lockers** | Lockers | Puts the items this kind of locker normally has into every empty drawer, also after the loot of the round is used up. Drawers that already have something are left alone. |
 | **Load a map** | Map | Loads a MER map and everything in it. It is unloaded when this project ends, unless it was already loaded before. Loading a map that is already loaded loads it again. |
 | **Open or close generator covers** | Generators, Open | Use generatorsIn(room) or allGenerators to choose them. |
 | **Open or close lockers** | Lockers, Open | Opens or closes every drawer of the locker. Use lockersIn(room) or allLockers to choose them. |
 | **Remove a schematic** | Object | Removes the whole schematic that this object belongs to, with everything inside it. Give it the result of 'Spawn a schematic' or schematic("name"). |
+| **Send players to a map teleport** | Players, Teleport | Puts the players where they would come out. When several teleports share the id, each player gets a random one. |
 | **Shock with tesla gates** | Gates | Plays the shock once. Whoever stands close to the gate is hurt as usual. Leave the gates empty to use all of them. |
 | **Spawn a game prefab** | Prefab, Position, Rotation, Size | Spawns a ready-made thing of the game by its name, for example a workstation or a locker, and gives it back. Players, rooms, elevators and items cannot be spawned this way; items have their own blocks. |
 | **Spawn a schematic** | Schematic, Position, Rotation, Size | Spawns a schematic from the MER folder and gives it back, so you can find parts of it or remove it. It goes away when this project ends. A name that does not exist is reported and nothing is spawned. |
@@ -255,6 +279,7 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **Switch tesla gates off** | Gates, Seconds | A switched off gate does not shock anybody. Seconds 0 keeps it off until you switch it on. Leave the gates empty to switch off all of them. |
 | **Switch tesla gates on** | Gates | Undoes 'Switch tesla gates off'. Leave the gates empty to switch on all of them. |
 | **Switch weapon workstations on or off** | Workstations, On | Use workstationsIn(room) or allWorkstations to choose them. |
+| **Turn a map teleport on or off** | Teleport, On | A teleport that is off lets players walk through it. It is on again when this project stops. |
 | **Unload a map** | Map | Removes everything the map spawned. Nothing happens when the map is not loaded. |
 | **Unlock or lock generators** | Generators, Unlocked | A locked generator needs a keycard before players can open it. |
 
@@ -308,6 +333,12 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **Start SCP-914** |  | Upgrades what lies in the intake chamber, just as if a player had turned the key. Nothing happens while it is already working. |
 | **Turn the SCP-914 knob** | Setting | Rough ruins things, Very fine makes them the best. |
 
+### SCP abilities
+
+| Block | Fields | What it does |
+|---|---|---|
+| **Disguise SCP-953** | Players, Role, Pay with essence | Works on players who are SCP-953. Choose SCP-953 to show the real form. The result tells if at least one of them changed. |
+
 ### Server
 
 | Block | Fields | What it does |
@@ -323,6 +354,15 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **Unmute players** | Players | Lets players speak again after 'Mute players'. Mutes given by the server's admins stay. Needs AllowModeration in the config. |
 | **Write in the admin chat** | Text | Only players who can use the admin chat see it. |
 | **Write to the server console** | Text | Useful to see what a script is doing. |
+
+### Phones and recordings
+
+| Block | Fields | What it does |
+|---|---|---|
+| **Hang up a phone** | Phone | Ends the ringing or the call of this phone. When only one other phone is left in the call, the game hangs that one up too. |
+| **Make a phone ring** | Phone | The phone rings like a real call. Whoever presses the key on it answers. It stops by itself after a while. |
+| **Pick up a phone** | Phone, Seconds to stay open | Everybody close to a connected phone hears those at the other connected phones. The game hangs up after a while of silence, unless you give the seconds to stay open. |
+| **Play a recording** | Near | Starts the audio log of the facility that is closest to the place. Nothing happens while it is already playing. The result tells if it was started. |
 
 ### Classic ZAMERT components
 
@@ -404,6 +444,7 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **Player is about to change their display name** | `player`, `oldNickname`, `newNickname` | Happens when a player's name shown to others changes. You can replace the new name. Cancel the event and it does not happen. |
 | **Player is about to toggle noclip** | `player`, `newNoclipState` | Happens when a player presses the noclip key, even without permission. Cancel it to leave things as they are; allow the event to let them fly. |
 | **Player is checked for being seen** | `player`, `target`, `isVisible` | Happens many times per second, for every pair of players, while the server decides who sees whom. Change 'isVisible' to hide or show a player to one other player. *(advanced)* |
+| **Player is leaving the server** | `player` | Happens just before a player is gone, while their items and position can still be read. |
 | **Player joined the server** | `player` | Happens once when a player has connected and is ready to play. They have no role yet, so do not give items here; wait for the role change. |
 | **Player jumped** | `player`, `jumpStrength` | Happens each time a player jumps. 'jumpStrength' is the upward speed of the jump. |
 | **Player left the server** | `player` | Happens when a player disconnects, for any reason. Their name and account id can still be read, but their items and position may already be gone. |
@@ -450,6 +491,7 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 
 | Event | Gives | What it does |
 |---|---|---|
+| **A shot is about to hurt** | `player`, `firearmItem`, `hitregModuleBase` | Happens when a gun has hit something and the damage is about to be applied. Cancel the event and it does not happen. |
 | **Blood splash appeared** | `player`, `attacker`, `hitPosition`, `raycastStart` | Happens right after a blood splash appeared. *(advanced)* |
 | **Blood splash is about to appear** | `player`, `attacker`, `hitPosition`, `raycastStart` | Happens when a shot player bleeds onto a wall or floor. You can move the splash. Cancel it and there is no blood. *(advanced)* |
 | **Bullet hole appeared** | `player`, `decalType`, `hitPosition`, `raycastStart` | Happens right after a bullet hole mark appeared. *(advanced)* |
@@ -492,14 +534,20 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 
 | Event | Gives | What it does |
 |---|---|---|
+| **A CASSIE announcement finished** |  | Happens when an announcement has been heard to the end. |
+| **A CASSIE announcement is about to be queued** |  | Happens before any CASSIE announcement is put in the queue. Cancel the event and it does not happen. |
+| **A CASSIE announcement is about to be stopped** |  | Happens before an announcement is taken out of the queue or cut off. Cancel the event and it does not happen. |
+| **A CASSIE announcement is about to play** |  | Happens before a queued announcement starts to be heard. Cancel the event and it does not happen. |
+| **A CASSIE announcement started** |  | Happens when an announcement has started to be heard. |
+| **A CASSIE announcement was queued** |  | Happens after a CASSIE announcement was put in the queue. |
+| **A CASSIE announcement was stopped** |  | Happens after an announcement was taken out of the queue or cut off. |
 | **Announcer announced an SCP death** | `player`, `announcement`, `damage`, `damageType`, `weapon`, `isHeadshot` | Happens right after CASSIE announced the termination of an SCP. |
 | **Announcer is about to announce an SCP death** | `player`, `announcement`, `damage`, `damageType`, `weapon`, `isHeadshot` | Happens when an SCP dies and CASSIE is about to announce that it was terminated. You can change or silence the text. Cancel the event and it does not happen. |
-| **Announcer is about to speak (never happens)** | `words`, `makeHold`, `makeNoise`, `customAnnouncement`, `customSubtitles` | This version of the game never reports CASSIE announcements, so your blocks never run. Cancelling it has nothing to stop. *(advanced)* |
-| **Announcer spoke (never happens)** | `words`, `makeHold`, `makeNoise`, `customAnnouncement`, `customSubtitles` | This version of the game never reports CASSIE announcements, so your blocks never run. *(advanced)* |
 | **Player finished speaking on the intercom** | `player`, `state` | Happens when an intercom speech ends and the intercom starts to recharge. |
 | **Player is about to hear another player** | `player`, `sender` | Happens for every voice packet a player is about to receive from another player. Cancelling it makes this listener not hear that sender. *(advanced)* |
 | **Player is about to speak** | `player` | Happens for every voice packet a player sends. Cancelling it silences that packet for everybody. *(advanced)* |
 | **Player is speaking on the intercom** | `player`, `state` | Happens many times per second while a player speaks into the facility intercom. Cancel it and they are not heard over it. |
+| **The CASSIE queue was cleared** |  | Happens when all waiting announcements are removed at once. |
 
 ### Items and pickups
 
@@ -609,16 +657,18 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 
 | Event | Gives | What it does |
 |---|---|---|
+| **A thrown keycard is about to open a door** | `door`, `keycard`, `canOpen` | Happens when a thrown keycard reaches a door. You can decide whether it may open it. Cancel the event and it does not happen. |
+| **A thrown keycard used a door** | `door`, `keycard` | Happens after a thrown keycard used a door. |
 | **Checkpoint gate is about to go to its next step** | `checkpointDoor`, `currentSequence`, `newSequence` | Happens when a checkpoint gate between zones moves through its steps: waiting, access granted, open, about to close. You can change the next step. Cancel the event and it does not happen. |
 | **Checkpoint gate went to its next step** | `checkpointDoor`, `currentSequence` | Happens right after a checkpoint gate went to its next step. |
 | **Door is about to be repaired** | `door`, `remainingHealth` | Happens when a broken door is about to be fixed. You can change the health it gets back. Cancel the event and it does not happen. |
-| **Door is about to take damage** | `door`, `damage`, `damageType` | Happens when a door that can break is hit by weapons, grenades or SCP-096. You can change the damage or its kind. Cancel the event and it does not happen. |
 | **Door lock changed** | `door`, `prevLockReason`, `lockReason` | Happens when the reasons that lock a door change: SCP-079, lockdown, warhead, an admin, a script. Both the old and the new reasons are given. |
-| **Door took damage** | `door`, `damage`, `damageType` | Happens right after a door took damage. |
 | **Door was repaired** | `door`, `remainingHealth` | Happens right after a broken door was repaired. |
 | **Elevator moved to its next step** | `elevator`, `oldSequence`, `newSequence` | Happens when an elevator goes through its steps: starting, door closing, moving, arriving, door opening, ready. |
 | **Player called an elevator** | `player`, `elevator`, `panel` | Happens right after a player sent an elevator on its way. |
+| **Player damaged a door** | `player`, `door`, `damage`, `damageType` | Happens after a door that can break took damage. |
 | **Player is about to call an elevator** | `player`, `elevator`, `panel` | Happens when a player presses an elevator button, inside or outside, even while it is busy or locked (then it starts out cancelled). Cancel it and the elevator stays; allow the event to send it anyway. |
+| **Player is about to damage a door** | `player`, `door`, `damage`, `damageType` | Happens when a door that can break is about to take damage. The player is empty when nobody caused it. You can change the damage or its kind. Cancel the event and it does not happen. |
 | **Player is about to use a door** | `player`, `door`, `canOpen` | Happens when a player presses a door button, even if the door will not open. You can force the door to open or to stay shut. Cancel the event and it does not happen. |
 | **Player used a door** | `player`, `door`, `canOpen` | Happens right after a player used a door. It says whether the door was able to open. |
 
@@ -635,9 +685,17 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 
 | Event | Gives | What it does |
 |---|---|---|
+| **A player got into an elevator** | `player`, `elevator` | Happens when a player enters an elevator car. |
+| **A player got out of an elevator** | `player`, `elevator` | Happens when a player leaves an elevator car. |
+| **A player left a waypoint area** | `player`, `waypoint` | Happens when a player leaves the area of a waypoint object. |
+| **A player stepped onto a waypoint area** | `player`, `waypoint` | Happens when a player enters the area of a waypoint object. |
 | **A tesla gate started warming up** | `player`, `tesla` | Happens once when a tesla gate starts warming up because a player came near. *(advanced)* |
 | **Admin is about to press a shooting target button** | `player`, `shootingTarget` | Happens when an admin with the facility management permission presses a button of a shooting target. Other players cannot press them. Cancel the event and it does not happen. |
 | **Admin pressed a shooting target button** | `player`, `shootingTarget` | Happens right after an admin pressed a button of a shooting target. |
+| **An item got into a waypoint area** | `pickup`, `waypoint` | Happens when an item on the ground enters the area of a waypoint object. |
+| **An item got into an elevator** | `pickup`, `elevator` | Happens when an item lying on the ground is now inside an elevator car. |
+| **An item left a waypoint area** | `pickup`, `waypoint` | Happens when an item on the ground leaves the area of a waypoint object. |
+| **An item left an elevator** | `pickup`, `elevator` | Happens when an item on the ground is no longer inside an elevator car. |
 | **Generator finished charging** | `generator` | Happens right after a generator was charged and switched on. When all are on, SCP-079 can be recontained with the button in its room. |
 | **Generator is about to finish charging** | `generator` | Happens when the charge of a generator is complete and it is about to switch on for good. Cancel it and it waits, asking again every moment until you allow it. |
 | **Map is about to be built** | `seed` | Happens while the facility of a new round is laid out, before anyone plays; set 'seed' to get a layout you know. Cancel it and there is no facility at all, so never do that. Only package scripts get it. |
@@ -672,6 +730,8 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **Player unlocked a generator** | `player`, `generator` | Happens right after a player unlocked a generator with a keycard. |
 | **Player used a locker** | `player`, `locker`, `chamber`, `canOpen` | Happens right after a player used a locker door. 'canOpen' says whether it was able to move. |
 | **Players are standing in a hazard** | `affectedPlayers`, `hazard` | Happens many times per second while at least one player stands in a harmful area. The list holds everyone inside it. *(advanced)* |
+| **When a map teleport has moved a player** | `player`, `teleport`, `target`, `position` | Runs after a teleport of MapEditorReborn has moved a player. |
+| **When a map teleport is about to move a player** | `player`, `teleport`, `target`, `position` | Runs when a player steps into a teleport of MapEditorReborn that is ready, before the player is moved. You can stop it. |
 | **When this starts** |  | In a schematic: right after it spawned. In a package: at the start of every round. |
 
 ### Round
@@ -724,7 +784,7 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **Light Containment decontamination is about to start** |  | Happens when the decontamination of the Light Containment Zone is about to begin; doors lock and gas fills the zone. Cancel the event and it does not happen. |
 | **Light Containment decontamination started** |  | Happens right after the decontamination of the Light Containment Zone started. |
 | **Light Containment decontamination warning** | `phase` | Happens each time the announcer warns about the coming decontamination. 'phase' says which warning it is, counting from 0. |
-| **Player is about to open the warhead button cover** | `player` | Happens when a player tries to open the cover of the warhead button on the surface; without the right keycard it starts out cancelled. Cancel it to keep it shut, or allow the event to open it anyway. |
+| **Player is about to open the warhead button cover** | `player`, `canOpen` | Happens when a player tries to open the cover of the warhead button on the surface; without the right keycard it starts out cancelled. Cancel it to keep it shut, or allow the event to open it anyway. |
 | **Player is about to pull the warhead lever** | `player`, `enabled` | Happens when a player moves the lever of the panel in the warhead silo. 'enabled' is the new position of the lever. Cancel the event and it does not happen. |
 | **Player opened the warhead button cover** | `player` | Happens right after a player opened the protective cover of the warhead button. |
 | **Player pulled the warhead lever** | `player`, `enabled` | Happens right after a player moved the lever of the warhead panel. |
@@ -759,25 +819,29 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **A player is about to stop watching SCP-173** | `target`, `player` | Happens when a player looks away or can no longer see SCP-173. The target is the former watcher. Cancel it and they keep holding SCP-173 still. *(advanced)* |
 | **A player started watching SCP-173** | `target`, `player` | Happens right after a player started watching SCP-173. The target is the watcher. *(advanced)* |
 | **A player stopped watching SCP-173** | `target`, `player` | Happens right after a player stopped watching SCP-173. The target is the former watcher. *(advanced)* |
+| **A scan by SCP-079 found nobody** | `player`, `teams`, `zones` | Happens when a scan of SCP-079 finds nobody. |
+| **A scan by SCP-079 found somebody** | `player`, `teams`, `zones`, `target` | Happens when a scan of SCP-079 finds a player, who is given as the target. |
 | **An SCP lost its hume shield** | `player` | Happens when the hume shield of an SCP drops to zero. Until it comes back, the SCP takes damage to its health. |
 | **SCP-049 is about to finish reviving a corpse** | `ragdoll`, `target`, `player` | Happens when the revival is complete and the dead player is about to come back as SCP-049-2. You can pick who comes back. Cancel the event and it does not happen. |
 | **SCP-049 is about to sense a player** | `target`, `player` | Happens when SCP-049 marks the player it is looking at with its Sense ability. You can pick another target. Cancel the event and it does not happen. |
 | **SCP-049 is about to start reviving a corpse** | `canResurrect`, `ragdoll`, `target`, `player` | Happens when SCP-049 starts the revival of a corpse, which takes some seconds. You can allow or forbid it. Cancel the event and it does not happen. |
-| **SCP-049 is about to touch a player** | `player`, `target`, `instantKill`, `isSenseTarget`, `cooldownTime` | Happens when SCP-049 hits a player with its touch. You can decide whether it kills at once and change the cooldown. Cancel the event and it does not happen. |
+| **SCP-049 is about to touch a player** | `player`, `target`, `attacker`, `instantKill`, `isSenseTarget`, `cooldownTime` | Happens when SCP-049 hits a player with its touch. You can decide whether it kills at once and change the cooldown. Cancel the event and it does not happen. |
 | **SCP-049 is about to use the Doctor's Call** | `player` | Happens when SCP-049 uses the Doctor's Call: for 20 seconds its zombies see where it is, and those within 10 metres of it rebuild a hume shield. Cancel the event and it does not happen. |
 | **SCP-049 killed the player it sensed** | `player`, `target` | Happens when SCP-049 kills the player it marked with Sense. |
 | **SCP-049 lost the player it sensed** | `player`, `target` | Happens when the Sense mark ends without a kill: the time ran out, SCP-049 lost sight of the player or it hit someone else. |
 | **SCP-049 revived a corpse** | `target`, `player` | Happens right after a dead player came back as SCP-049-2. The target is the revived player. |
 | **SCP-049 sensed a player** | `target`, `player` | Happens right after SCP-049 marked a player with Sense. |
-| **SCP-049 touched a player** | `player`, `target`, `instantKill`, `isSenseTarget` | Happens right after SCP-049 touched a player. It says if the touch killed at once and if the victim was marked by Sense. |
+| **SCP-049 touched a player** | `player`, `target`, `attacker`, `instantKill`, `isSenseTarget` | Happens right after SCP-049 touched a player. It says if the touch killed at once and if the victim was marked by Sense. |
 | **SCP-049 used the Doctor's Call** | `player` | Happens right after SCP-049 used the Doctor's Call. |
-| **SCP-079 blacked out a room** | `player`, `room` | Happens right after SCP-079 turned off the lights of a room. |
+| **SCP-079 blacked out a room** | `player`, `lightsController`, `room` | Happens right after SCP-079 turned off the lights of a room. |
 | **SCP-079 blacked out a zone** | `player`, `zone` | Happens right after SCP-079 turned off the lights of a whole zone. |
+| **SCP-079 chose a team to scan** | `player`, `team`, `active` | Happens when SCP-079 ticks or unticks a team in the scan menu. |
+| **SCP-079 chose a zone to scan** | `player`, `zone`, `active` | Happens when SCP-079 ticks or unticks a zone in the scan menu. |
 | **SCP-079 ended a room lockdown** | `player`, `room` | Happens right after SCP-079 released a room lockdown. |
 | **SCP-079 fired a tesla gate** | `player`, `tesla` | Happens right after SCP-079 made a tesla gate fire. |
 | **SCP-079 gained experience** | `player`, `amount`, `reason`, `subject` | Happens right after SCP-079 earned experience points. |
 | **SCP-079 is about to be recontained** | `player`, `activator` | Happens when the overcharge is about to destroy SCP-079: after all generators are on and someone pressed the button in its room, or when it is the last SCP left. Cancel it and SCP-079 survives. |
-| **SCP-079 is about to black out a room** | `player`, `room` | Happens when SCP-079 turns off the lights of a room for a while. Cancel the event and it does not happen. |
+| **SCP-079 is about to black out a room** | `player`, `lightsController`, `room` | Happens when SCP-079 turns off the lights of a room for a while. Cancel the event and it does not happen. |
 | **SCP-079 is about to black out a zone** | `player`, `zone` | Happens when SCP-079 turns off the lights of a whole facility zone for a while. Cancel the event and it does not happen. |
 | **SCP-079 is about to end a room lockdown** | `player`, `room` | Happens when a room lockdown of SCP-079 ends, because it released it or the time ran out. Cancel it and the room stays locked. |
 | **SCP-079 is about to fire a tesla gate** | `player`, `tesla` | Happens when SCP-079 makes a tesla gate fire by itself. Cancel the event and it does not happen. |
@@ -790,16 +854,30 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **SCP-079 is about to unlock a door** | `player`, `door` | Happens when a door SCP-079 locked opens its lock, because SCP-079 released it, ran out of energy or lost sight of it. Cancel the event and it does not happen. |
 | **SCP-079 locked a door** | `player`, `door` | Happens right after SCP-079 locked a door. |
 | **SCP-079 locked down a room** | `player`, `room` | Happens right after SCP-079 locked down a room. |
+| **SCP-079 moved to another speaker** | `player`, `speaker` | Happens when SCP-079 switches the speaker it talks through. |
+| **SCP-079 opened or closed its map** | `player`, `active` | Happens when SCP-079 opens or closes its map. |
 | **SCP-079 pinged a place** | `player`, `position`, `normal`, `pingType` | Happens right after SCP-079 marked a place for other SCPs. |
 | **SCP-079 reached a new tier** | `player`, `tier` | Happens right after SCP-079 reached the next tier. |
+| **SCP-079 started a scan** | `player`, `teams`, `zones` | Happens when SCP-079 starts a scan for chosen teams and zones. |
 | **SCP-079 switched camera** | `player`, `camera` | Happens right after SCP-079 switched to another camera. |
 | **SCP-079 unlocked a door** | `player`, `door` | Happens right after SCP-079 unlocked a door. |
 | **SCP-079 was recontained** | `player`, `activator` | Happens right after SCP-079 was recontained. 'activator' is who broke the glass of the button, or empty when nobody did. |
+| **SCP-079's auxiliary power changed** | `player`, `previousAux`, `newAux` | Happens after the auxiliary power of SCP-079 changed. It happens very often. |
+| **SCP-079's auxiliary power is about to change** | `player`, `previousAux`, `newAux` | Happens before the auxiliary power of SCP-079 changes. It happens very often. Cancel the event and it does not happen. |
+| **SCP-079's scan countdown started again** | `player`, `teams`, `zones`, `cooldown` | Happens when the waiting time of the next scan starts over. |
+| **SCP-079's signal is about to be lost or regained** | `player`, `projectile`, `currentlyLost`, `lockoutDuration` | Happens when an SCP-2176 lamp is about to cut SCP-079 off, or the signal is about to return. Cancel the event and it does not happen. |
+| **SCP-079's signal was lost or regained** | `player`, `projectile`, `lost`, `lockoutDuration` | Happens after SCP-079 lost its signal or got it back. |
+| **SCP-096 attacked a door** | `player`, `door`, `attackType` | Happens after SCP-096 hit a door. |
+| **SCP-096 attacked a player** | `player`, `target`, `isTracked`, `attackType`, `attacker` | Happens after SCP-096 hit a player. |
+| **SCP-096 attacked a window** | `player`, `window`, `attackType` | Happens after SCP-096 hit a window. Cancel changes nothing here, the window was already hit. |
 | **SCP-096 charged** | `player` | Happens right after SCP-096 started its charge. |
 | **SCP-096 covered its face** | `player` | Happens right after SCP-096 covered its face. |
 | **SCP-096 forced a gate open** | `player`, `gate` | Happens right after SCP-096 forced a gate open. |
 | **SCP-096 got a new target** | `player`, `target`, `wasLooking` | Happens right after a player became a target of SCP-096. |
 | **SCP-096 got enraged** | `player`, `initialDuration` | Happens right after SCP-096 started its rage. |
+| **SCP-096 is about to attack a door** | `player`, `door`, `attackType` | Happens before SCP-096 hits a door in its rage. Cancel the event and it does not happen. |
+| **SCP-096 is about to attack a player** | `player`, `target`, `isTracked`, `attackType`, `attacker` | Happens before SCP-096 hits a player in its rage. Cancel the event and it does not happen. |
+| **SCP-096 is about to attack a window** | `player`, `window`, `attackType` | Happens before SCP-096 hits a window in its rage. Cancel the event and it does not happen. |
 | **SCP-096 is about to charge** | `player` | Happens when SCP-096 starts its charge forward while enraged. Cancel the event and it does not happen. |
 | **SCP-096 is about to cover its face** | `player` | Happens when SCP-096 covers its face to hold back its tears; its shield recovers faster meanwhile. Cancel the event and it does not happen. |
 | **SCP-096 is about to force a gate open** | `player`, `gate` | Happens when SCP-096 rips open a large gate while enraged. Cancel the event and it does not happen. |
@@ -809,9 +887,11 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **SCP-096 started crying again** | `player` | Happens right after SCP-096 stopped covering its face. |
 | **SCP-096's mood changed** | `player`, `state` | Happens right after SCP-096's mood changed. |
 | **SCP-096's mood is about to change** | `player`, `state` | Happens when SCP-096 goes between calm, distressed, enraged and calming down. You can pick another state. Cancel the event and it does not happen. |
-| **SCP-106 caught a player** | `player`, `target` | Happens right after SCP-106 dragged a player into the pocket dimension. |
+| **SCP-106 attacked** | `player`, `target`, `isTraumatized`, `isCorroding`, `attacker` | Happens after SCP-106 hit a player. |
+| **SCP-106 caught a player** | `player`, `target`, `attacker` | Happens right after SCP-106 dragged a player into the pocket dimension. |
 | **SCP-106 changed stalk mode** | `isStalkActive`, `player` | Happens right after SCP-106 turned its stalk ability on or off. |
-| **SCP-106 is about to catch a player** | `player`, `target` | Happens when SCP-106 hits a player who is already corroding, its second hit, and is about to drag them into the pocket dimension. Cancel it to let them go. |
+| **SCP-106 is about to attack** | `player`, `target`, `isTraumatized`, `isCorroding`, `attacker` | Happens before SCP-106 hits a player. Cancel the event and it does not happen. |
+| **SCP-106 is about to catch a player** | `player`, `target`, `attacker` | Happens when SCP-106 hits a player who is already corroding, its second hit, and is about to drag them into the pocket dimension. Cancel it to let them go. |
 | **SCP-106 is about to change stalk mode** | `isStalkActive`, `player` | Happens when SCP-106 turns its stalk ability on or off. 'isStalkActive' is the new state. Cancel the event and it does not happen. |
 | **SCP-106 is about to jump to a place** | `player`, `destinationPosition` | Happens when SCP-106 uses the Hunter Atlas to jump to a chosen spot. You can change 'destinationPosition'. Cancel the event and it does not happen. |
 | **SCP-106 is about to sink or rise** | `isSubmerging`, `player` | Happens when SCP-106 sinks into the floor or comes back up. 'isSubmerging' says which. Cancel the event and it does not happen. |
@@ -829,31 +909,40 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **SCP-173 is about to blink to a place** | `player`, `position` | Happens when SCP-173 jumps forward while nobody watches. You can change the destination. Cancel the event and it does not happen. |
 | **SCP-173 is about to leave a tantrum puddle** | `player` | Happens when SCP-173 leaves a puddle that slows players who walk through it and stops them from sprinting. Cancel the event and it does not happen. |
 | **SCP-173 is about to make a sound** | `soundId`, `player` | Happens when SCP-173 makes a typical sound, such as a snap or a teleport. You can pick another sound. Cancel the event and it does not happen. |
-| **SCP-173 is about to snap a neck** | `player`, `target` | Happens when SCP-173 goes for a player's neck. You can pick another target. |
+| **SCP-173 is about to snap a neck** | `player`, `target`, `attacker` | Happens when SCP-173 goes for a player's neck. You can pick another target. |
 | **SCP-173 is about to start or stop its dash** | `active`, `player` | Happens when SCP-173 turns its very fast run on or off. Cancel the event and it does not happen. |
 | **SCP-173 left a tantrum puddle** | `tantrum`, `player` | Happens right after SCP-173 placed a tantrum puddle. You get the puddle itself. |
 | **SCP-173 made a sound** | `soundId`, `player` | Happens right after SCP-173 made a sound. |
-| **SCP-173 snapped a neck** | `player`, `target` | Happens right after SCP-173 tried to snap a player's neck; the target is usually dead. |
+| **SCP-173 snapped a neck** | `player`, `target`, `attacker` | Happens right after SCP-173 tried to snap a player's neck; the target is usually dead. |
 | **SCP-173 started or stopped its dash** | `active`, `player` | Happens right after SCP-173 turned its very fast run on or off. |
 | **SCP-3114 dropped its disguise** | `player`, `forced` | Happens right after SCP-3114 dropped its disguise. 'forced' says whether the time ran out. |
 | **SCP-3114 is about to drop its disguise** | `player`, `forced` | Happens when SCP-3114 shows its skeleton again, by choice or because the disguise ran out. 'forced' says which. Cancel the event and it does not happen. |
-| **SCP-3114 is about to let go of a victim** | `player`, `target` | Happens when SCP-3114 stops strangling: it let go, was hurt, or the victim got away or died. Cancel it and it keeps strangling. |
+| **SCP-3114 is about to let go of a victim** | `player`, `target`, `attacker` | Happens when SCP-3114 stops strangling: it let go, was hurt, or the victim got away or died. Cancel it and it keeps strangling. |
 | **SCP-3114 is about to start dancing** | `player`, `danceId` | Happens when the idle skeleton starts one of its dances. You can pick the dance by its number, 'danceId'. Cancel the event and it does not happen. |
-| **SCP-3114 is about to start strangling** | `player`, `target` | Happens when SCP-3114 grabs a player by the neck. The target is the victim. Cancel the event and it does not happen. |
+| **SCP-3114 is about to start strangling** | `player`, `target`, `attacker` | Happens when SCP-3114 grabs a player by the neck. The target is the victim. Cancel the event and it does not happen. |
 | **SCP-3114 is about to take a disguise** | `player`, `ragdoll` | Happens when SCP-3114 puts on the look of a corpse. Cancelling it keeps the skeleton form. |
-| **SCP-3114 let go of a victim** | `player`, `target` | Happens right after SCP-3114 stopped strangling. |
+| **SCP-3114 let go of a victim** | `player`, `target`, `attacker` | Happens right after SCP-3114 stopped strangling. |
 | **SCP-3114 started dancing** | `danceId`, `player` | Happens right after the skeleton started dancing; 'danceId' tells which dance. |
-| **SCP-3114 started strangling** | `player`, `target` | Happens right after SCP-3114 grabbed a player by the neck. |
+| **SCP-3114 started strangling** | `player`, `target`, `attacker` | Happens right after SCP-3114 grabbed a player by the neck. |
 | **SCP-3114 took a disguise** | `player`, `ragdoll` | Happens right after SCP-3114 took the look of a corpse. |
-| **SCP-939 hit a player** | `player`, `target`, `damage` | Happens right after SCP-939 hit a player. |
+| **SCP-939 asked for its amnesia cloud** | `player`, `targetState` | Happens when SCP-939 starts or stops holding the key for its amnesia cloud. |
+| **SCP-939 hit a player** | `player`, `target`, `attacker`, `damage` | Happens right after SCP-939 hit a player. |
 | **SCP-939 imitated a sound** | `player`, `playedSequence` | Happens right after SCP-939 imitated a sound. |
-| **SCP-939 is about to hit a player** | `target`, `player`, `damage` | Happens when SCP-939 hits a player with its claws or its leap. You can change the target and the damage. Cancel the event and it does not happen. |
+| **SCP-939 is about to hit a player** | `target`, `player`, `attacker`, `damage` | Happens when SCP-939 hits a player with its claws or its leap. You can change the target and the damage. Cancel the event and it does not happen. |
 | **SCP-939 is about to imitate a sound** | `player`, `selectedSequence`, `cooldownTime` | Happens when SCP-939 plays one of its built-in sounds that imitate the facility. You can pick the sound and the cooldown. Cancel the event and it does not happen. |
 | **SCP-939 is about to leap** | `player`, `lungeState` | Happens when SCP-939 leaps forward and again when it lands. You can change the state. Cancel the event and it does not happen. |
 | **SCP-939 is about to release an amnestic cloud** | `player` | Happens when SCP-939 releases a cloud that makes players forget. Cancel the event and it does not happen. |
 | **SCP-939 leaped** | `player`, `lungeState` | Happens right after SCP-939 leaped or landed. |
 | **SCP-939 released an amnestic cloud** | `player`, `amnesticCloud` | Happens right after SCP-939 released a cloud. You get the cloud itself. |
 | **SCP-939 started or stopped focusing** | `player`, `focusState` | Happens when SCP-939 starts or stops focusing: it then stands still and silent, ready to leap. |
+| **Stare time of SCP-049-2 changed** | `player`, `isLooking` | Happens while a zombie is being looked at or stops being looked at. |
+| **When SCP-953 changes its look** | `player`, `role`, `revealed` | Runs when SCP-953 has begun to take on a disguise or to show its real form. |
+| **When SCP-953 decides about a grabbed player** | `player`, `decision` | Runs when SCP-953 chooses to kill the grabbed player for its strength or to take on the look of that player. The player dies either way. |
+| **When SCP-953 grabs a player** | `player`, `target` | Runs when the pounce of SCP-953 grabs a bewitched player. A few seconds later it chooses what happens to that player. |
+| **When SCP-953 is about to bewitch players** | `player`, `targets` | Runs before SCP-953 drops its disguise and stuns everybody around it. You can stop it. |
+| **When SCP-953 is about to change its look** | `player`, `role` | Runs before SCP-953 takes on a disguise or shows its real form with its menu or its bewitching. You can stop it. The disguise it takes from a grappled player is not included. |
+| **When SCP-953 starts or ends its fox hunt** | `player`, `hunting` | Runs when SCP-953 goes down on four legs to run faster and when it stands up again. |
+| **When the pounce of SCP-953 changes** | `player`, `state`, `before` | Runs when SCP-953 starts to charge its pounce, jumps, misses, hits or grabs a player. |
 | **Zombie finished eating a corpse** | `player`, `ragdoll` | Happens right after SCP-049-2 finished eating a corpse and healed. |
 | **Zombie is about to finish eating a corpse** | `healAmount`, `addToConsumedRagdollList`, `healIfAlreadyConsumed`, `player`, `ragdoll` | Happens when the meal is done and the zombie is about to heal. You can change how much it heals. Cancel the event and it does not happen. |
 | **Zombie is about to start eating a corpse** | `error`, `player`, `ragdoll` | Happens when SCP-049-2 tries to eat a corpse, even when it is not allowed (full health, already eaten). Cancel it to stop the meal, or set 'error' to 'No problem' to allow it. |
@@ -901,6 +990,14 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | **Player's rank is about to change** | `player`, `groupBadge` | Happens when a player's staff rank or badge is about to be set or removed. Cancel the event and it does not happen. *(advanced)* |
 | **Server is shutting down** |  | Happens when the server is closing. Only quick things have time to run. |
 
+### Phones and recordings
+
+| Event | Gives | What it does |
+|---|---|---|
+| **When a phone rings, connects or hangs up** | `phone`, `state`, `before`, `player` | Runs each time a landline phone goes from one state to another. All phones of the facility share one call. |
+| **When a player is about to play a recording** | `player`, `position`, `seconds` | Runs when a player presses the key on one of the audio logs of the facility and it is not playing yet. You can stop it. |
+| **When a player is about to use a phone** | `player`, `phone` | Runs when a player presses the key on a landline phone, before the phone dials, answers or hangs up. You can stop it. |
+
 ### Classic ZAMERT components
 
 | Event | Gives | What it does |
@@ -945,6 +1042,7 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | `elevatorsInGroup(group)` | Every elevator of a group. |
 | `findObject(name)` | The object with this name inside the schematic of this script, or nothing. A path works too: findObject("Door/Handle"). |
 | `findObjects(name)` | Every object with this name inside the schematic of this script. |
+| `findPhone(name)` | The landline phone with this name, or nothing. |
 | `findPlayer(text)` | Finds a player by id, user id or name. A unique beginning of the name is enough. Nobody when it is not clear. |
 | `flatDistance(a, b)` | Metres between two things, ignoring height. |
 | `floor(value)` | Rounds down. |
@@ -967,6 +1065,7 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | `menuYes(player, entry)` | Yes when a toggle shows its first choice, a slider is not zero, a dropdown is not on its first choice, a text is not empty or a key is held down. |
 | `min(values)` | The smallest of the numbers. |
 | `nearestDoor(position, metres)` | The door nearest to a position. The second number limits the distance in metres, 0 means any distance. |
+| `nearestPhone(position)` | The landline phone closest to a place, or nothing. |
 | `nearestPlayer(position, among)` | The living player closest to a place, or nobody. Give a list as the second value to look only among those. |
 | `nextWaveSeconds(wave)` | Seconds until the next wave of this kind: nextWaveSeconds("mtf"), "chaos", "miniMtf" or "miniChaos". -1 when there is no such wave. |
 | `npc(id)` | An NPC as a player, by its id: npc("guide"). Empty when it is not there. |
@@ -1000,6 +1099,7 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | `sortBy(list, rule)` | Sorted by a number, smallest first. |
 | `sqrt(value)` | Square root. |
 | `sum(list, rule)` | Adds up one number from each. |
+| `teleportOn(id)` | Yes when the map teleport with this id exists and is turned on. |
 | `teslasIn(room)` | The tesla gates of a room. |
 | `text(value)` | Turns anything into text. |
 | `vec(x, y, z)` | A position or direction from three numbers. |
@@ -1026,6 +1126,7 @@ Everything the studio offers. Titles are shown as the studio shows them. Generat
 | `allLockers` | Every locker of the facility. |
 | `allWorkstations` | Every weapon workstation of the facility. |
 | `thisNpc` | The NPC this script is about: the one of the event, or the one the script sits next to. Empty anywhere else. |
+| `allPhones` | Every landline phone of the facility. |
 | `everyone` | All players on the server. NPCs and the server itself are not in it. |
 | `alive` | All players who are alive, including SCPs and Tutorials. |
 | `spectators` | All players who are dead and watching. |

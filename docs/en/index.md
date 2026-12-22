@@ -1,10 +1,10 @@
 # ZAMERT manual
 
-Version 4.0.1. For map makers and server owners.
+Version 4.1.0. For map makers and server owners.
 
 **Start here:** [Install](install.md) · [Quickstart: your first mod](quickstart.md) · [Visual guide with pictures](wiki.md)
 
-**ZAMERT Nextgen:** [Mods](mods.md) · [Cookbook](cookbook.md) · [Studio](studio.md) · [Values](values.md) · [Definitions](definitions.md) · [Packages](packages.md) · [All blocks](blocks.md) · [Commands and config](commands.md) · [For developers](developers.md)
+**ZAMERT Nextgen:** [Mods](mods.md) · [Cookbook](cookbook.md) · [Studio](studio.md) · [Values](values.md) · [Definitions](definitions.md) · [Packages](packages.md) · [Panels and SCP:SL 15.0](game15.md) · [All blocks](blocks.md) · [Commands and config](commands.md) · [For developers](developers.md)
 
 **Classic components:** [Unity](unity.md) · [Lua](lua.md) · [Components](components.md) · [Doors and prefabs](doors.md) · [Server config](server.md)
 

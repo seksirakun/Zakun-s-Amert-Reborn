@@ -98,6 +98,17 @@ namespace ZamertNext.Editor
             InsertButton(new Rect(rect.xMax - 60f, rect.y, 60f, rect.height), () => value, set);
         }
 
+        public void Formula(string label, string value, Action<string> set, string help = null)
+        {
+            Rect rect = EditorGUI.PrefixLabel(EditorGUILayout.GetControlRect(), Label(label, help));
+            string text = EditorGUI.TextField(new Rect(rect.x, rect.y, rect.width - 62f, rect.height), value ?? string.Empty);
+            if (text != (value ?? string.Empty))
+                set(string.IsNullOrEmpty(text) ? null : text);
+            Rect button = new Rect(rect.xMax - 60f, rect.y, 60f, rect.height);
+            if (GUI.Button(button, new GUIContent(ZText.Pick("+ value", "+ değer"), ZText.Pick("Puts in a value such as the player's health", "Oyuncunun canı gibi bir değer koyar")), EditorStyles.miniButton))
+                ZPickers.Values(button, PlayerScope(), ZType.Number, NamesFor, choice => Store(() => set(value + choice.Insert)));
+        }
+
         private void InsertButton(Rect rect, Func<string> read, Action<string> set)
         {
             if (GUI.Button(rect, new GUIContent(ZText.Pick("+ value", "+ değer"), ZText.Pick("Puts a value such as the player's name into the text", "Yazının içine oyuncunun adı gibi bir değer koyar")), EditorStyles.miniButton))

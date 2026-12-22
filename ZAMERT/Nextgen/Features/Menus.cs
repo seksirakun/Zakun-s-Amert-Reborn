@@ -173,6 +173,11 @@ namespace ZamertNext.Features
         private static bool _send;
         private static float _nextCheck;
 
+        public static int? SettingIdOf(ZProject project, string id)
+        {
+            return project != null && Entries.TryGetValue(project, out List<Entry> entries) ? entries.FirstOrDefault(x => ZNames.Same(x.Def.Id, id))?.Setting?.SettingId : null;
+        }
+
         private static bool Disabled => global::ZAMERT.ZAMERTPlugin.Singleton?.Config?.DisableSSS == true;
 
         public override void Enable()

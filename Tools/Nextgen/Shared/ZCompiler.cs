@@ -424,6 +424,17 @@ namespace ZamertNext
             {
                 ZPlace place = Place("HUD " + hud.Id, "HUD " + hud.Id, "hud:" + hud.Id);
                 PlayerText(hud, nameof(hud.Text), hud.Text, place);
+                if (hud.IsPanel && !hud.IsBar)
+                    PlayerText(hud, nameof(hud.Title), hud.Title, place);
+                if (hud.IsBar)
+                {
+                    if (string.IsNullOrWhiteSpace(hud.Value))
+                        Diagnostics.Error(place, "The bar has no value. Give it a number from 0 to 100.", "Çubuğun değeri yok. 0 ile 100 arasında bir sayı ver.");
+                    else
+                        _program.SetField(hud, nameof(hud.Value),
+                            new ZBinder(_catalog, PlayerScope(), Diagnostics, place.With("Value", ZText.Pick("Value", "Değer"))).Expression(hud.Value, ZType.Number));
+                }
+
                 if (!string.IsNullOrWhiteSpace(hud.VisibleWhen))
                 {
                     _program.SetField(hud, nameof(hud.VisibleWhen),

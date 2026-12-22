@@ -26,6 +26,8 @@ Oyun ayarlarındaki **Server-specific** sekmesinde görünen düğmeler, kaydır
 
 Ekranda kalan bir yazı; yüksekliğini ve tarafını sen seçersin, içine değer de koyabilirsin (`{player.Nickname}`, `{money}`). Herkese gösterebilir ya da bloklarla gösterip gizleyebilirsin. **Sadece şu durumda** alanı, koşulu sağlamayan oyunculardan yazıyı gizler.
 
+**Görünüm** neye benzeyeceğini belirler. *Düz yazı* bir ipucudur. *Başlıklı kutu*, *Çubuk* ve *Tablo* ise yeri, genişliği, rengi ve arka planı olan [panellerdir](game15.md): kutunun başlığı ve yazısı vardır, çubuğun **Doluluk** alanında 0 ile 100 arasında bir sayı bulunur, tablonun her satırı ayrı satıra yazılır ve sütunlarının arasına dikey çizgi konur.
+
 ## Bölge ve nokta
 
 **Bölge**, oyuncuların girdiğini, çıktığını ve içinde kaldığını fark eden bir kutu, top ya da silindirdir. Sahnede döndürebilir, boyutlandırabilir ve tutamaçlarından sürükleyebilirsin. **Nokta** ise doğma, ışınlanma ve NPC devriyeleri için adı olan bir konum ve yöndür. Pakette bir odaya göre ölçülebilirler.

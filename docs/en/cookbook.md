@@ -55,6 +55,20 @@ The robot finds its way around walls, up stairs and through doors that need no k
 
 `GreenMin`, `GreenMax`, `Reaction` and `TimeLimit` are settings in `LabAPI/configs/ZAMERT/Settings/`.
 
+## Courier
+
+`Examples/Mods/Courier`: a side job during a normal round. A phone rings somewhere in the facility. Whoever answers has to carry a packet to another phone in the same zone before the bar on their screen is empty, while everybody sees them through the walls. It needs no map and no command.
+
+| Part | Where to look |
+|---|---|
+| The call | The script `Calls`: **Make a phone ring**, a notification for the humans, then **Wait until** somebody answers |
+| The job | The script `Delivery`: **When a phone rings, connects or hangs up** starts it, **When a player is about to use a phone** ends it at the goal |
+| The time | **Fill a bar over time** from 100 to 0. Its signal `courier.late` means too late |
+| The tracker | **Outline players** through walls |
+| The end | **Show a ranking** of the variable `deliveries`, kept per player |
+
+`firstCall`, `pause`, `answerTime` and `deliveryTime` are settings in `LabAPI/configs/ZAMERT/Settings/`.
+
 ## More recipes
 
 ### A door with a code

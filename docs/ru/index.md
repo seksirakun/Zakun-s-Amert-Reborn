@@ -1,10 +1,10 @@
 # Руководство ZAMERT
 
-Версия 4.0.1. Для тех, кто собирает карты, и для владельцев серверов.
+Версия 4.1.0. Для тех, кто собирает карты, и для владельцев серверов.
 
 **Начните здесь:** [Установка](install.md) · [Быстрый старт: ваш первый мод](quickstart.md) · [Наглядное руководство с картинками](wiki.md)
 
-**ZAMERT Nextgen:** [Моды](mods.md) · [Рецепты](cookbook.md) · [Студия](studio.md) · [Значения](values.md) · [Определения](definitions.md) · [Пакеты](packages.md) · [Все блоки](blocks.md) · [Команды и настройки](commands.md) · [Разработчикам](developers.md)
+**ZAMERT Nextgen:** [Моды](mods.md) · [Рецепты](cookbook.md) · [Студия](studio.md) · [Значения](values.md) · [Определения](definitions.md) · [Пакеты](packages.md) · [Панели и SCP:SL 15.0](game15.md) · [Все блоки](blocks.md) · [Команды и настройки](commands.md) · [Разработчикам](developers.md)
 
 **Классические компоненты:** [Unity](unity.md) · [Lua](lua.md) · [Компоненты](components.md) · [Двери и префабы](doors.md) · [Конфиг сервера](server.md)
 

@@ -8,6 +8,15 @@ using UnityEngine;
 
 namespace ZamertNext.Features
 {
+    public sealed class HudShown
+    {
+        public ZProject Project;
+        public ZHudDef Def;
+        public string Text;
+        public string Title;
+        public float Value;
+    }
+
     public sealed class Hud : ZFeature
     {
         public const float MessageSize = 34.7f;
@@ -294,38 +303,64 @@ namespace ZamertNext.Features
             frames.AddRange(messages);
         }
 
+        public List<HudShown> Visible(Player player, bool panels)
+        {
+            List<HudShown> shown = new List<HudShown>();
+            foreach (ZProject project in ZNextgen.Projects.ToArray())
+            {
+                if (!project.Running || project.Bundle.Huds.Count == 0)
+                    continue;
+                _projects.TryGetValue(project, out ProjectState state);
+                shown.AddRange(Visible(project, state, player, panels));
+            }
+
+            return shown;
+        }
+
+        private static List<HudShown> Visible(ZProject project, ProjectState state, Player player, bool panels)
+        {
+            List<HudShown> list = new List<HudShown>();
+            uint key = player.NetworkId;
+            foreach (ZHudDef def in project.Bundle.Huds)
+            {
+                if (def.IsPanel != panels)
+                    continue;
+                Element element = null;
+                state?.Elements.TryGetValue(def.Id ?? string.Empty, out element);
+                bool visible = element != null && element.Shown.Contains(key) || def.AlwaysOn && (element == null || !element.Hidden.Contains(key));
+                if (!visible)
+                    continue;
+
+                try
+                {
+                    if (!string.IsNullOrWhiteSpace(def.VisibleWhen) && project.Program.Field(def, nameof(def.VisibleWhen)) == null
+                        || !project.Test(def, nameof(def.VisibleWhen), player))
+                        continue;
+                    string text = element != null && element.Text.TryGetValue(key, out string own) ? own : project.Text(def, nameof(def.Text), player);
+                    string title = panels ? project.Text(def, nameof(def.Title), player) : string.Empty;
+                    if (!string.IsNullOrWhiteSpace(text) || !string.IsNullOrWhiteSpace(title) || def.IsBar)
+                        list.Add(new HudShown { Project = project, Def = def, Text = text, Title = title, Value = panels ? ZValues.ToSingle(project.Value(def, nameof(def.Value), player)) : 0f });
+                }
+                catch (Exception error)
+                {
+                    ZLog.Problem(project, new ZPlace { Label = "HUD " + def.Id }, error);
+                }
+            }
+
+            return list;
+        }
+
         private List<HudFrame> Frames(Player player, float now)
         {
             List<HudFrame> frames = new List<HudFrame>();
-            uint key = player.NetworkId;
             foreach (ZProject project in ZNextgen.Projects.ToArray())
             {
                 if (!project.Running)
                     continue;
 
                 _projects.TryGetValue(project, out ProjectState state);
-                foreach (ZHudDef def in project.Bundle.Huds)
-                {
-                    Element element = null;
-                    state?.Elements.TryGetValue(def.Id ?? string.Empty, out element);
-                    bool visible = element != null && element.Shown.Contains(key) || def.AlwaysOn && (element == null || !element.Hidden.Contains(key));
-                    if (!visible)
-                        continue;
-
-                    try
-                    {
-                        if (!string.IsNullOrWhiteSpace(def.VisibleWhen) && project.Program.Field(def, nameof(def.VisibleWhen)) == null
-                            || !project.Test(def, nameof(def.VisibleWhen), player))
-                            continue;
-                        string text = element != null && element.Text.TryGetValue(key, out string own) ? own : project.Text(def, nameof(def.Text), player);
-                        if (!string.IsNullOrWhiteSpace(text))
-                            frames.Add(new HudFrame { Text = text, Height = def.Height, Align = def.Align, Size = def.Size });
-                    }
-                    catch (Exception error)
-                    {
-                        ZLog.Problem(project, new ZPlace { Label = "HUD " + def.Id }, error);
-                    }
-                }
+                foreach (HudShown shown in Visible(project, state, player, false))
+                    frames.Add(new HudFrame { Text = shown.Text, Height = shown.Def.Height, Align = shown.Def.Align, Size = shown.Def.Size });
 
                 if (state == null)
                     continue;

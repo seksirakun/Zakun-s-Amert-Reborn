@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
+using Hints;
 using LabApi.Features.Wrappers;
 using UnityEngine;
 using ZamertNext.Features;
@@ -55,6 +57,32 @@ namespace ZamertNext.Library
         {
             foreach (Player player in Present(players))
                 ZScreen.Hint(player, text, seconds);
+        }
+
+        [ZAction("screen.keyhint", "Show a hint with the player's own key", "Oyuncunun kendi tuşuyla ipucu göster",
+            Sentence = "Show {players} the hint {text} with the key of {entry}", SentenceTr = "{players}: {entry} tuşuyla {text} ipucunu göster",
+            Help = "[key] in the text becomes the key this player has chosen for the menu entry, so the hint is right for everybody. The HUD steps aside while the hint is on the screen.",
+            HelpTr = "Yazıdaki [key], oyuncunun bu menü öğesi için seçtiği tuş olur; böylece ipucu herkes için doğru olur. İpucu ekrandayken HUD kenara çekilir.",
+            Keywords = "key bind press button hint message tuş ipucu mesaj")]
+        public static void KeyHint(
+            ZContext context,
+            [ZParam("Players", "Oyuncular", Default = "player")] List<Player> players,
+            [ZParam("Text", "Yazı", Picker = "multiline", Default = "[key]")] string text,
+            [ZParam("Key", "Tuş", Picker = "menuentry")] string entry,
+            [ZParam("Seconds", "Saniye", Min = 0.1)] float seconds = 5f)
+        {
+            int? setting = ZMenus.SettingIdOf(context.Project, entry);
+            if (setting == null)
+            {
+                context.Report(ZText.Pick(ZText.F("The key '{0}' is not in the settings menu now.", entry), ZText.FTr("'{0}' tuşu şu an ayar menüsünde yok.", entry)));
+                return;
+            }
+
+            string shown = HudLayout.Clean(text, MaxText).Replace("{", "(").Replace("}", ")");
+            shown = Regex.Replace(shown, @"\[key\]", "{0}", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            seconds = float.IsNaN(seconds) ? 5f : Mathf.Clamp(seconds, 0.1f, 3600f);
+            foreach (Player player in Present(players))
+                Send("screen.keyhint", () => player.ReferenceHub.hints.Show(new TextHint(shown, new HintParameter[] { new SSKeybindHintParameter(setting.Value) }, null, seconds)));
         }
 
         [ZAction("screen.broadcast", "Show an announcement", "Duyuru göster",

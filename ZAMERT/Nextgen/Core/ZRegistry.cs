@@ -13,6 +13,7 @@ using LabApi.Events.Arguments.Interfaces;
 using LabApi.Features.Wrappers;
 using MapGeneration;
 using PlayerRoles;
+using PlayerRoles.Voice.LandlinePhones;
 using MER.Features.Objects;
 using UnityEngine;
 
@@ -142,6 +143,8 @@ namespace ZamertNext
                 return ZType.Object("Door");
             if (plain == typeof(RoomIdentifier))
                 return ZType.Object("Room");
+            if (plain == typeof(LandlinePhone))
+                return ZType.Object(ZType.PhoneName);
             if (plain == typeof(SchematicObject) || plain == typeof(GameObject) || typeof(Component).IsAssignableFrom(plain))
                 return ZType.SceneObject;
 
@@ -180,6 +183,7 @@ namespace ZamertNext
             foreach (Type type in wrappers)
                 AddType(type, type.Name);
             AddType(typeof(ZObject), ZType.SceneObjectName);
+            AddType(typeof(ZPhone), ZType.PhoneName);
             AddType(typeof(StatusEffectBase), "Effect");
             foreach (KeyValuePair<Type, ZTypeDef> pair in TypeDefs.ToArray())
                 AddMembers(pair.Key, pair.Value);
@@ -204,14 +208,14 @@ namespace ZamertNext
                 if (TypeDefs.TryGetValue(up, out ZTypeDef parent))
                     definition.Base = parent.Name;
 
-            bool own = type == typeof(ZObject);
+            bool own = type == typeof(ZObject) || type == typeof(ZPhone);
             foreach (PropertyInfo property in type.GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
             {
                 if (HiddenMembers.Contains(property.Name) && !own || property.GetIndexParameters().Length > 0 || property.GetGetMethod(false) == null || property.IsDefined(typeof(ObsoleteAttribute), false))
                     continue;
 
                 ZHelpAttribute help = property.GetCustomAttribute<ZHelpAttribute>(false);
-                if (own && help == null && property.Name != "GameObject")
+                if (own && help == null && (property.Name != "GameObject" || type != typeof(ZObject)))
                     continue;
 
                 ZType mapped = MapType(property.PropertyType);

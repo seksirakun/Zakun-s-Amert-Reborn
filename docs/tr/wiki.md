@@ -293,7 +293,7 @@ Stüdyodaki dişli ya da **ZAMERT Nextgen > Settings**.
 | Hata bulmak | `zamert errors` hangi blok ve neden olduğunu söyler. |
 | Oda şekli almak | `zamert guide SzExterior` (ya da `all`) |
 | Bulunduğun yeri öğrenmek | `zamert where` |
-| Hazır modlar | Depodaki `Examples/Mods`: lobi, robot, yüzey bahçesi, silahlar, bir koşu oyunu. |
+| Hazır modlar | Depodaki `Examples/Mods`: lobi, robot, yüzey bahçesi, silahlar, bir koşu oyunu, telefonlu bir yan iş. |
 
 ## 15. Takıldıysan
 

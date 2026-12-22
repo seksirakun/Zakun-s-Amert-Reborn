@@ -136,6 +136,7 @@ namespace ZamertNext
                 Stop(project);
             Loaded.Clear();
             ZScheduler.Clear();
+            ZamertNext.Features.ZGamePatches.Remove();
             foreach (ZFeature feature in Features.Reverse())
                 Protect(feature.Disable, feature);
             Features = new List<ZFeature>();

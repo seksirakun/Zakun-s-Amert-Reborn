@@ -1,10 +1,10 @@
 # ZAMERT 使用手册
 
-版本 4.0.1。写给地图制作者和服主。
+版本 4.1.0。写给地图制作者和服主。
 
 **从这里开始：** [安装](install.md) · [快速上手：你的第一个模组](quickstart.md) · [图解指南](wiki.md)
 
-**ZAMERT Nextgen：**[模组](mods.md) · [范例](cookbook.md) · [工作室](studio.md) · [值](values.md) · [定义](definitions.md) · [扩展包](packages.md) · [全部积木](blocks.md) · [命令与配置](commands.md) · [开发者](developers.md)
+**ZAMERT Nextgen：**[模组](mods.md) · [范例](cookbook.md) · [工作室](studio.md) · [值](values.md) · [定义](definitions.md) · [扩展包](packages.md) · [面板与 SCP:SL 15.0](game15.md) · [全部积木](blocks.md) · [命令与配置](commands.md) · [开发者](developers.md)
 
 **经典组件：** [Unity](unity.md) · [Lua](lua.md) · [组件](components.md) · [门和预制体](doors.md) · [服务器配置](server.md)
 

@@ -28,6 +28,7 @@ namespace ZamertNext
 
         public const string PlayerName = "Player";
         public const string SceneObjectName = "SceneObject";
+        public const string PhoneName = "Phone";
 
         public static readonly ZType Player = Object(PlayerName);
         public static readonly ZType Players = List(Player);
@@ -141,6 +142,7 @@ namespace ZamertNext
                     {
                         case PlayerName: return ZText.Pick("player", "oyuncu");
                         case SceneObjectName: return ZText.Pick("map object", "harita objesi");
+                        case PhoneName: return ZText.Pick("phone", "telefon");
                         case "Item": return ZText.Pick("item", "eşya");
                         case "Pickup": return ZText.Pick("item on the ground", "yerdeki eşya");
                         case "Door": return ZText.Pick("door", "kapı");

@@ -293,7 +293,7 @@ The gear in the studio, or **ZAMERT Nextgen > Settings**.
 | Find errors | `zamert errors` says which block and why. |
 | Get the shape of a room | `zamert guide SzExterior` (or `all`) |
 | Find where you are | `zamert where` |
-| Ready mods | `Examples/Mods` in the repository: lobby, robot, surface garden, weapons, a running game. |
+| Ready mods | `Examples/Mods` in the repository: lobby, robot, surface garden, weapons, a running game, a side job with phones. |
 
 ## 15. Stuck?
 

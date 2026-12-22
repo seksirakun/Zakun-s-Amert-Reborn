@@ -26,6 +26,8 @@ Buttons, sliders, lists, text boxes and keys that appear in the game settings un
 
 A text that stays on the screen, at a height and side you choose, with values in it (`{player.Nickname}`, `{money}`). Show it to everyone, or show and hide it with blocks. **Only when** hides it from players a condition does not hold for.
 
+**Look** decides what it is drawn as. *Plain text* is a hint. *Box with a title*, *Bar* and *Table* are [panels](game15.md) with a place, a width, a colour and a background: a box has a title and a text, a bar has a number from 0 to 100 in **How full**, a table has one row per line with a vertical line between its columns.
+
 ## Zone and point
 
 A **zone** is a box, ball or cylinder that notices players coming, going and staying. Turn it, size it, drag its handles in the scene. A **point** is a named position and direction for spawns, teleports and NPC patrols. In a package they can be measured from a room.

@@ -1,0 +1,158 @@
+{
+  "Title": {
+    "En": "Capture point",
+    "Tr": "Ele geçirme noktası"
+  },
+  "Help": {
+    "En": "Stand in the box alone with your team and a bar fills up. When it is full the point is yours. Leaving the box stops it.",
+    "Tr": "Takımından başka kimse yokken kutuda dur, bir çubuk dolar. Dolunca nokta senin olur. Kutudan çıkarsan durur."
+  },
+  "Category": {
+    "En": "On an object",
+    "Tr": "Bir objeye"
+  },
+  "Order": 65,
+  "On": "project",
+  "Texts": {
+    "name": {
+      "En": "Capture point",
+      "Tr": "Ele geçirme noktası"
+    },
+    "taking": {
+      "En": "Capturing [time]",
+      "Tr": "Ele geçiriliyor [time]"
+    },
+    "took": {
+      "En": "The point was captured by",
+      "Tr": "Noktayı ele geçiren:"
+    },
+    "title": {
+      "En": "Capture point",
+      "Tr": "Ele geçirme noktası"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "schematic",
+    "Variables": [
+      {
+        "Name": "owner",
+        "Type": "Player",
+        "Scope": "project"
+      }
+    ],
+    "Zones": [
+      {
+        "Id": "capture",
+        "Center": {
+          "X": 0,
+          "Y": 1.5,
+          "Z": 0
+        },
+        "Size": {
+          "X": 6,
+          "Y": 3,
+          "Z": 6
+        }
+      }
+    ],
+    "Scripts": [
+      {
+        "Id": "s7",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t3",
+            "Event": "Zone.Entered",
+            "Args": {},
+            "Blocks": [
+              {
+                "Id": "b1",
+                "Type": "var.set",
+                "Args": {
+                  "Target": "owner",
+                  "Value": "player"
+                }
+              },
+              {
+                "Id": "b2",
+                "Type": "panel.fillbar",
+                "Args": {
+                  "Players": "player",
+                  "Title": "%taking%",
+                  "Seconds": "10",
+                  "Signal": "point.captured",
+                  "Name": "capture"
+                }
+              }
+            ],
+            "Conditions": [
+              "owner == null"
+            ]
+          },
+          {
+            "Id": "t6",
+            "Event": "Zone.Left",
+            "Args": {},
+            "Blocks": [
+              {
+                "Id": "b4",
+                "Type": "panel.remove",
+                "Args": {
+                  "Name": "capture",
+                  "Players": "player"
+                }
+              },
+              {
+                "Id": "b5",
+                "Type": "var.set",
+                "Args": {
+                  "Target": "owner",
+                  "Value": "null"
+                }
+              }
+            ],
+            "Conditions": [
+              "owner == player"
+            ]
+          }
+        ],
+        "Owners": [
+          "zone:capture"
+        ]
+      },
+      {
+        "Id": "s11",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t10",
+            "Event": "Signal.Received",
+            "Args": {
+              "Name": "point.captured"
+            },
+            "Blocks": [
+              {
+                "Id": "b8",
+                "Type": "panel.notify",
+                "Args": {
+                  "Players": "everyone",
+                  "Title": "%title%",
+                  "Text": "%took% {player.DisplayName}"
+                }
+              },
+              {
+                "Id": "b9",
+                "Type": "var.set",
+                "Args": {
+                  "Target": "owner",
+                  "Value": "null"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

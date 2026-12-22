@@ -872,12 +872,12 @@ namespace ZamertNext.ServerTests
 
             Player player = t.Dummy("packer");
             yield return Timing.WaitForSeconds(0.5f);
-            LockerChamber chamber = Locker.List.First().Chambers.First();
+            LockerChamber chamber = Locker.List.SelectMany(x => x.Chambers).Where(x => x.Base.Spawnpoint != null).OrderByDescending(x => x.AcceptableItems == null || x.AcceptableItems.Length == 0 || x.AcceptableItems.Contains(ItemType.Coin)).First();
             Vector3 place = chamber.Base.Spawnpoint.position;
             ZBundle bundle = Variables(Package("ItemsLocker", Def("Gem", "Coin")), Test.Var("put", "bool"), Test.Var("none", "bool"));
             int before = Pickup.List.Count();
             ZProject project = Blocks(t, player, bundle,
-                Test.Store(t.B("item.putinlocker", "Item", "Gem", "Near", "\"" + Text(place) + "\""), "put"),
+                Test.Store(t.B("item.putinlocker", "Item", "Gem", "Position", "\"" + Text(place) + "\""), "put"),
                 Test.Store(t.B("item.putinlocker", "Item", "Gem", "Kind", "NoSuchLockerKind"), "none"));
             t.Equal(true, Test.Value(project, "put"), "an item is put in a locker");
             t.Equal(false, Test.Value(project, "none"), "no locker of an unknown kind gives a plain no");

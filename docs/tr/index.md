@@ -1,10 +1,10 @@
 # ZAMERT kılavuzu
 
-Sürüm 4.0.1. Harita yapanlar ve sunucu sahipleri için.
+Sürüm 4.1.0. Harita yapanlar ve sunucu sahipleri için.
 
 **Buradan başla:** [Kurulum](install.md) · [Hızlı başlangıç: ilk modun](quickstart.md) · [Resimli anlatım](wiki.md)
 
-**ZAMERT Nextgen:** [Modlar](mods.md) · [Tarifler](cookbook.md) · [Stüdyo](studio.md) · [Değerler](values.md) · [Tanımlar](definitions.md) · [Paketler](packages.md) · [Bütün bloklar](blocks.md) · [Komutlar ve config](commands.md) · [Geliştiriciler için](developers.md)
+**ZAMERT Nextgen:** [Modlar](mods.md) · [Tarifler](cookbook.md) · [Stüdyo](studio.md) · [Değerler](values.md) · [Tanımlar](definitions.md) · [Paketler](packages.md) · [Paneller ve SCP:SL 15.0](game15.md) · [Bütün bloklar](blocks.md) · [Komutlar ve config](commands.md) · [Geliştiriciler için](developers.md)
 
 **Klasik bileşenler:** [Unity](unity.md) · [Lua](lua.md) · [Bileşenler](components.md) · [Kapılar ve prefab](doors.md) · [Sunucu config'i](server.md)
 

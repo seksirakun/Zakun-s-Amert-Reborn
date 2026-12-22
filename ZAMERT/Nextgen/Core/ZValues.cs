@@ -10,6 +10,7 @@ using InventorySystem.Items.Pickups;
 using LabApi.Features.Wrappers;
 using MapGeneration;
 using MER.Features.Objects;
+using PlayerRoles.Voice.LandlinePhones;
 using UnityEngine;
 
 namespace ZamertNext
@@ -59,6 +60,10 @@ namespace ZamertNext
                     return door == null ? null : FromGame(Door.Get(door));
                 case RoomIdentifier room:
                     return room == null ? null : FromGame(Room.Get(room));
+                case ZPhone phone:
+                    return phone.Exists ? phone : null;
+                case LandlinePhone landline:
+                    return ZPhone.Of(landline);
                 case SchematicObject schematic:
                     return schematic == null ? null : ZObject.Of(schematic.gameObject);
                 case GameObject gameObject:
@@ -106,6 +111,7 @@ namespace ZamertNext
                 case null: return false;
                 case Player player: return !player.IsDestroyed;
                 case ZObject scene: return scene.Exists;
+                case ZPhone phone: return phone.Exists;
                 case Item item: return item.Base != null;
                 case Pickup pickup: return !pickup.IsDestroyed;
                 case Door door: return !door.IsDestroyed;
@@ -183,6 +189,7 @@ namespace ZamertNext
                 case Color color: return "#" + ColorUtility.ToHtmlStringRGBA(color);
                 case Player player: return player.IsDestroyed ? string.Empty : player.DisplayName ?? player.Nickname;
                 case ZObject scene: return scene.Name;
+                case ZPhone phone: return phone.Name;
                 case Item item: return item.Type.ToString();
                 case Pickup pickup: return pickup.Type.ToString();
                 case Room room: return room.Name.ToString();
@@ -236,6 +243,7 @@ namespace ZamertNext
                 case null: return Vector3.zero;
                 case Player player: return player.IsDestroyed ? Vector3.zero : player.Position;
                 case ZObject scene: return scene.Exists ? scene.Position : Vector3.zero;
+                case ZPhone phone: return phone.Position;
                 case Pickup pickup: return pickup.IsDestroyed ? Vector3.zero : pickup.Position;
                 case Room room: return room.IsDestroyed ? Vector3.zero : room.Position;
                 case Door door: return door.IsDestroyed ? Vector3.zero : door.Position;
@@ -553,6 +561,7 @@ namespace ZamertNext
                 case Pickup pickup: return pickup.IsDestroyed ? null : ZObject.Of(pickup.GameObject);
                 case Door door: return door.IsDestroyed ? null : ZObject.Of(door.GameObject);
                 case Room room: return room.IsDestroyed ? null : ZObject.Of(room.GameObject);
+                case ZPhone phone: return phone.Exists ? ZObject.Of(phone.Base.gameObject) : null;
                 case List<object> list: return list.Count > 0 ? ToSceneObject(list[0]) : null;
                 default:
                     return ZRegistry.ReadMember(value, "GameObject") as ZObject;
@@ -572,6 +581,7 @@ namespace ZamertNext
                 case List<object> _: return ZText.Pick("list", "liste");
                 case Player _: return ZType.Player.Label();
                 case ZObject _: return ZType.SceneObject.Label();
+                case ZPhone _: return ZType.Object(ZType.PhoneName).Label();
                 default: return value.GetType().Name;
             }
         }

@@ -2,7 +2,7 @@
 
 A LabAPI plugin and Unity tools for SCP: Secret Laboratory that add game logic to MER schematics.
 
-Version 4.0.1. Author seksirakun48. Existing schematic JSON keeps the same file names and the same field names, including the old spellings (`GroovieNoise`, `AnimatorAdress`, `warheadActionType`, `dropItems`).
+Version 4.1.0. Author seksirakun48. Existing schematic JSON keeps the same file names and the same field names, including the old spellings (`GroovieNoise`, `AnimatorAdress`, `warheadActionType`, `dropItems`).
 
 ## ZAMERT Nextgen
 
@@ -10,7 +10,9 @@ Nextgen is an editor window inside Unity where you build logic from blocks. The 
 
 There are blocks for custom items and roles, commands, settings menus and keys, HUD text, zones, NPCs, lobbies and SCP-914 recipes.
 
-**Mods.** A scene can be exported as one `.zmod` file. Copy it into `LabAPI/configs/ZAMERT/Mods/` and its schematics and scripts load every round. `Examples/Mods` has five: a surface garden, a robot, two custom items, a lobby room and Freeze!, a running game.
+**SCP:SL 15.0.** Blocks for screen panels, tables, rankings and progress bars, screen fades, the landline phones and audio logs, SCP-953, outlines through walls, and the teleports of the map editor: [Panels and SCP:SL 15.0](docs/en/game15.md).
+
+**Mods.** A scene can be exported as one `.zmod` file. Copy it into `LabAPI/configs/ZAMERT/Mods/` and its schematics and scripts load every round. `Examples/Mods` has six: a surface garden, a robot, two custom items, a lobby room, the running game Freeze! and Courier, a side job with ringing phones.
 
 **Languages.** English, Türkçe, Русский, 简体中文 and 한국어, for the server (`language` in the config) and for the studio.
 
@@ -34,7 +36,7 @@ The plugin loads when a MER schematic spawns. MER owns `{Name}.json`. ZAMERT own
 
 ## Server, short version
 
-Needs SCP:SL 15.0 (public beta), LabAPI 2.0 and [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases) (MER) 2026.12.14.1 or newer, which replaced ProjectMER. For SCP:SL 14.2.9 use ZAMERT 3.0.0. ZAMERT loads at `LoadPriority.Lowest`, so MER is up first.
+Needs SCP:SL 15.0 (public beta), LabAPI 2.0 and [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases) (MER) 2026.12.20.1 or newer, which replaced ProjectMER. For SCP:SL 14.2.9 use ZAMERT 3.0.0. ZAMERT loads at `LoadPriority.Lowest`, so MER is up first.
 
 Copy `ZAMERT.dll` to:
 

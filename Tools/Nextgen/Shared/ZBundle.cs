@@ -572,6 +572,26 @@ namespace ZamertNext
         public bool AlwaysOn { get; set; }
 
         public string VisibleWhen { get; set; }
+
+        public string Look { get; set; } = "text";
+
+        public string Title { get; set; }
+
+        public string Value { get; set; }
+
+        public string Place { get; set; } = "topleft";
+
+        public float Width { get; set; } = 420f;
+
+        public string Color { get; set; }
+
+        public string Background { get; set; }
+
+        [JsonIgnore]
+        public bool IsPanel => IsBar || ZNames.Same(Look, "box") || ZNames.Same(Look, "table");
+
+        [JsonIgnore]
+        public bool IsBar => ZNames.Same(Look, "bar");
     }
 
     public sealed class ZOutcomeDef

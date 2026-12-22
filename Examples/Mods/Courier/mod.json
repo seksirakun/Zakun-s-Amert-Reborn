@@ -1,0 +1,9 @@
+{
+  "Format": 1,
+  "Id": "courier",
+  "Name": "Courier",
+  "Version": "1.0.0",
+  "Author": "ZAMERT",
+  "Description": "Phones ring in the facility. Whoever answers has to carry a packet to another phone while everybody sees them through the walls.",
+  "ZamertVersion": "4.1.0"
+}

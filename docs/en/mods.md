@@ -11,8 +11,9 @@ Examples of what a mod can be:
 - **new weapons**, such as a pistol that heals, or a coin that does surprising things,
 - a **lobby room** that replaces the "waiting for players" screen with your own place,
 - a **game** in which you run while a giant Warden looks away, and freeze when it turns.
+- a **side job** during a normal round: a ringing phone, a packet and a race against a bar on the screen.
 
-All five ship with ZAMERT, in `Examples/Mods`. The [cookbook](cookbook.md) explains how each one is built.
+All six ship with ZAMERT, in `Examples/Mods`. The [cookbook](cookbook.md) explains how each one is built.
 
 ## Installing a mod
 

@@ -55,6 +55,20 @@ ZAMERT 的 `Examples/Mods` 里的模组都是完整可用的：把其中一个�
 
 `GreenMin`、`GreenMax`、`Reaction` 和 `TimeLimit` 是 `LabAPI/configs/ZAMERT/Settings/` 里的设置。
 
+## Courier
+
+`Examples/Mods/Courier`：普通回合中的一个支线任务。设施某处的电话响起。接听的人必须在自己屏幕上的进度条走空之前，把一个包裹送到同一区域的另一部电话，而所有人都能隔墙看到他。它不需要地图，也不需要指令。
+
+| 部分 | 看哪里 |
+|---|---|
+| 来电 | 脚本 `Calls`：**让电话响铃**，给人类发一条通知，然后**等到…为止**，直到有人接听 |
+| 任务 | 脚本 `Delivery`：**当电话响铃、接通或挂断时**开始任务，**当玩家即将使用电话时**在目的地结束任务 |
+| 时间 | **让进度条随时间填充**，从 100 到 0。它的信号 `courier.late` 表示超时 |
+| 追踪 | 隔墙可见的**给玩家加轮廓线** |
+| 结束 | 对变量 `deliveries`（每个玩家分别保存）**显示排行榜** |
+
+`firstCall`、`pause`、`answerTime` 和 `deliveryTime` 是 `LabAPI/configs/ZAMERT/Settings/` 里的设置。
+
 ## 更多做法
 
 ### 带密码的门

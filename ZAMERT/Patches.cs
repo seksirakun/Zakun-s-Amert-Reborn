@@ -31,8 +31,9 @@ namespace ZAMERT
             {
                 List<ITDTO> dtos = JsonSerializer.Deserialize<List<ITDTO>>(File.ReadAllText(path));
                 TeleportObject[] teleports = MapUtils.LoadedMaps[mapName].SpawnedObjects
-                    .Where(x => x.Base is SerializableTeleport)
-                    .Cast<TeleportObject>()
+                    .Where(x => x != null && x.Base is SerializableTeleport)
+                    .Select(x => x.GetComponent<TeleportObject>())
+                    .Where(x => x != null)
                     .ToArray();
 
                 foreach (ITDTO dto in dtos)

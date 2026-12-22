@@ -210,6 +210,8 @@ namespace ZamertNext.Editor
             foreach (ZamertHud hud in ZProjectBuilder.ComponentsOf<ZamertHud>(root).ToArray())
             {
                 places += Follow(hud, () => Rewrite(() => hud.Data.Text, x => hud.Data.Text = x, Text)
+                    + Rewrite(() => hud.Data.Title, x => hud.Data.Title = x, Text)
+                    + Rewrite(() => hud.Data.Value, x => hud.Data.Value = x, x => ZRenaming.InExpression(x, before, after, Catalog, players, ZType.Number))
                     + Rewrite(() => hud.Data.VisibleWhen, x => hud.Data.VisibleWhen = x, x => ZRenaming.InExpression(x, before, after, Catalog, players, ZType.Bool)));
             }
 

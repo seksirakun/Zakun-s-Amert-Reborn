@@ -394,9 +394,28 @@ namespace ZamertNext.Editor
         private void Hud(ZForm form, ZHudDef hud)
         {
             hud.Id = Id(form, hud.Id);
-            form.Template("Text|Yazı", hud.Text, x => hud.Text = x, true, "May contain values in curly brackets, for example {player.Nickname} or {money}.|Süslü parantez içinde değer olabilir, örneğin {player.Nickname} ya da {para}.");
-            hud.Height = form.Slider("Height on screen|Ekrandaki yüksekliği", hud.Height, 0f, 100f, "0 is the bottom, 100 the top.|0 en alt, 100 en üst.");
-            hud.Align = form.Choice("Side|Taraf", hud.Align, "left=Left|Sol;center=Middle|Orta;right=Right|Sağ");
+            hud.Look = form.Choice("Look|Görünüm", hud.Look, "text=Plain text|Düz yazı;box=Box with a title|Başlıklı kutu;bar=Bar|Çubuk;table=Table|Tablo", "Boxes, bars and tables are drawn with the screen panels of SCP:SL 15.0. Players can turn those off in the game settings.|Kutu, çubuk ve tablo SCP:SL 15.0'ın ekran panelleriyle çizilir. Oyuncular bunları oyun ayarlarından kapatabilir.");
+            bool table = ZNames.Same(hud.Look, "table");
+            if (hud.IsPanel && !hud.IsBar)
+                form.Template("Title|Başlık", hud.Title, x => hud.Title = x);
+            form.Template("Text|Yazı", hud.Text, x => hud.Text = x, true, table
+                ? "Every line is a row. Put a vertical line between the columns.|Her satır tablonun bir satırıdır. Sütunların arasına dikey çizgi koy."
+                : "May contain values in curly brackets, for example {player.Nickname} or {money}.|Süslü parantez içinde değer olabilir, örneğin {player.Nickname} ya da {para}.");
+            if (hud.IsBar)
+                form.Formula("How full|Doluluk", hud.Value, x => hud.Value = x, "A number from 0 to 100, for example player.Health.|0 ile 100 arasında bir sayı, örneğin player.Health.");
+            if (hud.IsPanel)
+            {
+                hud.Place = form.Choice("Place|Yer", hud.Place, "topleft=Top left|Sol üst;top=Top|Üst;topright=Top right|Sağ üst;left=Left|Sol;center=Middle|Orta;right=Right|Sağ;bottomleft=Bottom left|Sol alt;bottom=Bottom|Alt;bottomright=Bottom right|Sağ alt");
+                hud.Width = form.Number("Width|Genişlik", hud.Width, "On a screen of 1920 by 1080.|1920'ye 1080 ekrana göre.", 60f, 1800f);
+                hud.Color = form.Color("Colour|Renk", hud.Color);
+                hud.Background = form.Color("Background|Arka plan", hud.Background);
+            }
+            else
+            {
+                hud.Height = form.Slider("Height on screen|Ekrandaki yüksekliği", hud.Height, 0f, 100f, "0 is the bottom, 100 the top.|0 en alt, 100 en üst.");
+                hud.Align = form.Choice("Side|Taraf", hud.Align, "left=Left|Sol;center=Middle|Orta;right=Right|Sağ");
+            }
+
             hud.Size = form.Whole("Letter size|Yazı boyutu", hud.Size, null, 4, 200);
             hud.AlwaysOn = form.Toggle("Everyone sees it|Herkes görsün", hud.AlwaysOn, "Otherwise a block shows and hides it.|Kapalıysa bir blok gösterip gizler.");
             form.Condition("Only when|Sadece şu durumda", hud.VisibleWhen, x => hud.VisibleWhen = x, "Checked for each player.|Her oyuncu için ayrı bakılır.");

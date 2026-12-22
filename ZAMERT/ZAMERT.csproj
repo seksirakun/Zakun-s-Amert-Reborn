@@ -9,7 +9,7 @@
     <OutputPath>bin\Release\</OutputPath>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Nullable>disable</Nullable>
-    <Version>4.0.1</Version>
+    <Version>4.1.0</Version>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <ScpslManaged>C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</ScpslManaged>
     <ZamertLibs>$(MSBuildProjectDirectory)\libs</ZamertLibs>
@@ -112,6 +112,10 @@
     </Reference>
     <Reference Include="UnityEngine.IMGUIModule">
       <HintPath>$(ScpslManaged)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsModule">
+      <HintPath>$(ScpslManaged)\UnityEngine.UIElementsModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">

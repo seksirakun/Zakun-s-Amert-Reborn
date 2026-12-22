@@ -1,0 +1,749 @@
+{
+  "Format": 1,
+  "Kind": "package",
+  "Name": "Courier",
+  "Author": "ZAMERT",
+  "Settings": [
+    {
+      "Name": "firstCall",
+      "Type": "number",
+      "Default": "60",
+      "Description": "Seconds from the start of the round to the first call."
+    },
+    {
+      "Name": "pause",
+      "Type": "number",
+      "Default": "75",
+      "Description": "Seconds between two calls."
+    },
+    {
+      "Name": "answerTime",
+      "Type": "number",
+      "Default": "25",
+      "Description": "Seconds a phone rings."
+    },
+    {
+      "Name": "deliveryTime",
+      "Type": "number",
+      "Default": "75",
+      "Description": "Seconds the courier has."
+    }
+  ],
+  "Variables": [
+    {
+      "Name": "phase",
+      "Type": "text",
+      "Scope": "project",
+      "Default": "idle",
+      "Note": "idle, ringing or running"
+    },
+    {
+      "Name": "callPhone",
+      "Type": "Phone",
+      "Scope": "project"
+    },
+    {
+      "Name": "goalPhone",
+      "Type": "Phone",
+      "Scope": "project"
+    },
+    {
+      "Name": "courier",
+      "Type": "Player",
+      "Scope": "project"
+    },
+    {
+      "Name": "deliveries",
+      "Type": "number",
+      "Scope": "project",
+      "Default": "0",
+      "PerPlayer": true,
+      "Note": "Packets this player brought in this round"
+    }
+  ],
+  "Loot": [
+    {
+      "Id": "packet",
+      "Rolls": 1,
+      "Entries": [
+        {
+          "Item": "Medkit",
+          "Weight": 3,
+          "Min": 1,
+          "Max": 1
+        },
+        {
+          "Item": "Adrenaline",
+          "Weight": 2,
+          "Min": 1,
+          "Max": 1
+        },
+        {
+          "Item": "GrenadeFlash",
+          "Weight": 2,
+          "Min": 1,
+          "Max": 1
+        },
+        {
+          "Item": "KeycardZoneManager",
+          "Weight": 2,
+          "Min": 1,
+          "Max": 1
+        },
+        {
+          "Item": "SCP500",
+          "Weight": 1,
+          "Min": 1,
+          "Max": 1
+        }
+      ]
+    }
+  ],
+  "Scripts": [
+    {
+      "Id": "s47",
+      "Name": "Calls",
+      "Triggers": [
+        {
+          "Id": "t42",
+          "Event": "Server.RoundStarted",
+          "Args": {},
+          "Blocks": [
+            {
+              "Id": "b39",
+              "Type": "var.set",
+              "Args": {
+                "Target": "phase",
+                "Value": "\"idle\""
+              }
+            },
+            {
+              "Id": "b40",
+              "Type": "flow.wait",
+              "Args": {
+                "Seconds": "firstCall"
+              }
+            },
+            {
+              "Id": "b41",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "courier.call"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "t45",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "courier.next"
+          },
+          "Blocks": [
+            {
+              "Id": "b43",
+              "Type": "flow.wait",
+              "Args": {
+                "Seconds": "pause"
+              }
+            },
+            {
+              "Id": "b44",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "courier.call"
+              }
+            }
+          ]
+        },
+        {
+          "Id": "t46",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "courier.call"
+          },
+          "Blocks": [
+            {
+              "Id": "b2",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "phase != \"idle\""
+              },
+              "Body": [
+                {
+                  "Id": "b1",
+                  "Type": "flow.stop",
+                  "Args": {}
+                }
+              ]
+            },
+            {
+              "Id": "b5",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "count(humans) == 0 or count(allPhones) < 2"
+              },
+              "Body": [
+                {
+                  "Id": "b3",
+                  "Type": "signal.send",
+                  "Args": {
+                    "Name": "courier.next"
+                  }
+                },
+                {
+                  "Id": "b4",
+                  "Type": "flow.stop",
+                  "Args": {}
+                }
+              ]
+            },
+            {
+              "Id": "b6",
+              "Type": "var.set",
+              "Args": {
+                "Target": "callPhone",
+                "Value": "pick(where(allPhones, p => p.State == \"Idle\"))"
+              }
+            },
+            {
+              "Id": "b9",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "callPhone == null"
+              },
+              "Body": [
+                {
+                  "Id": "b7",
+                  "Type": "signal.send",
+                  "Args": {
+                    "Name": "courier.next"
+                  }
+                },
+                {
+                  "Id": "b8",
+                  "Type": "flow.stop",
+                  "Args": {}
+                }
+              ]
+            },
+            {
+              "Id": "b10",
+              "Type": "var.set",
+              "Args": {
+                "Target": "phase",
+                "Value": "\"ringing\""
+              }
+            },
+            {
+              "Id": "b11",
+              "Type": "phone.ring",
+              "Args": {
+                "Phone": "callPhone"
+              }
+            },
+            {
+              "Id": "b12",
+              "Type": "panel.notify",
+              "Args": {
+                "Players": "humans",
+                "Text": "Pick it up for a job: {callPhone.Name}",
+                "Color": "\"#FFB640\"",
+                "Seconds": "8",
+                "Title": "A phone is ringing"
+              }
+            },
+            {
+              "Id": "b13",
+              "Type": "flow.waituntil",
+              "Args": {
+                "Condition": "phase != \"ringing\"",
+                "Limit": "answerTime"
+              }
+            },
+            {
+              "Id": "b17",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "phase == \"ringing\""
+              },
+              "Body": [
+                {
+                  "Id": "b14",
+                  "Type": "var.set",
+                  "Args": {
+                    "Target": "phase",
+                    "Value": "\"idle\""
+                  }
+                },
+                {
+                  "Id": "b15",
+                  "Type": "phone.hangup",
+                  "Args": {
+                    "Phone": "callPhone"
+                  }
+                },
+                {
+                  "Id": "b16",
+                  "Type": "signal.send",
+                  "Args": {
+                    "Name": "courier.next"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s57",
+      "Name": "Delivery",
+      "Triggers": [
+        {
+          "Id": "t48",
+          "Event": "Phone.Changed",
+          "Args": {
+            "State": "InCall"
+          },
+          "Blocks": [
+            {
+              "Id": "b18",
+              "Type": "var.set",
+              "Args": {
+                "Target": "phase",
+                "Value": "\"running\""
+              }
+            },
+            {
+              "Id": "b19",
+              "Type": "var.set",
+              "Args": {
+                "Target": "courier",
+                "Value": "player"
+              }
+            },
+            {
+              "Id": "b20",
+              "Type": "var.set",
+              "Args": {
+                "Target": "goalPhone",
+                "Value": "pick(where(allPhones, p => p != callPhone and p.Room != null and callPhone.Room != null and p.Room.Zone == callPhone.Room.Zone))"
+              }
+            },
+            {
+              "Id": "b22",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "goalPhone == null"
+              },
+              "Body": [
+                {
+                  "Id": "b21",
+                  "Type": "var.set",
+                  "Args": {
+                    "Target": "goalPhone",
+                    "Value": "pick(where(allPhones, p => p != callPhone))"
+                  }
+                }
+              ]
+            },
+            {
+              "Id": "b23",
+              "Type": "panel.title",
+              "Args": {
+                "Players": "courier",
+                "Title": "DELIVERY",
+                "Text": "Take the packet to the phone {goalPhone.Name}",
+                "Seconds": "5",
+                "Color": "\"#FFB640\""
+              }
+            },
+            {
+              "Id": "b24",
+              "Type": "panel.fillbar",
+              "Args": {
+                "Players": "courier",
+                "Title": "{goalPhone.Name}: [time]",
+                "Seconds": "deliveryTime",
+                "Signal": "courier.late",
+                "From": "100",
+                "To": "0",
+                "Color": "\"#FFB640\"",
+                "Name": "delivery"
+              }
+            },
+            {
+              "Id": "b25",
+              "Type": "outline.player",
+              "Args": {
+                "Players": "courier",
+                "Color": "\"#FFB640\"",
+                "Seconds": "0",
+                "ThroughWalls": "true",
+                "Name": "courier"
+              }
+            },
+            {
+              "Id": "b26",
+              "Type": "panel.notify",
+              "Args": {
+                "Players": "without(everyone, courier)",
+                "Text": "{courier.DisplayName} carries a packet to {goalPhone.Name}. Everybody sees them through walls.",
+                "Color": "\"#FFB640\"",
+                "Seconds": "8",
+                "Title": "Courier on the way"
+              }
+            },
+            {
+              "Id": "b27",
+              "Type": "flow.wait",
+              "Args": {
+                "Seconds": "2"
+              }
+            },
+            {
+              "Id": "b28",
+              "Type": "phone.hangup",
+              "Args": {
+                "Phone": "callPhone"
+              }
+            }
+          ],
+          "Conditions": [
+            "phase == \"ringing\"",
+            "phone == callPhone",
+            "player != null"
+          ]
+        },
+        {
+          "Id": "t49",
+          "Event": "Phone.Using",
+          "Args": {},
+          "Blocks": [
+            {
+              "Id": "b29",
+              "Type": "event.cancel",
+              "Args": {}
+            },
+            {
+              "Id": "b30",
+              "Type": "var.add",
+              "Args": {
+                "Target": "deliveries[player]",
+                "Amount": "1"
+              }
+            },
+            {
+              "Id": "b31",
+              "Type": "item.giveloot",
+              "Args": {
+                "Players": "player",
+                "Table": "packet",
+                "DropRest": "true"
+              }
+            },
+            {
+              "Id": "b32",
+              "Type": "panel.title",
+              "Args": {
+                "Players": "player",
+                "Title": "DELIVERED",
+                "Text": "Your packets: {deliveries[player]}",
+                "Seconds": "4",
+                "Color": "\"#51CF66\""
+              }
+            },
+            {
+              "Id": "b33",
+              "Type": "var.set",
+              "Args": {
+                "Target": "phase",
+                "Value": "\"idle\""
+              }
+            },
+            {
+              "Id": "b34",
+              "Type": "panel.remove",
+              "Args": {
+                "Name": "delivery",
+                "Players": "courier"
+              }
+            },
+            {
+              "Id": "b35",
+              "Type": "outline.remove",
+              "Args": {
+                "Players": "courier",
+                "Name": "courier"
+              }
+            },
+            {
+              "Id": "b36",
+              "Type": "panel.notify",
+              "Args": {
+                "Players": "everyone",
+                "Text": "{player.DisplayName} brought the packet to {goalPhone.Name}.",
+                "Color": "\"#51CF66\"",
+                "Seconds": "6",
+                "Title": "Packet delivered"
+              }
+            },
+            {
+              "Id": "b37",
+              "Type": "var.set",
+              "Args": {
+                "Target": "courier",
+                "Value": "null"
+              }
+            },
+            {
+              "Id": "b38",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "courier.next"
+              }
+            }
+          ],
+          "Conditions": [
+            "phase == \"running\"",
+            "player == courier",
+            "phone == goalPhone"
+          ]
+        },
+        {
+          "Id": "t56",
+          "Event": "Signal.Received",
+          "Args": {
+            "Name": "courier.late"
+          },
+          "Blocks": [
+            {
+              "Id": "b50",
+              "Type": "var.set",
+              "Args": {
+                "Target": "phase",
+                "Value": "\"idle\""
+              }
+            },
+            {
+              "Id": "b51",
+              "Type": "panel.remove",
+              "Args": {
+                "Name": "delivery",
+                "Players": "courier"
+              }
+            },
+            {
+              "Id": "b52",
+              "Type": "outline.remove",
+              "Args": {
+                "Players": "courier",
+                "Name": "courier"
+              }
+            },
+            {
+              "Id": "b53",
+              "Type": "panel.notify",
+              "Args": {
+                "Players": "everyone",
+                "Text": "The packet for {goalPhone.Name} came too late.",
+                "Color": "\"#FF6B6B\"",
+                "Seconds": "6",
+                "Title": "Too late"
+              }
+            },
+            {
+              "Id": "b54",
+              "Type": "var.set",
+              "Args": {
+                "Target": "courier",
+                "Value": "null"
+              }
+            },
+            {
+              "Id": "b55",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "courier.next"
+              }
+            }
+          ],
+          "Conditions": [
+            "phase == \"running\""
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s72",
+      "Name": "Lost packets",
+      "Triggers": [
+        {
+          "Id": "t64",
+          "Event": "Player.Death",
+          "Args": {},
+          "Blocks": [
+            {
+              "Id": "b58",
+              "Type": "var.set",
+              "Args": {
+                "Target": "phase",
+                "Value": "\"idle\""
+              }
+            },
+            {
+              "Id": "b59",
+              "Type": "panel.remove",
+              "Args": {
+                "Name": "delivery",
+                "Players": "courier"
+              }
+            },
+            {
+              "Id": "b60",
+              "Type": "outline.remove",
+              "Args": {
+                "Players": "courier",
+                "Name": "courier"
+              }
+            },
+            {
+              "Id": "b61",
+              "Type": "panel.notify",
+              "Args": {
+                "Players": "everyone",
+                "Text": "{player.DisplayName} died on the way. The packet is gone.",
+                "Color": "\"#FF6B6B\"",
+                "Seconds": "6",
+                "Title": "Packet lost"
+              }
+            },
+            {
+              "Id": "b62",
+              "Type": "var.set",
+              "Args": {
+                "Target": "courier",
+                "Value": "null"
+              }
+            },
+            {
+              "Id": "b63",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "courier.next"
+              }
+            }
+          ],
+          "Conditions": [
+            "phase == \"running\" and player == courier"
+          ]
+        },
+        {
+          "Id": "t71",
+          "Event": "Player.Left",
+          "Args": {},
+          "Blocks": [
+            {
+              "Id": "b65",
+              "Type": "var.set",
+              "Args": {
+                "Target": "phase",
+                "Value": "\"idle\""
+              }
+            },
+            {
+              "Id": "b66",
+              "Type": "panel.remove",
+              "Args": {
+                "Name": "delivery",
+                "Players": "courier"
+              }
+            },
+            {
+              "Id": "b67",
+              "Type": "outline.remove",
+              "Args": {
+                "Players": "courier",
+                "Name": "courier"
+              }
+            },
+            {
+              "Id": "b68",
+              "Type": "panel.notify",
+              "Args": {
+                "Players": "everyone",
+                "Text": "The courier has left. The packet is gone.",
+                "Color": "\"#FF6B6B\"",
+                "Seconds": "6",
+                "Title": "Packet lost"
+              }
+            },
+            {
+              "Id": "b69",
+              "Type": "var.set",
+              "Args": {
+                "Target": "courier",
+                "Value": "null"
+              }
+            },
+            {
+              "Id": "b70",
+              "Type": "signal.send",
+              "Args": {
+                "Name": "courier.next"
+              }
+            }
+          ],
+          "Conditions": [
+            "phase == \"running\" and player == courier"
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "s77",
+      "Name": "End of the round",
+      "Triggers": [
+        {
+          "Id": "t76",
+          "Event": "Server.RoundEnded",
+          "Args": {},
+          "Blocks": [
+            {
+              "Id": "b73",
+              "Type": "var.set",
+              "Args": {
+                "Target": "phase",
+                "Value": "\"over\""
+              }
+            },
+            {
+              "Id": "b75",
+              "Type": "flow.if",
+              "Args": {
+                "Condition": "any(everyone, p => deliveries[p] > 0)"
+              },
+              "Body": [
+                {
+                  "Id": "b74",
+                  "Type": "panel.ranking",
+                  "Args": {
+                    "Players": "everyone",
+                    "Who": "where(everyone, p => deliveries[p] > 0)",
+                    "Variable": "deliveries",
+                    "Title": "BEST COURIERS",
+                    "Count": "5",
+                    "Place": "left",
+                    "Seconds": "15",
+                    "Color": "\"#FFB640\""
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

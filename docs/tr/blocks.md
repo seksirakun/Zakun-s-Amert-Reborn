@@ -1,6 +1,6 @@
 # Bütün bloklar
 
-[Kılavuz](index.md) · [Hızlı başlangıç](quickstart.md) · [Modlar](mods.md) · [Tarifler](cookbook.md) · [Stüdyo](studio.md) · [Değerler](values.md) · [Tanımlar](definitions.md) · [Paketler](packages.md) · [Bütün bloklar](blocks.md) · [Komutlar ve ayarlar](commands.md) · [Geliştiriciler](developers.md)
+[Kılavuz](index.md) · [Hızlı başlangıç](quickstart.md) · [Modlar](mods.md) · [Tarifler](cookbook.md) · [Stüdyo](studio.md) · [Değerler](values.md) · [Tanımlar](definitions.md) · [Paketler](packages.md) · [Paneller ve SCP:SL 15.0](game15.md) · [Bütün bloklar](blocks.md) · [Komutlar ve ayarlar](commands.md) · [Geliştiriciler](developers.md)
 
 Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesinden üretildi.
 
@@ -119,6 +119,9 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **Bir etkiyi kaldır** | Oyuncular, Etki |  |
 | **Bütün etkileri kaldır** | Oyuncular | İyi ve kötü bütün etkiler gider. Dondurma, görünmezlik ve hız değişikliği de biter. |
 | **Etki ver** | Oyuncular, Etki, Güç, Saniye | Güç 1 ile 255 arasındadır; ne işe yaradığı etkiye göre değişir. 0 saniye, oyuncu ölene kadar sürer. Etkiyi tekrar vermek eskisinin yerini alır. |
+| **Oyuncuların çevresini çiz** | Oyuncular, Renk, Saniye, Duvarların arkasından, Kim görsün, Kalınlık, Vücudu doldur, Ad | Vücudun çevresinde renkli bir çizgi; istersen duvarların arkasından da görünür. Oyuncu rol değiştirince de kalır. |
+| **Yerdeki eşyanın çevresini çiz** | Yerdeki eşya, Renk, Saniye, Duvarların arkasından, Kim görsün, Kalınlık, Eşyayı doldur, Ad | Yerde duran eşyanın çevresinde renkli bir çizgi; istersen duvarların arkasından da görünür. Biri eşyayı alınca kaybolur. |
+| **Çizgiyi kaldır** | Oyuncular, Ad, Yerdeki eşya | Sadece bu projenin çizgileri. Boş ad hepsini kaldırır. Yerdeki bir eşya verirsen onun çizgisi de gider. |
 
 ### Hasar ve patlamalar
 
@@ -144,8 +147,27 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **HUD öğesini gizle** | HUD öğesi, Oyuncular | Her zaman açık olarak ayarlanmış öğeleri de gizler. |
 | **HUD öğesini göster** | HUD öğesi, Oyuncular | Projenin HUD listesinde yaptığın öğeyi gösterir. Sen gizleyene kadar kalır. 'Ne zaman görünür' koşulu yine geçerlidir. |
 | **HUD öğesinin yazısını değiştir** | HUD öğesi, Yazı, Oyuncular | Yazı şimdi hesaplanır ve proje duruncaya kadar öyle kalır. Boş bırakırsan ilk yazı geri gelir. |
+| **Oyuncunun kendi tuşuyla ipucu göster** | Oyuncular, Yazı, Tuş, Saniye | Yazıdaki [key], oyuncunun bu menü öğesi için seçtiği tuş olur; böylece ipucu herkes için doğru olur. İpucu ekrandayken HUD kenara çekilir. |
 | **Oyuncunun konsoluna yaz** | Oyuncular, Yazı, Renk | Oyuncu konsolu Escape'in altındaki tuşla açar. |
 | **İpucu göster** | Oyuncular, Yazı, Saniye | HUD yoksa yeni ipucu öncekinin yerine geçer. HUD varken en yeni üç ipucu alt alta görünür. |
+
+### Ekran panelleri
+
+| Blok | Alanlar | Ne yapar |
+|---|---|---|
+| **Bildirim göster** | Oyuncular, Yazı, Başlık, Saniye, Renk, Yer | Belirip kaybolan küçük bir kutu. Birkaç tanesi alt alta durur, beşten fazla olunca en eskisi gider. |
+| **Büyük başlık göster** | Oyuncular, Başlık, Alt satır, Saniye, Renk, Yazı boyutu | Ekranın üst ortasında belirip kaybolan büyük harfler ve altında daha küçük bir satır. |
+| **Ekranı geri aç** | Oyuncular, Saniye | Bu projenin karartmasını bitirir. |
+| **Ekranı karart** | Oyuncular, Renk, Kapanma süresi, Kapalı kalma süresi, Açılma süresi | Bütün ekran yavaşça tek renge döner ve geri gelir. Oyuncuları taşırken işe yarar. 0 saniye olursa 'Ekranı geri aç' bloğuna kadar kalır. |
+| **Panel göster** | Oyuncular, Başlık, Yazı, Yer, Saniye, Renk, Yazı boyutu, Genişlik, Ad | Başlığı ve yazısı olan bir kutu. Aynı yerdeki paneller alt alta dizilir. Oyuncular bu panelleri oyun ayarlarından kapatabilir. |
+| **Paneli değiştir** | Ad, Oyuncular, Yazı, Başlık | Ekranda duran panel ya da tabloda çalışır. Boş başlık, başlığı olduğu gibi bırakır. |
+| **Paneli kaldır** | Ad, Oyuncular | Bu projenin panelleri, tabloları, çubukları, başlıkları ve karartmaları için çalışır. Boş ad hepsini kaldırır. |
+| **Sinema şeritleri** | Oyuncular, Açık, Renk, Kayma süresi | Film sahnesindeki gibi ekranın üstünden ve altından iki şerit kayar. |
+| **Sıralama göster** | Oyuncular, Kimler sıralansın, Değişken, Başlık, Kaç kişi, Yer, Saniye, Renk, Ad | Oyuncuları, oyuncu başına ayrı olan bir değişkene göre en yüksekten başlayarak sıralar. Ekranda durduğu sürece kendini günceller. |
+| **Tablo göster** | Oyuncular, Başlık, Satırlar, Yer, Saniye, Renk, Yazı boyutu, Genişlik, Ad | Her satır tablonun bir satırıdır. Sütunların arasına \| koy, örneğin: Leş \| 12. |
+| **Çubuk göster** | Oyuncular, Başlık, Yüzde, Yer, Saniye, Renk, Yazı boyutu, Genişlik, Ad | Söylediğin kadar dolu bir çubuk. Sonra 'Çubuğu ayarla' ile değiştir. |
+| **Çubuğu ayarla** | Ad, Oyuncular, Yüzde, Başlık | Ekranda duran çubukta çalışır. Boş başlık, başlığı olduğu gibi bırakır. |
+| **Çubuğu zamanla doldur** | Oyuncular, Başlık, Saniye, Sonunda sinyal, Başlangıç yüzdesi, Bitiş yüzdesi, Yer, Renk, Yazı boyutu, Genişlik, Ad | Çubuk kendiliğinden ilerler, sonunda kaybolur ve sinyali bir kez gönderir. Bitmeden kaldırırsan sinyal gönderilmez. Başlıktaki [time] kalan süre olur. |
 
 ### Ses
 
@@ -245,12 +267,15 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **Dolapları aç ya da kapat** | Dolaplar, Açık | Dolabın bütün gözlerini açar ya da kapatır. Seçmek için lockersIn(oda) ya da allLockers kullan. |
 | **Dolapları doldur** | Dolaplar | Bu tür dolabın normalde sahip olduğu eşyaları boş gözlere koyar, raundun eşyaları tükenmiş olsa bile. Dolu gözlere dokunulmaz. |
 | **Harita yükle** | Harita | Bir MER haritasını ve içindekileri yükler. Daha önceden yüklü değilse bu proje bitince kaldırılır. Zaten yüklü bir harita yeniden yüklenir. |
+| **Harita ışınlayıcısını aç ya da kapat** | Işınlayıcı, Açık | Kapalı ışınlayıcının içinden oyuncular yürüyüp geçer. Bu proje durunca yeniden açılır. |
+| **Harita ışınlayıcısının hedefini değiştir** | Işınlayıcı, Hedef | Bu proje durunca eski hedefler geri gelir. |
 | **Haritayı kaldır** | Harita | Haritanın oluşturduğu her şeyi kaldırır. Harita yüklü değilse hiçbir şey olmaz. |
 | **Jeneratör kapaklarını aç ya da kapat** | Jeneratörler, Açık | Seçmek için generatorsIn(oda) ya da allGenerators kullan. |
 | **Jeneratörleri çalıştır ya da durdur** | Jeneratörler, Çalışıyor | Çalıştırılan jeneratör hemen tamamlanmış sayılır. Durdurulursa ilerlemesi baştan başlar. |
 | **Jeneratörlerin kilidini aç ya da kilitle** | Jeneratörler, Kilidi açık | Kilitli jeneratörü açmak için oyuncuların kart göstermesi gerekir. |
 | **Jeneratörün kalan süresini değiştir** | Jeneratörler, Saniye | Jeneratör, biri üzerinde çalışırken geri sayar, kimse çalışmazken süre yeniden artar. Kalan süreyi generator.RemainingTime ile okuyabilirsin. |
 | **Oyun prefab'ı oluştur** | Prefab, Konum, Açı, Boyut | Oyunun hazır bir şeyini adıyla oluşturur (örneğin bir tezgah ya da dolap) ve geri verir. Oyuncular, odalar, asansörler ve eşyalar bu şekilde oluşturulamaz; eşyaların kendi blokları var. |
+| **Oyuncuları harita ışınlayıcısına yolla** | Oyuncular, Işınlayıcı | Oyuncuları çıkacakları yere koyar. Aynı kimlikte birden çok ışınlayıcı varsa her oyuncu rastgele birine gider. |
 | **Schematic oluştur** | Schematic, Konum, Açı, Boyut | MER klasöründeki bir schematic'i oluşturur ve geri verir; böylece parçalarını bulabilir ya da silebilirsin. Bu proje bitince kaybolur. Olmayan bir ad bildirilir ve hiçbir şey oluşmaz. |
 | **Schematic'i sil** | Obje | Bu objenin ait olduğu schematic'i içindekilerle birlikte siler. 'Schematic oluştur' sonucunu ya da schematic("ad") ver. |
 | **Silah tezgahlarını aç ya da kapat** | Tezgahlar, Açık | Seçmek için workstationsIn(oda) ya da allWorkstations kullan. |
@@ -308,6 +333,12 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **SCP-914 düğmesini çevir** | Ayar | Rough eşyaları bozar, Very fine en iyi hale getirir. |
 | **SCP-914'ü çalıştır** |  | Giriş odasındaki eşyaları, bir oyuncu anahtarı çevirmiş gibi dönüştürür. Zaten çalışırken bir şey olmaz. |
 
+### SCP yetenekleri
+
+| Blok | Alanlar | Ne yapar |
+|---|---|---|
+| **SCP-953'ü kılığa sok** | Oyuncular, Rol, Özle öde | SCP-953 olan oyuncularda çalışır. Gerçek hâlini göstermek için SCP-953'ü seç. Sonuç en az birinin değişip değişmediğini söyler. |
+
 ### Sunucu
 
 | Blok | Alanlar | Ne yapar |
@@ -323,6 +354,15 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **Susturmayı kaldır** | Oyuncular | 'Oyuncuları sustur' ile susturulanlar tekrar konuşabilir. Yöneticilerin verdiği susturmalar kalır. Ayarlarda AllowModeration açık olmalı. |
 | **Web isteği gönder** | Adres, JSON, Nasıl, Cevap sinyali, Birlikte gönderilecek oyuncu | Bir web adresiyle arka planda konuşur; oyun beklemez. Sadece https çalışır. Yazı JSON olmalı. Cevap bir sinyali başlatabilir, sinyalin değeri cevap yazısıdır. Ayarlarda AllowWebRequests açık olmalı. |
 | **Yönetici sohbetine yaz** | Yazı | Sadece yönetici sohbetini kullanabilen oyuncular görür. |
+
+### Telefonlar ve ses kayıtları
+
+| Blok | Alanlar | Ne yapar |
+|---|---|---|
+| **Ses kaydı çal** | Yakın | Tesisteki ses kayıtlarından yere en yakın olanı başlatır. Zaten çalıyorsa bir şey olmaz. Sonuç kaydın başlayıp başlamadığını söyler. |
+| **Telefonu aç** | Telefon, Açık kalma süresi | Bağlı bir telefonun yanındaki herkes öteki bağlı telefonların yanındakileri duyar. Açık kalma süresi vermezsen oyun bir süre sessizlikten sonra kapatır. |
+| **Telefonu kapat** | Telefon | Bu telefonun çalmasını ya da görüşmesini bitirir. Görüşmede tek bir telefon kalırsa oyun onu da kapatır. |
+| **Telefonu çaldır** | Telefon | Telefon gerçek bir arama gibi çalar. Üstünde tuşa basan açar. Bir süre sonra kendiliğinden susar. |
 
 ### Klasik ZAMERT bileşenleri
 
@@ -405,6 +445,7 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **Oyuncu noclip'i açıp kapattı** | `player`, `isNoclipping` | Noclip açıldıktan ya da kapandıktan hemen sonra olur. |
 | **Oyuncu noclip'i açıp kapatırken** | `player`, `newNoclipState` | Bir oyuncu, yetkisi olmasa bile noclip tuşuna bastığında olur. İptal edersen her şey olduğu gibi kalır; olaya izin verirsen uçabilir. |
 | **Oyuncu sunucudan ayrıldı** | `player` | Bir oyuncu, hangi nedenle olursa olsun bağlantısını kestiğinde olur. Adı ve hesap kimliği hâlâ okunabilir ama eşyaları ve konumu çoktan silinmiş olabilir. |
+| **Oyuncu sunucudan ayrılırken** | `player` | Oyuncu gitmeden hemen önce olur; eşyaları ve konumu hâlâ okunabilir. |
 | **Oyuncu sunucuya katıldı** | `player` | Bir oyuncu bağlanıp oynamaya hazır olduğunda bir kez olur. Henüz rolü yoktur, bu yüzden burada eşya verme; rol değişimini bekle. |
 | **Oyuncu zıpladı** | `player`, `jumpStrength` | Bir oyuncu her zıpladığında olur. 'jumpStrength', zıplamanın yukarı doğru hızıdır. |
 | **Oyuncunun görünüp görünmediği denetlendi** | `player`, `target`, `isVisible` | Sunucu kimin kimi göreceğine karar verirken, her oyuncu çifti için saniyede birçok kez olur. 'isVisible' değerini değiştirerek bir oyuncuyu başka bir oyuncudan gizleyebilir ya da gösterebilirsin. *(gelişmiş)* |
@@ -450,6 +491,7 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 
 | Olay | Verdikleri | Ne yapar |
 |---|---|---|
+| **Bir atış hasar vermek üzereyken** | `player`, `firearmItem`, `hitregModuleBase` | Bir silah bir şeye isabet edip hasar uygulanmak üzereyken olur. Olayı iptal edersen gerçekleşmez. |
 | **Ceset oluştu** | `player`, `ragdoll`, `damage`, `damageType`, `weapon`, `isHeadshot` | Ölen bir oyuncunun cesedi yerde belirdikten hemen sonra olur. |
 | **Ceset oluşurken** | `player`, `ragdollPrefab`, `damage`, `damageType`, `weapon`, `isHeadshot` | Ölen bir oyuncunun cesedi oluşturulmadan hemen önce olur. İptal edersen ceset kalmaz. |
 | **El bombası patladı** | `timedGrenade`, `player`, `position` | Süreli bir el bombası patladıktan hemen sonra olur. |
@@ -494,8 +536,14 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 |---|---|---|
 | **Anons sistemi bir SCP'nin ölümünü duyurdu** | `player`, `announcement`, `damage`, `damageType`, `weapon`, `isHeadshot` | CASSIE bir SCP'nin sonlandırıldığını duyurduktan hemen sonra olur. |
 | **Anons sistemi bir SCP'nin ölümünü duyurmak üzereyken** | `player`, `announcement`, `damage`, `damageType`, `weapon`, `isHeadshot` | Bir SCP öldüğünde ve CASSIE bunun sonlandırıldığını duyurmak üzereyken olur. Metni değiştirebilir ya da susturabilirsin. Olayı iptal edersen gerçekleşmez. |
-| **Anons sistemi konuşmak üzereyken (hiç olmaz)** | `words`, `makeHold`, `makeNoise`, `customAnnouncement`, `customSubtitles` | Oyunun bu sürümü CASSIE duyurularını hiç bildirmez, bu yüzden blokların hiç çalışmaz. İptal edersen de durduracak bir şey yoktur. *(gelişmiş)* |
-| **Anons sistemi konuştu (hiç olmaz)** | `words`, `makeHold`, `makeNoise`, `customAnnouncement`, `customSubtitles` | Oyunun bu sürümü CASSIE duyurularını hiç bildirmez, bu yüzden blokların hiç çalışmaz. *(gelişmiş)* |
+| **Bir CASSIE anonsu başladı** |  | Bir anons duyulmaya başlayınca olur. |
+| **Bir CASSIE anonsu bitti** |  | Bir anons sonuna kadar duyulunca olur. |
+| **Bir CASSIE anonsu durduruldu** |  | Bir anons sıradan çıkarıldıktan ya da kesildikten sonra olur. |
+| **Bir CASSIE anonsu durdurulmak üzereyken** |  | Bir anons sıradan çıkarılmadan ya da kesilmeden önce olur. Olayı iptal edersen gerçekleşmez. |
+| **Bir CASSIE anonsu sıraya girdi** |  | Bir CASSIE anonsu sıraya girdikten sonra olur. |
+| **Bir CASSIE anonsu sıraya girmek üzereyken** |  | Her CASSIE anonsu sıraya girmeden önce olur. Olayı iptal edersen gerçekleşmez. |
+| **Bir CASSIE anonsu çalmak üzereyken** |  | Sıradaki anons duyulmaya başlamadan önce olur. Olayı iptal edersen gerçekleşmez. |
+| **CASSIE sırası temizlendi** |  | Bekleyen bütün anonslar birden silinince olur. |
 | **Oyuncu başka bir oyuncuyu duyarken** | `player`, `sender` | Bir oyuncu başka bir oyuncudan gelen her ses paketini almadan hemen önce olur. İptal edersen dinleyen kişi göndereni duymaz. *(gelişmiş)* |
 | **Oyuncu interkom konuşmasını bitirdi** | `player`, `state` | Bir interkom konuşması bittiğinde ve interkom yeniden dolmaya başladığında olur. |
 | **Oyuncu interkomda konuşurken** | `player`, `state` | Bir oyuncu tesis interkomunda konuşurken saniyede birçok kez olur. İptal edersen interkomdan duyulmaz. |
@@ -610,8 +658,8 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | Olay | Verdikleri | Ne yapar |
 |---|---|---|
 | **Asansör bir sonraki adıma geçti** | `elevator`, `oldSequence`, `newSequence` | Bir asansör adımlarında ilerlerken olur: başlama, kapı kapanma, hareket, varış, kapı açılma, hazır. |
-| **Kapı hasar aldı** | `door`, `damage`, `damageType` | Bir kapı hasar aldıktan hemen sonra olur. |
-| **Kapı hasar alırken** | `door`, `damage`, `damageType` | Kırılabilir bir kapıya silah, el bombası ya da SCP-096 vurduğunda olur. Hasarı ya da türünü değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
+| **Fırlatılan bir kart kapıyı açmak üzereyken** | `door`, `keycard`, `canOpen` | Fırlatılan bir kart kapıya ulaşınca olur. Açıp açamayacağına karar verebilirsin. Olayı iptal edersen gerçekleşmez. |
+| **Fırlatılan bir kart kapıyı kullandı** | `door`, `keycard` | Fırlatılan bir kart bir kapıyı kullandıktan sonra olur. |
 | **Kapı onarıldı** | `door`, `remainingHealth` | Kırık bir kapı onarıldıktan hemen sonra olur. |
 | **Kapı onarılırken** | `door`, `remainingHealth` | Kırık bir kapı onarılmak üzereyken olur. Geri kazanacağı canı değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
 | **Kapının kilidi değişti** | `door`, `prevLockReason`, `lockReason` | Bir kapıyı kilitleyen sebepler değiştiğinde olur: SCP-079, kilitlenme, warhead, bir yetkili, bir script. Hem eski hem yeni sebepler verilir. |
@@ -619,6 +667,8 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **Kontrol noktası kapısı bir sonraki adıma geçti** | `checkpointDoor`, `currentSequence` | Bir kontrol noktası kapısı bir sonraki adıma geçtikten hemen sonra olur. |
 | **Oyuncu asansörü çağırdı** | `player`, `elevator`, `panel` | Bir oyuncu bir asansörü yola çıkardıktan hemen sonra olur. |
 | **Oyuncu asansörü çağırırken** | `player`, `elevator`, `panel` | Bir oyuncu asansörün içinden ya da dışından düğmesine bastığında, asansör meşgul ya da kilitli olsa bile olur (o zaman iptal edilmiş olarak başlar). İptal edersen asansör kalır; olaya izin verirsen yine de gider. |
+| **Oyuncu bir kapıya hasar verdi** | `player`, `door`, `damage`, `damageType` | Kırılabilir bir kapı hasar aldıktan sonra olur. |
+| **Oyuncu bir kapıya hasar vermek üzereyken** | `player`, `door`, `damage`, `damageType` | Kırılabilir bir kapı hasar almak üzereyken olur. Kimse sebep olmadıysa oyuncu boştur. Hasarı ya da türünü değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
 | **Oyuncu kapıyı kullandı** | `player`, `door`, `canOpen` | Bir oyuncu kapıyı kullandıktan hemen sonra olur. Kapının açılıp açılamadığını söyler. |
 | **Oyuncu kapıyı kullanırken** | `player`, `door`, `canOpen` | Bir oyuncu kapı düğmesine bastığında, kapı açılmayacak olsa bile olur. Kapıyı açılmaya ya da kapalı kalmaya zorlayabilirsin. Olayı iptal edersen gerçekleşmez. |
 
@@ -636,8 +686,18 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | Olay | Verdikleri | Ne yapar |
 |---|---|---|
 | **Başlayınca** |  | Schematic içinde: doğduktan hemen sonra. Pakette: her rauntun başında. |
+| **Bir eşya asansörden çıktı** | `pickup`, `elevator` | Yerdeki bir eşya artık asansör kabininde olmayınca olur. |
+| **Bir eşya asansöre girdi** | `pickup`, `elevator` | Yerdeki bir eşya asansör kabininin içine girince olur. |
+| **Bir eşya bir waypoint alanına girdi** | `pickup`, `waypoint` | Yerdeki bir eşya bir waypoint objesinin alanına girince olur. |
+| **Bir eşya bir waypoint alanından çıktı** | `pickup`, `waypoint` | Yerdeki bir eşya bir waypoint objesinin alanından çıkınca olur. |
+| **Bir oyuncu asansörden indi** | `player`, `elevator` | Bir oyuncu asansör kabininden çıkınca olur. |
+| **Bir oyuncu asansöre bindi** | `player`, `elevator` | Bir oyuncu asansör kabinine girince olur. |
+| **Bir oyuncu bir waypoint alanına girdi** | `player`, `waypoint` | Bir oyuncu bir waypoint objesinin alanına girince olur. |
+| **Bir oyuncu bir waypoint alanından çıktı** | `player`, `waypoint` | Bir oyuncu bir waypoint objesinin alanından çıkınca olur. |
 | **Harita oluşturuldu** | `seed` | Tesis oluşturulduktan hemen sonra olur. Odalar ve kapılar artık vardır. |
 | **Harita oluşturulurken** | `seed` | Yeni raundun tesisi oluşturulurken, henüz kimse oynamadan olur; bildiğin bir yerleşim için 'seed' değerini ayarla. İptal edersen hiç tesis oluşmaz, bunu asla yapma. Yalnızca paket scriptleri bunu alır. |
+| **Harita ışınlayıcısı bir oyuncuyu taşımak üzereyken** | `player`, `teleport`, `target`, `position` | Oyuncu, hazır olan bir MapEditorReborn ışınlayıcısına girdiğinde, taşınmadan önce çalışır. Engelleyebilirsin. |
+| **Harita ışınlayıcısı bir oyuncuyu taşıyınca** | `player`, `teleport`, `target`, `position` | Bir MapEditorReborn ışınlayıcısı oyuncuyu taşıdıktan sonra çalışır. |
 | **Jeneratörün şarjı bitmek üzereyken** | `generator` | Bir jeneratörün şarjı tamamlandığında ve kalıcı olarak açılmak üzereyken olur. İptal edersen bekler; izin verene kadar her an tekrar sorar. |
 | **Jeneratörün şarjı bitti** | `generator` | Bir jeneratör şarj olup açıldıktan hemen sonra olur. Hepsi açılınca SCP-079, odasındaki düğmeyle yeniden hapsedilebilir. |
 | **Oyuncu atış hedefini vurdu** | `player`, `shootingTarget`, `damage`, `damageType`, `weapon`, `isHeadshot` | Bir oyuncu atış poligonundaki bir hedefi vurduktan hemen sonra olur. |
@@ -722,7 +782,7 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **Hafif Muhafaza dekontaminasyonu başlamak üzereyken** |  | Hafif Muhafaza Bölgesi'nin dekontaminasyonu başlamak üzereyken olur; kapılar kilitlenir ve bölge gazla dolar. Olayı iptal edersen gerçekleşmez. |
 | **Koruma kapısı hareket ederken** | `blastDoor`, `newState` | Yüzeydeki büyük koruma kapıları, örneğin warhead patlamadan hemen önce, açıldığında ya da kapandığında olur. Açılıyorlarsa 'newState' değeri evettir. Olayı iptal edersen gerçekleşmez. |
 | **Koruma kapısı hareket etti** | `blastDoor`, `newState` | Koruma kapıları açıldıktan ya da kapandıktan hemen sonra olur. |
-| **Oyuncu warhead düğmesinin kapağını açarken** | `player` | Bir oyuncu yüzeydeki warhead düğmesinin kapağını açmaya çalıştığında olur; doğru kartı yoksa olay iptal edilmiş olarak başlar. İptal edersen kapak kapalı kalır; olaya izin verirsen yine de açılır. |
+| **Oyuncu warhead düğmesinin kapağını açarken** | `player`, `canOpen` | Bir oyuncu yüzeydeki warhead düğmesinin kapağını açmaya çalıştığında olur; doğru kartı yoksa olay iptal edilmiş olarak başlar. İptal edersen kapak kapalı kalır; olaya izin verirsen yine de açılır. |
 | **Oyuncu warhead düğmesinin kapağını açtı** | `player` | Bir oyuncu warhead düğmesinin koruyucu kapağını açtıktan hemen sonra olur. |
 | **Oyuncu warhead kolunu çekerken** | `player`, `enabled` | Bir oyuncu warhead silosundaki panelin kolunu oynattığında olur. 'enabled' değeri kolun yeni konumudur. Olayı iptal edersen gerçekleşmez. |
 | **Oyuncu warhead kolunu çekti** | `player`, `enabled` | Bir oyuncu warhead panelinin kolunu oynattıktan hemen sonra olur. |
@@ -764,21 +824,22 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **SCP-049 Doktor'un Çağrısı'nı kullanırken** | `player` | SCP-049 Doktor'un Çağrısı'nı kullandığında olur: zombileri 20 saniye boyunca onun yerini görür, 10 metre yakınında olanların hume kalkanı yeniden dolar. Olayı iptal edersen gerçekleşmez. |
 | **SCP-049 bir cesedi diriltmeye başlarken** | `canResurrect`, `ragdoll`, `target`, `player` | SCP-049 bir cesedi diriltmeye başladığında olur; bu birkaç saniye sürer. İzin verebilir ya da engelleyebilirsin. Olayı iptal edersen gerçekleşmez. |
 | **SCP-049 bir cesedi diriltti** | `target`, `player` | Ölü bir oyuncu SCP-049-2 olarak geri döndükten hemen sonra olur. Hedef, diriltilen oyuncudur. |
-| **SCP-049 bir oyuncuya dokundu** | `player`, `target`, `instantKill`, `isSenseTarget` | SCP-049 bir oyuncuya dokunduktan hemen sonra olur. Dokunuşun anında öldürüp öldürmediğini ve kurbanın Sense ile işaretlenip işaretlenmediğini söyler. |
-| **SCP-049 bir oyuncuya dokunurken** | `player`, `target`, `instantKill`, `isSenseTarget`, `cooldownTime` | SCP-049 dokunuşuyla bir oyuncuya vurduğunda olur. Anında öldürüp öldürmeyeceğine karar verebilir ve bekleme süresini değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
+| **SCP-049 bir oyuncuya dokundu** | `player`, `target`, `attacker`, `instantKill`, `isSenseTarget` | SCP-049 bir oyuncuya dokunduktan hemen sonra olur. Dokunuşun anında öldürüp öldürmediğini ve kurbanın Sense ile işaretlenip işaretlenmediğini söyler. |
+| **SCP-049 bir oyuncuya dokunurken** | `player`, `target`, `attacker`, `instantKill`, `isSenseTarget`, `cooldownTime` | SCP-049 dokunuşuyla bir oyuncuya vurduğunda olur. Anında öldürüp öldürmeyeceğine karar verebilir ve bekleme süresini değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
 | **SCP-049 bir oyuncuyu sezdi** | `target`, `player` | SCP-049 bir oyuncuyu Sense ile işaretledikten hemen sonra olur. |
 | **SCP-049 bir oyuncuyu sezerken** | `target`, `player` | SCP-049 Sense yeteneğiyle baktığı oyuncuyu işaretlediğinde olur. Başka bir hedef seçebilirsin. Olayı iptal edersen gerçekleşmez. |
 | **SCP-049 cesedi diriltmeyi bitirirken** | `ragdoll`, `target`, `player` | Diriltme tamamlandığında ve ölü oyuncu SCP-049-2 olarak geri dönmek üzereyken olur. Kimin döneceğini seçebilirsin. Olayı iptal edersen gerçekleşmez. |
 | **SCP-049 sezdiği oyuncuyu kaybetti** | `player`, `target` | Sense işareti öldürme olmadan bittiğinde olur: süre dolmuş, SCP-049 oyuncuyu gözden kaybetmiş ya da başka birine vurmuştur. |
 | **SCP-049 sezdiği oyuncuyu öldürdü** | `player`, `target` | SCP-049, Sense ile işaretlediği oyuncuyu öldürdüğünde olur. |
+| **SCP-049-2: bakış süresi değişti** | `player`, `isLooking` | Bir zombiye bakılırken ya da bakış kesilirken olur. |
 | **SCP-079 bir bölgenin ışığını keserken** | `player`, `zone` | SCP-079 tesisin bir bölgesinin tüm ışıklarını bir süreliğine kapattığında olur. Olayı iptal edersen gerçekleşmez. |
 | **SCP-079 bir bölgenin ışığını kesti** | `player`, `zone` | SCP-079 bir bölgenin tüm ışıklarını kapattıktan hemen sonra olur. |
 | **SCP-079 bir kapının kilidini açarken** | `player`, `door` | SCP-079'un kilitlediği bir kapının kilidi açılırken olur: SCP-079 bırakmış, enerjisi bitmiş ya da kapıyı gözden kaybetmiştir. Olayı iptal edersen gerçekleşmez. |
 | **SCP-079 bir kapının kilidini açtı** | `player`, `door` | SCP-079 bir kapının kilidini açtıktan hemen sonra olur. |
 | **SCP-079 bir kapıyı kilitledi** | `player`, `door` | SCP-079 bir kapıyı kilitledikten hemen sonra olur. |
 | **SCP-079 bir kapıyı kilitlerken** | `player`, `door` | SCP-079 yeteneğiyle bir kapıyı kilitlediğinde olur. Olayı iptal edersen gerçekleşmez. |
-| **SCP-079 bir odanın ışığını keserken** | `player`, `room` | SCP-079 bir odanın ışıklarını bir süreliğine kapattığında olur. Olayı iptal edersen gerçekleşmez. |
-| **SCP-079 bir odanın ışığını kesti** | `player`, `room` | SCP-079 bir odanın ışıklarını kapattıktan hemen sonra olur. |
+| **SCP-079 bir odanın ışığını keserken** | `player`, `lightsController`, `room` | SCP-079 bir odanın ışıklarını bir süreliğine kapattığında olur. Olayı iptal edersen gerçekleşmez. |
+| **SCP-079 bir odanın ışığını kesti** | `player`, `lightsController`, `room` | SCP-079 bir odanın ışıklarını kapattıktan hemen sonra olur. |
 | **SCP-079 bir odayı kilitledi** | `player`, `room` | SCP-079 bir odayı kilitledikten hemen sonra olur. |
 | **SCP-079 bir odayı kilitlerken** | `player`, `room` | SCP-079 bir odanın tüm kapılarını aynı anda kapatıp kilitlediğinde olur. Olayı iptal edersen gerçekleşmez. |
 | **SCP-079 bir tesla kapısını ateşledi** | `player`, `tesla` | SCP-079 bir tesla kapısını ateşlettikten hemen sonra olur. |
@@ -795,8 +856,26 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **SCP-079 yeni bir seviyeye ulaşırken** | `player`, `tier` | SCP-079'un bir sonraki seviye için yeterli deneyimi olduğunda olur; yeni yetenekler açılır. Olayı iptal edersen gerçekleşmez. |
 | **SCP-079 yeniden hapsedildi** | `player`, `activator` | SCP-079 yeniden hapsedildikten hemen sonra olur. 'activator', düğmenin camını kıran oyuncudur; kimse kırmadıysa boştur. |
 | **SCP-079 yeniden hapsedilirken** | `player`, `activator` | Aşırı yükleme SCP-079'u yok etmek üzereyken olur: tüm jeneratörler açılıp biri odasındaki düğmeye bastığında ya da geriye tek SCP o kaldığında. İptal edersen SCP-079 hayatta kalır. |
+| **SCP-079: başka bir hoparlöre geçti** | `player`, `speaker` | SCP-079 konuştuğu hoparlörü değiştirince olur. |
+| **SCP-079: harita açıldı ya da kapandı** | `player`, `active` | SCP-079 haritasını açınca ya da kapatınca olur. |
+| **SCP-079: sinyal kayboldu ya da döndü** | `player`, `projectile`, `lost`, `lockoutDuration` | SCP-079 sinyalini kaybettikten ya da geri aldıktan sonra olur. |
+| **SCP-079: sinyal kaybolmak ya da dönmek üzereyken** | `player`, `projectile`, `currentlyLost`, `lockoutDuration` | Bir SCP-2176 lambası SCP-079 bağlantısını kesmek üzereyken ya da sinyal dönmek üzereyken olur. Olayı iptal edersen gerçekleşmez. |
+| **SCP-079: tarama başladı** | `player`, `teams`, `zones` | SCP-079 seçilen takım ve bölgeler için tarama başlatınca olur. |
+| **SCP-079: tarama birini buldu** | `player`, `teams`, `zones`, `target` | SCP-079 taraması bir oyuncu bulunca olur; bulunan oyuncu hedef olarak verilir. |
+| **SCP-079: tarama geri sayımı yeniden başladı** | `player`, `teams`, `zones`, `cooldown` | Sonraki taramanın bekleme süresi baştan başlayınca olur. |
+| **SCP-079: tarama kimseyi bulamadı** | `player`, `teams`, `zones` | SCP-079 taraması kimseyi bulamayınca olur. |
+| **SCP-079: taranacak bölgeyi seçti** | `player`, `zone`, `active` | SCP-079 tarama menüsünde bir bölgeyi işaretleyince ya da işareti kaldırınca olur. |
+| **SCP-079: taranacak takımı seçti** | `player`, `team`, `active` | SCP-079 tarama menüsünde bir takımı işaretleyince ya da işareti kaldırınca olur. |
+| **SCP-079: yedek güç değişmek üzereyken** | `player`, `previousAux`, `newAux` | SCP-079 yedek gücü değişmeden önce olur. Çok sık olur. Olayı iptal edersen gerçekleşmez. |
+| **SCP-079: yedek güç değişti** | `player`, `previousAux`, `newAux` | SCP-079 yedek gücü değiştikten sonra olur. Çok sık olur. |
+| **SCP-096 bir cama saldırdı** | `player`, `window`, `attackType` | SCP-096 bir cama vurduktan sonra olur. İptal etmek burada bir şey değiştirmez, cama çoktan vurulmuştur. |
+| **SCP-096 bir cama saldırmak üzereyken** | `player`, `window`, `attackType` | SCP-096 öfkesiyle bir cama vurmadan önce olur. Olayı iptal edersen gerçekleşmez. |
+| **SCP-096 bir kapıya saldırdı** | `player`, `door`, `attackType` | SCP-096 bir kapıya vurduktan sonra olur. |
+| **SCP-096 bir kapıya saldırmak üzereyken** | `player`, `door`, `attackType` | SCP-096 öfkesiyle bir kapıya vurmadan önce olur. Olayı iptal edersen gerçekleşmez. |
 | **SCP-096 bir kapıyı zorla açarken** | `player`, `gate` | SCP-096 öfkeliyken büyük bir kapıyı söküp açtığında olur. Olayı iptal edersen gerçekleşmez. |
 | **SCP-096 bir kapıyı zorla açtı** | `player`, `gate` | SCP-096 bir kapıyı zorla açtıktan hemen sonra olur. |
+| **SCP-096 bir oyuncuya saldırdı** | `player`, `target`, `isTracked`, `attackType`, `attacker` | SCP-096 bir oyuncuya vurduktan sonra olur. |
+| **SCP-096 bir oyuncuya saldırmak üzereyken** | `player`, `target`, `isTracked`, `attackType`, `attacker` | SCP-096 öfkesiyle bir oyuncuya vurmadan önce olur. Olayı iptal edersen gerçekleşmez. |
 | **SCP-096 hamle yaparken** | `player` | SCP-096 öfkeliyken ileri doğru hamle yapmaya başladığında olur. Olayı iptal edersen gerçekleşmez. |
 | **SCP-096 hamle yaptı** | `player` | SCP-096 hamleye başladıktan hemen sonra olur. |
 | **SCP-096 yeni bir hedef edindi** | `player`, `target`, `wasLooking` | Bir oyuncu SCP-096'nın hedefi olduktan hemen sonra olur. |
@@ -809,10 +888,12 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **SCP-096 öfkelenirken** | `player`, `initialDuration` | SCP-096 yüzünü görenleri öldürmek için öfkelenmeye başladığında olur. Öfkenin başlangıç süresini değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
 | **SCP-096'nın ruh hali değişirken** | `player`, `state` | SCP-096 sakin, üzgün, öfkeli ve sakinleşiyor durumları arasında geçiş yaptığında olur. Başka bir durum seçebilirsin. Olayı iptal edersen gerçekleşmez. |
 | **SCP-096'nın ruh hali değişti** | `player`, `state` | SCP-096'nın ruh hali değiştikten hemen sonra olur. |
-| **SCP-106 bir oyuncuyu yakaladı** | `player`, `target` | SCP-106 bir oyuncuyu cep boyutuna sürükledikten hemen sonra olur. |
-| **SCP-106 bir oyuncuyu yakalarken** | `player`, `target` | SCP-106 zaten çürümekte olan bir oyuncuya, yani ikinci kez vurup onu cep boyutuna sürüklemek üzereyken olur. İptal edersen oyuncu kurtulur. |
+| **SCP-106 bir oyuncuyu yakaladı** | `player`, `target`, `attacker` | SCP-106 bir oyuncuyu cep boyutuna sürükledikten hemen sonra olur. |
+| **SCP-106 bir oyuncuyu yakalarken** | `player`, `target`, `attacker` | SCP-106 zaten çürümekte olan bir oyuncuya, yani ikinci kez vurup onu cep boyutuna sürüklemek üzereyken olur. İptal edersen oyuncu kurtulur. |
 | **SCP-106 bir yere atladı** | `player`, `originalPosition` | SCP-106 Hunter Atlas ile ışınlandıktan hemen sonra olur. Nereden geldiğini bilir. |
 | **SCP-106 bir yere atlarken** | `player`, `destinationPosition` | SCP-106 Hunter Atlas ile seçtiği bir noktaya atlayacağı zaman olur. 'destinationPosition' değerini değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
+| **SCP-106 saldırdı** | `player`, `target`, `isTraumatized`, `isCorroding`, `attacker` | SCP-106 bir oyuncuya vurduktan sonra olur. |
+| **SCP-106 saldırmak üzereyken** | `player`, `target`, `isTraumatized`, `isCorroding`, `attacker` | SCP-106 bir oyuncuya vurmadan önce olur. Olayı iptal edersen gerçekleşmez. |
 | **SCP-106 takip kipini değiştirdi** | `isStalkActive`, `player` | SCP-106 takip yeteneğini açıp kapattıktan hemen sonra olur. |
 | **SCP-106 takip kipini değiştirirken** | `isStalkActive`, `player` | SCP-106 takip yeteneğini açıp kapattığında olur. 'isStalkActive' değeri yeni durumdur. Olayı iptal edersen gerçekleşmez. |
 | **SCP-106 yere batarken ya da çıkarken** | `isSubmerging`, `player` | SCP-106 yere battığında ya da yeniden çıktığında olur. 'isSubmerging' değeri hangisi olduğunu söyler. Olayı iptal edersen gerçekleşmez. |
@@ -825,10 +906,10 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **SCP-127 deneyim kazanırken** | `scp127Item`, `experienceGain` | SCP-127 sahibinin eylemlerinden deneyim kazandığında olur. Miktarı değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
 | **SCP-127 yeni bir seviyeye ulaştı** | `scp127Item`, `tier` | SCP-127 güçlendikten hemen sonra olur. |
 | **SCP-127 yeni bir seviyeye ulaşırken** | `scp127Item`, `tier` | SCP-127 daha güçlenmek için yeterli deneyime ulaştığında olur. Olayı iptal edersen gerçekleşmez. |
-| **SCP-173 bir boyun kırdı** | `player`, `target` | SCP-173 bir oyuncunun boynunu kırmaya çalıştıktan hemen sonra olur; hedef çoğu zaman ölmüştür. |
+| **SCP-173 bir boyun kırdı** | `player`, `target`, `attacker` | SCP-173 bir oyuncunun boynunu kırmaya çalıştıktan hemen sonra olur; hedef çoğu zaman ölmüştür. |
 | **SCP-173 bir yere ışınlandı** | `player`, `position` | SCP-173 ileri atladıktan hemen sonra olur. |
 | **SCP-173 bir yere ışınlanırken** | `player`, `position` | SCP-173 kimse bakmıyorken ileri atladığında olur. Varış noktasını değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
-| **SCP-173 boyun kırarken** | `player`, `target` | SCP-173 bir oyuncunun boynuna saldırdığında olur. Başka bir hedef seçebilirsin. |
+| **SCP-173 boyun kırarken** | `player`, `target`, `attacker` | SCP-173 bir oyuncunun boynuna saldırdığında olur. Başka bir hedef seçebilirsin. |
 | **SCP-173 hızlı koşuya başladı ya da bıraktı** | `active`, `player` | SCP-173 çok hızlı koşusunu açıp kapattıktan hemen sonra olur. |
 | **SCP-173 hızlı koşuya başlarken ya da bırakırken** | `active`, `player` | SCP-173 çok hızlı koşusunu açıp kapattığında olur. Olayı iptal edersen gerçekleşmez. |
 | **SCP-173 ses çıkardı** | `soundId`, `player` | SCP-173 ses çıkardıktan hemen sonra olur. |
@@ -837,23 +918,31 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **SCP-173 öfke izi bırakırken** | `player` | SCP-173, içinden geçen oyuncuları yavaşlatan ve koşmalarını engelleyen bir iz bıraktığında olur. Olayı iptal edersen gerçekleşmez. |
 | **SCP-3114 bir kılığa girdi** | `player`, `ragdoll` | SCP-3114 bir cesedin görünümüne büründükten hemen sonra olur. |
 | **SCP-3114 bir kılığa girerken** | `player`, `ragdoll` | SCP-3114 bir cesedin görünümüne büründüğünde olur. İptal edersen iskelet hâlinde kalır. |
-| **SCP-3114 boğmaya başladı** | `player`, `target` | SCP-3114 bir oyuncuyu boynundan yakaladıktan hemen sonra olur. |
-| **SCP-3114 boğmaya başlarken** | `player`, `target` | SCP-3114 bir oyuncuyu boynundan yakaladığında olur. Hedef kurbandır. Olayı iptal edersen gerçekleşmez. |
+| **SCP-3114 boğmaya başladı** | `player`, `target`, `attacker` | SCP-3114 bir oyuncuyu boynundan yakaladıktan hemen sonra olur. |
+| **SCP-3114 boğmaya başlarken** | `player`, `target`, `attacker` | SCP-3114 bir oyuncuyu boynundan yakaladığında olur. Hedef kurbandır. Olayı iptal edersen gerçekleşmez. |
 | **SCP-3114 dans etmeye başladı** | `danceId`, `player` | İskelet dans etmeye başladıktan hemen sonra olur; 'danceId' hangi dans olduğunu söyler. |
 | **SCP-3114 dans etmeye başlarken** | `player`, `danceId` | Boşta duran iskelet danslarından birine başlarken olur. Dansı numarasıyla, 'danceId' değeriyle seçebilirsin. Olayı iptal edersen gerçekleşmez. |
-| **SCP-3114 kurbanını bıraktı** | `player`, `target` | SCP-3114 boğmayı bıraktıktan hemen sonra olur. |
-| **SCP-3114 kurbanını bırakırken** | `player`, `target` | SCP-3114 boğmayı bırakırken olur: kendisi bırakmış, hasar almış, kurbanı uzaklaşmış ya da ölmüştür. İptal edersen boğmaya devam eder. |
+| **SCP-3114 kurbanını bıraktı** | `player`, `target`, `attacker` | SCP-3114 boğmayı bıraktıktan hemen sonra olur. |
+| **SCP-3114 kurbanını bırakırken** | `player`, `target`, `attacker` | SCP-3114 boğmayı bırakırken olur: kendisi bırakmış, hasar almış, kurbanı uzaklaşmış ya da ölmüştür. İptal edersen boğmaya devam eder. |
 | **SCP-3114 kılığını çıkardı** | `player`, `forced` | SCP-3114 kılığını çıkardıktan hemen sonra olur. 'forced' değeri sürenin dolup dolmadığını söyler. |
 | **SCP-3114 kılığını çıkarırken** | `player`, `forced` | SCP-3114 iskelet hâlini yeniden gösterdiğinde olur; kendi isteğiyle ya da kılığın süresi dolduğu için. 'forced' değeri hangisi olduğunu söyler. Olayı iptal edersen gerçekleşmez. |
+| **SCP-939 amnezi bulutunu istedi** | `player`, `targetState` | SCP-939 amnezi bulutu tuşuna basmaya başlayınca ya da bırakınca olur. |
 | **SCP-939 atıldı** | `player`, `lungeState` | SCP-939 atıldıktan ya da indikten hemen sonra olur. |
 | **SCP-939 atılırken** | `player`, `lungeState` | SCP-939 ileri atıldığında ve yere indiğinde olur. Durumu değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
-| **SCP-939 bir oyuncuya saldırırken** | `target`, `player`, `damage` | SCP-939 bir oyuncuya pençeleriyle ya da atılarak vurduğunda olur. Hedefi ve hasarı değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
-| **SCP-939 bir oyuncuya vurdu** | `player`, `target`, `damage` | SCP-939 bir oyuncuya vurduktan hemen sonra olur. |
+| **SCP-939 bir oyuncuya saldırırken** | `target`, `player`, `attacker`, `damage` | SCP-939 bir oyuncuya pençeleriyle ya da atılarak vurduğunda olur. Hedefi ve hasarı değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
+| **SCP-939 bir oyuncuya vurdu** | `player`, `target`, `attacker`, `damage` | SCP-939 bir oyuncuya vurduktan hemen sonra olur. |
 | **SCP-939 bir sesi taklit ederken** | `player`, `selectedSequence`, `cooldownTime` | SCP-939 tesisteki sesleri taklit eden hazır seslerinden birini çaldığında olur. Sesi ve bekleme süresini seçebilirsin. Olayı iptal edersen gerçekleşmez. |
 | **SCP-939 bir sesi taklit etti** | `player`, `playedSequence` | SCP-939 bir sesi taklit ettikten hemen sonra olur. |
 | **SCP-939 odaklanmaya başladı ya da bıraktı** | `player`, `focusState` | SCP-939 odaklanmaya başladığında ya da bıraktığında olur: odaklanınca sessizce yerinde durur ve atılmaya hazır olur. |
 | **SCP-939 unutturucu bulut bıraktı** | `player`, `amnesticCloud` | SCP-939 bir bulut bıraktıktan hemen sonra olur. Bulutun kendisine ulaşabilirsin. |
 | **SCP-939 unutturucu bulut bırakırken** | `player` | SCP-939 oyunculara unutturan bir bulut bıraktığında olur. Olayı iptal edersen gerçekleşmez. |
+| **SCP-953 bir oyuncuyu yakalayınca** | `player`, `target` | SCP-953'ün atılışı büyülenmiş bir oyuncuyu yakaladığında çalışır. Birkaç saniye içinde ona ne olacağını seçer. |
+| **SCP-953 kılık değiştirince** | `player`, `role`, `revealed` | SCP-953 bir kılığa girmeye ya da gerçek hâlini göstermeye başladığında çalışır. |
+| **SCP-953 kılık değiştirmek üzereyken** | `player`, `role` | SCP-953 menüsüyle ya da büyülemesiyle kılığa girmeden veya gerçek hâlini göstermeden önce çalışır. Engelleyebilirsin. Yakaladığı oyuncudan aldığı kılık buna dahil değildir. |
+| **SCP-953 oyuncuları büyülemek üzereyken** | `player`, `targets` | SCP-953 kılığından çıkıp etrafındakileri sersemletmeden önce çalışır. Engelleyebilirsin. |
+| **SCP-953 tilki avına başlayınca ya da bitirince** | `player`, `hunting` | SCP-953 daha hızlı koşmak için dört ayak üstüne indiğinde ve yeniden kalktığında çalışır. |
+| **SCP-953 yakaladığı oyuncu için karar verince** | `player`, `decision` | SCP-953 yakaladığı oyuncuyu güç için öldürmeyi ya da onun kılığına girmeyi seçtiğinde çalışır. Oyuncu iki durumda da ölür. |
+| **SCP-953'ün atılışı değişince** | `player`, `state`, `before` | SCP-953 atılışa hazırlandığında, sıçradığında, ıskaladığında, vurduğunda ya da birini yakaladığında çalışır. |
 | **Zombi bir cesedi yemeye başladı** | `player`, `ragdoll` | SCP-049-2 bir cesedi yemeye başladıktan hemen sonra olur. |
 | **Zombi bir cesedi yemeye başlarken** | `error`, `player`, `ragdoll` | SCP-049-2 bir cesedi yemeye çalıştığında, izin verilmese bile olur (canı dolu, ceset zaten yenmiş). İptal edersen yemek olmaz; 'error' değerini 'Sorun yok' yaparsan izin verilir. |
 | **Zombi cesedi yemeyi bitirdi** | `player`, `ragdoll` | SCP-049-2 bir cesedi yeyip iyileştikten hemen sonra olur. |
@@ -901,6 +990,14 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | **Yetkili sohbetine mesaj gönderildi** | `message`, `player` | Yetkili sohbetine bir mesaj gönderildikten hemen sonra olur. |
 | **Yetkili sohbetine mesaj gönderilirken** | `message`, `player` | Bir yetkili yetkili sohbetine yazdığında olur. Mesajı değiştirebilirsin. Olayı iptal edersen gerçekleşmez. |
 
+### Telefonlar ve ses kayıtları
+
+| Olay | Verdikleri | Ne yapar |
+|---|---|---|
+| **Oyuncu ses kaydını çalmak üzereyken** | `player`, `position`, `seconds` | Oyuncu tesisteki ses kayıtlarından birinde tuşa bastığında, kayıt henüz çalmıyorsa çalışır. Engelleyebilirsin. |
+| **Oyuncu telefonu kullanmak üzereyken** | `player`, `phone` | Oyuncu sabit telefonda tuşa bastığında, telefon aramadan, açılmadan ya da kapanmadan önce çalışır. Engelleyebilirsin. |
+| **Telefon çalınca, bağlanınca ya da kapanınca** | `phone`, `state`, `before`, `player` | Bir sabit telefon bir durumdan ötekine her geçtiğinde çalışır. Tesisteki bütün telefonlar tek bir görüşmeyi paylaşır. |
+
 ### Klasik ZAMERT bileşenleri
 
 | Olay | Verdikleri | Ne yapar |
@@ -945,6 +1042,7 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | `elevatorsInGroup(group)` | Bir gruptaki bütün asansörler. |
 | `findObject(name)` | Bu scriptin schematic'i içindeki bu adlı obje, yoksa hiçbir şey. Yol da olur: findObject("Kapı/Kol"). |
 | `findObjects(name)` | Bu scriptin schematic'i içindeki bu adlı bütün objeler. |
+| `findPhone(name)` | Bu ada sahip sabit telefon ya da boş. |
 | `findPlayer(text)` | Bir oyuncuyu id, kullanıcı id'si ya da adıyla bulur. Adın başı yeterli. Belli değilse hiç kimse. |
 | `flatDistance(a, b)` | Yükseklik sayılmadan iki şey arasındaki metre. |
 | `floor(value)` | Aşağı yuvarlar. |
@@ -967,6 +1065,7 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | `menuYes(player, entry)` | Anahtar ilk seçenekteyse, kaydırıcı sıfır değilse, liste ilk seçenekte değilse, yazı boş değilse ya da tuşa basılıysa evet. |
 | `min(values)` | Sayıların en küçüğü. |
 | `nearestDoor(position, metres)` | Bir konuma en yakın kapı. İkinci sayı metre olarak uzaklık sınırıdır, 0 sınır yok demek. |
+| `nearestPhone(position)` | Bir yere en yakın sabit telefon ya da boş. |
 | `nearestPlayer(position, among)` | Bir yere en yakın hayattaki oyuncu, yoksa hiç kimse. İkinci değer olarak bir liste verirsen sadece onların arasında arar. |
 | `nextWaveSeconds(wave)` | Bu türden bir sonraki dalgaya kalan saniye: nextWaveSeconds("mtf"), "chaos", "miniMtf" ya da "miniChaos". Böyle bir dalga yoksa -1. |
 | `npc(id)` | Bir NPC'yi kimliğiyle oyuncu olarak verir: npc("guide"). Yoksa boş. |
@@ -1000,6 +1099,7 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | `sortBy(list, rule)` | Bir sayıya göre sıralı, en küçük önce. |
 | `sqrt(value)` | Karekök. |
 | `sum(list, rule)` | Her birinden bir sayı alıp toplar. |
+| `teleportOn(id)` | Bu kimlikteki harita ışınlayıcısı varsa ve açıksa evet. |
 | `teslasIn(room)` | Bir odadaki tesla kapıları. |
 | `text(value)` | Her şeyi yazıya çevirir. |
 | `vec(x, y, z)` | Üç sayıdan konum ya da yön. |
@@ -1026,6 +1126,7 @@ Stüdyonun sunduğu her şey. Adlar stüdyodaki gibidir. Sunucunun blok listesin
 | `allLockers` | Tesisteki bütün dolaplar. |
 | `allWorkstations` | Tesisteki bütün silah tezgahları. |
 | `thisNpc` | Bu scriptin ilgili olduğu NPC: olaydaki ya da scriptin yanında durduğu NPC. Başka yerde boştur. |
+| `allPhones` | Tesisteki bütün sabit telefonlar. |
 | `everyone` | Sunucudaki bütün oyuncular. NPC'ler ve sunucunun kendisi dahil değildir. |
 | `alive` | Hayatta olan bütün oyuncular; SCP'ler ve Tutorial'lar dahil. |
 | `spectators` | Ölmüş ve izleyici olan bütün oyuncular. |

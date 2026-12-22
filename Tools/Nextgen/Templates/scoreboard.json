@@ -1,0 +1,115 @@
+{
+  "Title": {
+    "En": "Scoreboard",
+    "Tr": "Skor tablosu"
+  },
+  "Help": {
+    "En": "Counts the kills of every player and shows the best five in the corner of the screen.",
+    "Tr": "Her oyuncunun öldürmelerini sayar ve en iyi beş kişiyi ekranın köşesinde gösterir."
+  },
+  "Category": {
+    "En": "Whole server",
+    "Tr": "Bütün sunucu"
+  },
+  "Order": 125,
+  "On": "project",
+  "Texts": {
+    "name": {
+      "En": "Scoreboard",
+      "Tr": "Skor tablosu"
+    },
+    "title": {
+      "En": "Most kills",
+      "Tr": "En çok öldüren"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "package",
+    "Name": "Scoreboard",
+    "Variables": [
+      {
+        "Name": "kills",
+        "Type": "number",
+        "Default": "0",
+        "PerPlayer": true
+      }
+    ],
+    "Scripts": [
+      {
+        "Id": "s8",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t2",
+            "Event": "Player.Death",
+            "Args": {},
+            "Blocks": [
+              {
+                "Id": "b1",
+                "Type": "var.add",
+                "Args": {
+                  "Target": "kills[attacker]",
+                  "Amount": "1"
+                }
+              }
+            ],
+            "Conditions": [
+              "attacker != null",
+              "attacker != player"
+            ]
+          },
+          {
+            "Id": "t4",
+            "Event": "Server.RoundStarted",
+            "Args": {},
+            "Blocks": [
+              {
+                "Id": "b3",
+                "Type": "panel.ranking",
+                "Args": {
+                  "Players": "everyone",
+                  "Who": "everyone",
+                  "Variable": "kills",
+                  "Title": "%title%",
+                  "Count": "5",
+                  "Place": "topleft",
+                  "Seconds": "0",
+                  "Name": "kills"
+                }
+              }
+            ]
+          },
+          {
+            "Id": "t7",
+            "Event": "Player.Joined",
+            "Args": {},
+            "Blocks": [
+              {
+                "Id": "b5",
+                "Type": "flow.wait",
+                "Args": {
+                  "Seconds": "2"
+                }
+              },
+              {
+                "Id": "b6",
+                "Type": "panel.ranking",
+                "Args": {
+                  "Players": "player",
+                  "Who": "everyone",
+                  "Variable": "kills",
+                  "Title": "%title%",
+                  "Count": "5",
+                  "Place": "topleft",
+                  "Seconds": "0",
+                  "Name": "kills"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

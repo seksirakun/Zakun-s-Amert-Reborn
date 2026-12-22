@@ -8,6 +8,7 @@ using LabApi.Events.Handlers;
 using LabApi.Features.Wrappers;
 using MEC;
 using PlayerRoles;
+using PlayerRoles.Voice.LandlinePhones;
 using UnityEngine;
 using ZamertNext.Features;
 
@@ -80,6 +81,62 @@ namespace ZamertNext.ServerTests
         }
 
         private static bool Faces(Player npc, Vector3 direction) => Vector3.Dot(npc.Rotation * Vector3.forward, direction) > 0.9f;
+
+        [ZTest("examples.courier", Timeout = 90f)]
+        public static IEnumerator<float> Courier(Test t)
+        {
+            Install("Courier");
+            try
+            {
+                CheckMod(t, "courier");
+                ZProject project = ZMods.Find("courier")?.Projects.FirstOrDefault();
+                if (project == null)
+                    yield break;
+
+                Player runner = t.Dummy("runner");
+                Player watcher = t.Dummy("watcher");
+                yield return Timing.WaitForSeconds(0.5f);
+                Library.DataActions.SendSignal("courier.call", null);
+                yield return Timing.WaitForSeconds(0.3f);
+                ZPhone phone = Test.Value(project, "callPhone") as ZPhone;
+                t.Equal("ringing", Test.Value(project, "phase"), "a phone rings");
+                t.True(phone != null && phone.State == LandlinePhone.PhoneState.Ringing, "it is the chosen one");
+                if (phone == null)
+                    yield break;
+                phone.Base.ServerInteract(runner.ReferenceHub, 0);
+                yield return Timing.WaitForSeconds(0.5f);
+                t.Equal("running", Test.Value(project, "phase"), "answering starts the job");
+                t.Equal(runner, Test.Value(project, "courier"), "for the player who answered");
+                t.True(Panels.Instance.LooksOf(runner).Count >= 2 && Outlines.Instance.EffectOf(runner) != null, "the courier has a bar and an outline");
+                t.True(Panels.Instance.LooksOf(watcher).Count >= 1, "the others are told");
+                yield return Timing.WaitForSeconds(2.2f);
+                ZPhone goal = Test.Value(project, "goalPhone") as ZPhone;
+                t.True(goal != null && !goal.Equals(phone), "the goal is another phone");
+                goal?.Base.ServerInteract(watcher.ReferenceHub, 0);
+                t.Equal("running", Test.Value(project, "phase"), "somebody else cannot deliver");
+                Library.PhoneActions.HangUp(goal);
+                yield return Timing.WaitForSeconds(0.1f);
+                goal?.Base.ServerInteract(runner.ReferenceHub, 0);
+                yield return Timing.WaitForSeconds(0.3f);
+                t.Equal("idle", Test.Value(project, "phase"), "the courier can");
+                t.Equal(1d, Test.Value(project, "deliveries", runner), "the packet is counted");
+                t.True(Outlines.Instance.EffectOf(runner) == null, "the outline is gone");
+
+                Library.DataActions.SendSignal("courier.call", null);
+                yield return Timing.WaitForSeconds(0.3f);
+                (Test.Value(project, "callPhone") as ZPhone)?.Base.ServerInteract(watcher.ReferenceHub, 0);
+                yield return Timing.WaitForSeconds(0.5f);
+                watcher.Kill();
+                yield return Timing.WaitForSeconds(0.5f);
+                t.Equal("idle", Test.Value(project, "phase"), "a dead courier ends the job");
+            }
+            finally
+            {
+                foreach (ZPhone used in Library.PhoneActions.AllPhones())
+                    Library.PhoneActions.HangUp(used);
+                Uninstall("Courier");
+            }
+        }
 
         [ZTest("examples.freeze", Timeout = 150f)]
         public static IEnumerator<float> Freeze(Test t)

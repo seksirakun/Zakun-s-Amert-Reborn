@@ -13,6 +13,7 @@ namespace ZamertNext
         public const string Effects = "effects";
         public const string Combat = "combat";
         public const string Screen = "screen";
+        public const string Panel = "panel";
         public const string Audio = "audio";
         public const string Item = "item";
         public const string Role = "role";
@@ -29,6 +30,7 @@ namespace ZamertNext
         public const string Scp914 = "scp914";
         public const string Scp = "scp";
         public const string Server = "server";
+        public const string Phone = "phone";
         public const string Classic = "classic";
         public const string Math = "math";
         public const string Text = "text";
@@ -49,6 +51,7 @@ namespace ZamertNext
             yield return Make(Effects, "Status effects", "Durum etkileri", "#AE3EC9", "d_ParticleSystem Icon");
             yield return Make(Combat, "Damage and explosions", "Hasar ve patlamalar", "#C92A2A", "d_Rigidbody Icon");
             yield return Make(Screen, "Messages and HUD", "Mesajlar ve HUD", "#1098AD", "d_Text Icon");
+            yield return Make(Panel, "Panels on the screen", "Ekran panelleri", "#0B7285", "d_RectTransform Icon");
             yield return Make(Audio, "Sound", "Ses", "#0CA678", "d_AudioSource Icon");
             yield return Make(Item, "Items and pickups", "Eşyalar", "#9C36B5", "d_Prefab Icon");
             yield return Make(Role, "Roles", "Roller", "#364FC7", "d_AvatarMask Icon");
@@ -65,6 +68,7 @@ namespace ZamertNext
             yield return Make(Scp914, "SCP-914", "SCP-914", "#5F3DC4", "d_AssemblyDefinitionAsset Icon");
             yield return Make(Scp, "SCP abilities", "SCP yetenekleri", "#862E2E", "d_console.erroricon");
             yield return Make(Server, "Server", "Sunucu", "#343A40", "d_CloudConnect");
+            yield return Make(Phone, "Phones and recordings", "Telefonlar ve ses kayıtları", "#5C940D", "d_AudioMixerGroup Icon");
             yield return Make(Classic, "Classic ZAMERT components", "Klasik ZAMERT bileşenleri", "#868E96", "d_cs Script Icon");
             yield return Make(Math, "Numbers", "Sayılar", "#F59F00", "d_Grid Icon");
             yield return Make(Text, "Texts", "Yazılar", "#15AABF", "d_Font Icon");

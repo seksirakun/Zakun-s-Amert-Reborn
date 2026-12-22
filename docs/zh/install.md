@@ -6,7 +6,7 @@
 
 - SCP: Secret Laboratory 专用服务器
 - SCP:SL 15.0（公开测试版）和 LabAPI 2.0
-- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases)（MER）2026.12.14.1 或更新，作为独立插件装好。它取代了 ProjectMER；SCP:SL 14.2.9 请用 ZAMERT 3.0.0
+- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases)（MER）2026.12.20.1 或更新，作为独立插件装好。它取代了 ProjectMER；SCP:SL 14.2.9 请用 ZAMERT 3.0.0
 
 ZAMERT 的加载优先级是 `Lowest`，所以它在 MER 之后挂上。
 

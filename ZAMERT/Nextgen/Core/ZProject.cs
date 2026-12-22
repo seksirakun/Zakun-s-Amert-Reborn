@@ -196,6 +196,16 @@ namespace ZamertNext
             return ZEvaluator.Text(template, context);
         }
 
+        public object Value(object definition, string field, Player player)
+        {
+            ZNode node = Program.Field(definition, field);
+            if (node == null)
+                return null;
+            ZContext context = new ZContext(this) { Place = new ZPlace { Label = field } };
+            context.WriteLocal(ZBinder.PlayerSymbol, player);
+            return ZEvaluator.Evaluate(node, context);
+        }
+
         public bool Test(object definition, string field, Player player)
         {
             ZNode node = Program.Field(definition, field);

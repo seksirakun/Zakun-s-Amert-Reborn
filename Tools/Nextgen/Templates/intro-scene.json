@@ -1,0 +1,102 @@
+{
+  "Title": {
+    "En": "Opening scene",
+    "Tr": "Açılış sahnesi"
+  },
+  "Help": {
+    "En": "At the start of the round every screen opens slowly from black, with cinema bars and a big title.",
+    "Tr": "Raunt başında herkesin ekranı siyahtan yavaşça açılır; sinema şeritleri ve büyük bir başlık görünür."
+  },
+  "Category": {
+    "En": "Whole server",
+    "Tr": "Bütün sunucu"
+  },
+  "Order": 115,
+  "On": "project",
+  "Texts": {
+    "name": {
+      "En": "Opening scene",
+      "Tr": "Açılış sahnesi"
+    },
+    "title": {
+      "En": "SITE-02",
+      "Tr": "SITE-02"
+    },
+    "line": {
+      "En": "Containment has failed",
+      "Tr": "Muhafaza çöktü"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "package",
+    "Name": "OpeningScene",
+    "Scripts": [
+      {
+        "Id": "s8",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t7",
+            "Event": "Server.RoundStarted",
+            "Args": {},
+            "Blocks": [
+              {
+                "Id": "b1",
+                "Type": "panel.fade",
+                "Args": {
+                  "Players": "everyone",
+                  "Cover": "0",
+                  "Stay": "1.5",
+                  "Back": "2.5"
+                }
+              },
+              {
+                "Id": "b2",
+                "Type": "panel.cinema",
+                "Args": {
+                  "Players": "everyone",
+                  "On": "true",
+                  "Seconds": "0.1"
+                }
+              },
+              {
+                "Id": "b3",
+                "Type": "flow.wait",
+                "Args": {
+                  "Seconds": "2"
+                }
+              },
+              {
+                "Id": "b4",
+                "Type": "panel.title",
+                "Args": {
+                  "Players": "everyone",
+                  "Title": "%title%",
+                  "Text": "%line%",
+                  "Seconds": "5"
+                }
+              },
+              {
+                "Id": "b5",
+                "Type": "flow.wait",
+                "Args": {
+                  "Seconds": "5"
+                }
+              },
+              {
+                "Id": "b6",
+                "Type": "panel.cinema",
+                "Args": {
+                  "Players": "everyone",
+                  "On": "false",
+                  "Seconds": "1.5"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

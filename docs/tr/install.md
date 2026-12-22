@@ -6,7 +6,7 @@
 
 - SCP: Secret Laboratory dedicated server
 - LabAPI 2.0 ile SCP:SL 15.0 (public beta)
-- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases) (MER) 2026.12.14.1 veya daha yeni, kendi eklentisi olarak yüklü. ProjectMER'in yerini aldı; SCP:SL 14.2.9 için ZAMERT 3.0.0 kullan
+- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases) (MER) 2026.12.20.1 veya daha yeni, kendi eklentisi olarak yüklü. ProjectMER'in yerini aldı; SCP:SL 14.2.9 için ZAMERT 3.0.0 kullan
 
 ZAMERT'in yükleme önceliği `Lowest`. MER kalktıktan sonra bağlanır.
 

@@ -6,7 +6,7 @@
 
 - SCP: Secret Laboratory 데디케이티드 서버
 - SCP:SL 15.0(퍼블릭 베타)과 LabAPI 2.0
-- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases)(MER) 2026.12.14.1 이상. 별도 플러그인으로 설치되어 있어야 합니다. ProjectMER를 대체했습니다. SCP:SL 14.2.9에는 ZAMERT 3.0.0을 쓰세요.
+- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases)(MER) 2026.12.20.1 이상. 별도 플러그인으로 설치되어 있어야 합니다. ProjectMER를 대체했습니다. SCP:SL 14.2.9에는 ZAMERT 3.0.0을 쓰세요.
 
 ZAMERT의 로드 우선순위는 `Lowest`입니다. 그래서 MER가 올라온 뒤에 붙습니다.
 

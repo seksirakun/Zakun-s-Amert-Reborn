@@ -1,0 +1,60 @@
+{
+  "Title": {
+    "En": "Player panel",
+    "Tr": "Oyuncu paneli"
+  },
+  "Help": {
+    "En": "A box with the name, the role and the item in the hand of the player and a bar with the health.",
+    "Tr": "Oyuncunun adını, rolünü ve elindeki eşyayı yazan bir kutu ve canını gösteren bir çubuk."
+  },
+  "Category": {
+    "En": "Whole server",
+    "Tr": "Bütün sunucu"
+  },
+  "Order": 121,
+  "On": "project",
+  "Texts": {
+    "role": {
+      "En": "Role",
+      "Tr": "Rol"
+    },
+    "item": {
+      "En": "In hand",
+      "Tr": "Elinde"
+    },
+    "health": {
+      "En": "Health",
+      "Tr": "Can"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "package",
+    "Name": "PlayerPanel",
+    "Huds": [
+      {
+        "Id": "who",
+        "Look": "table",
+        "Title": "{player.DisplayName}",
+        "Text": "%role%|{player.Role}\n%item%|{player.CurrentItem.Type}",
+        "Place": "left",
+        "Width": 360,
+        "Size": 20,
+        "AlwaysOn": true,
+        "VisibleWhen": "player.IsAlive"
+      },
+      {
+        "Id": "health",
+        "Look": "bar",
+        "Text": "%health%",
+        "Value": "player.Health / player.MaxHealth * 100",
+        "Place": "left",
+        "Width": 360,
+        "Size": 20,
+        "Color": "#51CF66",
+        "AlwaysOn": true,
+        "VisibleWhen": "player.IsAlive"
+      }
+    ]
+  }
+}

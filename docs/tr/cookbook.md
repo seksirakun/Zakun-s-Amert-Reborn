@@ -55,6 +55,20 @@ Robot duvarların etrafından dolaşarak, merdivenlerden çıkarak ve kart istem
 
 `GreenMin`, `GreenMax`, `Reaction` ve `TimeLimit`, `LabAPI/configs/ZAMERT/Settings/` içindeki ayarlardır.
 
+## Kurye
+
+`Examples/Mods/Courier`: normal bir raundun içinde bir yan iş. Tesiste bir telefon çalar. Açan kişi, ekranındaki çubuk boşalmadan paketi aynı bölgedeki başka bir telefona götürmelidir; bu sırada herkes onu duvarların arkasından görür. Harita da komut da gerekmez.
+
+| Parça | Nereye bakmalı |
+|---|---|
+| Çağrı | `Calls` scripti: **Telefonu çaldır**, insanlara bir bildirim, sonra biri açana kadar bekleme |
+| İş | `Delivery` scripti: **Telefon çalınca, bağlanınca ya da kapanınca** başlatır, **Oyuncu telefonu kullanmak üzereyken** hedefte bitirir |
+| Süre | 100'den 0'a inen **Çubuğu zamanla doldur**. `courier.late` sinyali geç kalındı demektir |
+| Takip | Duvarların arkasından görünen **Oyuncuların çevresini çiz** |
+| Raunt sonu | Oyuncu başına tutulan `deliveries` değişkeniyle **Sıralama göster** |
+
+`firstCall`, `pause`, `answerTime` ve `deliveryTime`, `LabAPI/configs/ZAMERT/Settings/` içindeki ayarlardır.
+
 ## Başka tarifler
 
 ### Şifreli kapı

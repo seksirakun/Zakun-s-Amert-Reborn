@@ -1,10 +1,10 @@
 # ZAMERT 사용 설명서
 
-버전 4.0.1. 맵 제작자와 서버 주인을 위한 설명서입니다.
+버전 4.1.0. 맵 제작자와 서버 주인을 위한 설명서입니다.
 
 **처음이라면:** [설치](install.md) · [빠른 시작: 첫 번째 모드](quickstart.md) · [그림으로 보는 안내서](wiki.md)
 
-**ZAMERT Nextgen:** [모드](mods.md) · [예제](cookbook.md) · [스튜디오](studio.md) · [값](values.md) · [정의](definitions.md) · [패키지](packages.md) · [모든 블록](blocks.md) · [명령어와 설정](commands.md) · [개발자용](developers.md)
+**ZAMERT Nextgen:** [모드](mods.md) · [예제](cookbook.md) · [스튜디오](studio.md) · [값](values.md) · [정의](definitions.md) · [패키지](packages.md) · [패널과 SCP:SL 15.0](game15.md) · [모든 블록](blocks.md) · [명령어와 설정](commands.md) · [개발자용](developers.md)
 
 **기존 컴포넌트:** [Unity](unity.md) · [Lua](lua.md) · [컴포넌트](components.md) · [문과 프리팹](doors.md) · [서버 설정](server.md)
 

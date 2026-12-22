@@ -11,6 +11,7 @@ Bir mod neler olabilir, birkaç örnek:
 - **yeni silahlar**, örneğin iyileştiren bir tabanca ya da sürprizler yapan bir bozuk para,
 - "oyuncular bekleniyor" ekranının yerine geçen, kendi mekânın olan bir **lobi odası**,
 - dev bir Bekçi arkasını dönükken koşup döndüğünde donduğun bir **oyun**.
+- normal raundun içinde bir **yan iş**: çalan bir telefon, bir paket ve ekrandaki çubukla yarış.
 
 Beşi de ZAMERT ile birlikte `Examples/Mods` klasöründe gelir. Her birinin nasıl yapıldığını [Tarifler](cookbook.md) sayfası anlatır.
 

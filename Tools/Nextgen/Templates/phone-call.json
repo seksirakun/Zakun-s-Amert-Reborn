@@ -1,0 +1,134 @@
+{
+  "Title": {
+    "En": "A phone that rings",
+    "Tr": "Çalan telefon"
+  },
+  "Help": {
+    "En": "A phone of the facility rings during the round. Whoever answers gets a surprise.",
+    "Tr": "Raunt sırasında tesisteki bir telefon çalar. Açan kişiye bir sürpriz çıkar."
+  },
+  "Category": {
+    "En": "Whole server",
+    "Tr": "Bütün sunucu"
+  },
+  "Order": 135,
+  "On": "project",
+  "Texts": {
+    "name": {
+      "En": "Phone call",
+      "Tr": "Telefon araması"
+    },
+    "ringing": {
+      "En": "A phone is ringing",
+      "Tr": "Bir telefon çalıyor"
+    },
+    "prize": {
+      "En": "A present for you",
+      "Tr": "Sana bir hediye"
+    }
+  },
+  "Bundle": {
+    "Format": 1,
+    "Kind": "package",
+    "Name": "PhoneCall",
+    "Variables": [
+      {
+        "Name": "ringing",
+        "Type": "Phone"
+      }
+    ],
+    "Scripts": [
+      {
+        "Id": "s11",
+        "Name": "%name%",
+        "Triggers": [
+          {
+            "Id": "t4",
+            "Event": "Round.TimeReached",
+            "Args": {
+              "Seconds": "120"
+            },
+            "Blocks": [
+              {
+                "Id": "b1",
+                "Type": "var.set",
+                "Args": {
+                  "Target": "ringing",
+                  "Value": "pick(allPhones)"
+                }
+              },
+              {
+                "Id": "b2",
+                "Type": "phone.ring",
+                "Args": {
+                  "Phone": "ringing"
+                }
+              },
+              {
+                "Id": "b3",
+                "Type": "panel.notify",
+                "Args": {
+                  "Players": "humans",
+                  "Title": "%ringing%",
+                  "Text": "{ringing.Name}",
+                  "Seconds": "8"
+                }
+              }
+            ]
+          },
+          {
+            "Id": "t10",
+            "Event": "Phone.Changed",
+            "Args": {
+              "State": "InCall"
+            },
+            "Blocks": [
+              {
+                "Id": "b5",
+                "Type": "var.set",
+                "Args": {
+                  "Target": "ringing",
+                  "Value": "null"
+                }
+              },
+              {
+                "Id": "b6",
+                "Type": "inventory.give",
+                "Args": {
+                  "Players": "player",
+                  "Item": "SCP500"
+                }
+              },
+              {
+                "Id": "b7",
+                "Type": "panel.notify",
+                "Args": {
+                  "Players": "player",
+                  "Text": "%prize%"
+                }
+              },
+              {
+                "Id": "b8",
+                "Type": "flow.wait",
+                "Args": {
+                  "Seconds": "3"
+                }
+              },
+              {
+                "Id": "b9",
+                "Type": "phone.hangup",
+                "Args": {
+                  "Phone": "phone"
+                }
+              }
+            ],
+            "Conditions": [
+              "phone == ringing",
+              "player != null"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

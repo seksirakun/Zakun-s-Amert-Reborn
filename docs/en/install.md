@@ -6,7 +6,7 @@
 
 - SCP: Secret Laboratory dedicated server
 - SCP:SL 15.0 (public beta) with LabAPI 2.0
-- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases) (MER) 2026.12.14.1 or newer, loaded as its own plugin. It replaced ProjectMER; for SCP:SL 14.2.9 use ZAMERT 3.0.0
+- [MapEditorReborn](https://github.com/Michal78900/MapEditorReborn/releases) (MER) 2026.12.20.1 or newer, loaded as its own plugin. It replaced ProjectMER; for SCP:SL 14.2.9 use ZAMERT 3.0.0
 
 ZAMERT's load priority is `Lowest`, so it attaches after MER.
 
